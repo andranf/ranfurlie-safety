@@ -6,7 +6,7 @@ module.exports = [
     code: "MCH-21",
     title: "Safe Operation of JD HD 200 Boom Sprayer",
     makeModel: "John Deere HD 200",
-    purpose: "This procedure ensures the safe and effective use of the John Deere HD200 sprayer for herbicide, fungicide, insecticide and plant growth regulator applications at Ranfurlie Golf Club. It incorporates Victorian regulatory requirements, label compliance, record-keeping using Spray Diary and consumables tracking via Task Tracker. The HD200 is a dedicated greens sprayer — precision application is critical.",
+    purpose: "This procedure ensures the safe and effective use of the John Deere HD200 sprayer for herbicide, fungicide, insecticide and plant growth regulator applications at Ranfurlie Golf Club. It incorporates Victorian regulatory requirements, label compliance, record-keeping using Spray Diary and work orders in taskTracker. The HD200 is a dedicated greens sprayer — precision application is critical.",
     hazards: [
       { label: "Chemical Exposure", desc: "Skin contact, inhalation or ingestion of pesticides causing irritation, poisoning or long-term health issues. Some products are systemic and absorb rapidly through skin." },
       { label: "Incorrect PPE Usage", desc: "Failure to follow label-specific PPE requirements can result in serious acute or chronic health effects." },
@@ -54,7 +54,7 @@ module.exports = [
       { heading: "Chemical Check", items: [
         "Confirm the chemical is approved for use in Victoria and suitable for the target area.",
         "Inspect containers for labels, seals and expiration dates.",
-        "Use Task Tracker to log inventory withdrawal and track chemical usage.",
+        "Record every product used in the Spray Diary.",
       ]},
     ],
     operation: [
@@ -82,7 +82,7 @@ module.exports = [
       ]},
       { heading: "Record Keeping", items: [
         "Log all spray details in Spray Diary: chemical used, rate, area covered, operator, date, time, weather, calibration settings.",
-        "Track remaining inventory in Task Tracker.",
+        "Tell the Superintendent when a product is running low so it can be reordered.",
         "Records must be kept for at least 3 years as required by Victorian legislation.",
       ]},
     ],
@@ -97,7 +97,7 @@ module.exports = [
       "When cleaning, check that filters are seated correctly with their O-rings in place. A lost O-ring makes the filter leak.",
       "Dispose of rinse water per the product label and EPA Victoria guidelines — never dump on ground or into drains.",
       "Inspect the sprayer for wear or damage: nozzles, hoses, gaskets, boom sections.",
-      "Record any maintenance actions in Task Tracker.",
+      "Log maintenance actions on the taskTracker work order.",
       "Store the sprayer in the designated area — clean and dry.",
       "Return all unused chemicals to the locked chemical store in their original containers.",
       "Remove and properly dispose of or store PPE. Wash hands and face thoroughly.",
@@ -107,7 +107,7 @@ module.exports = [
       "Weekly: Inspect nozzle wear (replace if flow rate has changed), check pressure gauge calibration.",
       "FILTER O-RINGS: Every time a filter is pulled out for cleaning or inspection, CHECK the O-ring is still there and make sure it goes back in before refitting. Lost O-rings make filters leak.",
       "VALVES CHECK: Before and after every use, confirm round yellow agitator valve position and red recirculation tap position.",
-      "Per manufacturer schedule: Full sprayer service. Logged in Task Tracker.",
+      "Per manufacturer schedule: Full sprayer service. Work orders logged in taskTracker.",
       "Nozzle tips should be replaced at least annually or sooner if flow rate testing shows wear.",
     ],
   },
@@ -117,7 +117,7 @@ module.exports = [
     code: "MCH-22",
     title: "Safe Operation of Toro Multi-Pro 5800 Sprayer",
     makeModel: "Toro Multi-Pro 5800",
-    purpose: "This procedure ensures the safe and effective use of the Toro Multi-Pro 5800 sprayer for herbicide, fungicide, insecticide and plant growth regulator applications at Ranfurlie Golf Club. The 5800 is used for fairway, rough and large-area applications with its GPS-based control system for precision application. Service records are maintained through Task Tracker.",
+    purpose: "This procedure ensures the safe and effective use of the Toro Multi-Pro 5800 sprayer for herbicide, fungicide, insecticide and plant growth regulator applications at Ranfurlie Golf Club. The 5800 is used for fairway, rough and large-area applications with its GPS-based control system for precision application. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Chemical Exposure", desc: "Same chemical exposure risks as MCH-21 — skin contact, inhalation, ingestion of pesticides." },
       { label: "Incorrect PPE", desc: "Failure to follow label-specific PPE requirements." },
@@ -159,7 +159,7 @@ module.exports = [
         "Same weather restrictions as MCH-21: no spray above 15 km/h wind, avoid >30°C unless label permits.",
         "Record weather in Spray Diary.",
         "Confirm chemical approval and check containers.",
-        "Log inventory withdrawal in Task Tracker.",
+        "Record every product used in the Spray Diary.",
       ]},
     ],
     operation: [
@@ -179,7 +179,7 @@ module.exports = [
       { heading: "Drift Control & Records", items: [
         "Same drift control measures as MCH-21.",
         "Log all spray details in Spray Diary.",
-        "Track inventory in Task Tracker.",
+        "Tell the Superintendent when a product is running low so it can be reordered.",
         "Records kept for at least 3 years.",
       ]},
     ],
@@ -193,7 +193,7 @@ module.exports = [
       "When cleaning, check that all filters are seated correctly with their O-rings in place. A lost O-ring makes the filter leak.",
       "Dispose of rinse water per label and EPA Victoria guidelines.",
       "Inspect for wear or damage.",
-      "Record maintenance in Task Tracker.",
+      "Maintenance logged as work orders in taskTracker.",
       "Store the sprayer clean and dry.",
       "Return unused chemicals to the locked store.",
       "Remove PPE, wash hands and face.",
@@ -202,7 +202,7 @@ module.exports = [
       "After each use: Full rinse, check connections, inspect nozzles.",
       "Weekly: Nozzle wear check, pressure gauge calibration, GPS system check.",
       "FILTER O-RINGS: Every time a filter is pulled out, check the O-ring is there and goes back in. Lost O-rings cause leaks.",
-      "Per manufacturer schedule: Full service by Toro dealer. Logged in Task Tracker.",
+      "Per manufacturer schedule: Full service by Toro dealer. Work orders logged in taskTracker.",
       "Replace nozzle tips annually or sooner if flow rate testing shows wear.",
     ],
   },
@@ -212,7 +212,7 @@ module.exports = [
     code: "MCH-23",
     title: "Safe Operation of Handheld Sprayers",
     makeModel: "BA Pumps GK75 / Milwaukee Backpack Sprayer",
-    purpose: "This procedure covers the safe use of handheld and backpack sprayers at Ranfurlie Golf Club. These sprayers are used for spot-spraying weeds, treating small areas, applying wetting agents and other targeted chemical applications. Despite being smaller than boom sprayers, the same chemical safety requirements apply. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe use of handheld and backpack sprayers at Ranfurlie Golf Club. These sprayers are used for spot-spraying weeds, treating small areas, applying wetting agents and other targeted chemical applications. Despite being smaller than boom sprayers, the same chemical safety requirements apply. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Chemical Exposure", desc: "Direct contact risk is HIGHER with handheld sprayers because the operator is closer to the spray and the nozzle. Splashback onto hands, arms and face is common." },
       { label: "Ergonomic Strain", desc: "Backpack sprayers weigh 15–25 kg when full. Carrying for extended periods causes back, shoulder and neck strain." },
@@ -246,7 +246,7 @@ module.exports = [
       ]},
       { heading: "Documentation", items: [
         "Log the chemical, rate and target area in Spray Diary before starting.",
-        "Record chemical withdrawal in Task Tracker.",
+        "Record every product used in the Spray Diary.",
       ]},
     ],
     operation: [
@@ -282,13 +282,13 @@ module.exports = [
       "Store the sprayer depressurised, clean and inverted to drain.",
       "Return unused chemicals to the locked store.",
       "Remove PPE. Wash hands, face and any exposed skin thoroughly.",
-      "Record the application in Spray Diary and Task Tracker.",
+      "Record the application in the Spray Diary.",
     ],
     maintenance: [
       "After each use: Full rinse, check seals and O-rings, inspect nozzle.",
       "Weekly: Check pump mechanism, replace worn nozzle tips, inspect hose.",
       "Replace O-rings and seals at the first sign of leaking.",
-      "All maintenance logged in Task Tracker.",
+      "All servicing and repairs logged as work orders in taskTracker.",
     ],
   },
 
@@ -297,7 +297,7 @@ module.exports = [
     code: "MCH-24",
     title: "Safe Operation of Redexim Verti-Drain 7007/7215",
     makeModel: "Redexim Verti-Drain 7007 / 7215",
-    purpose: "This procedure covers the safe operation of the Redexim Verti-Drain deep-tine aerator at Ranfurlie Golf Club. The Verti-Drain is a PTO-driven implement towed behind a tractor, used for deep aeration of greens, tees, fairways and other turf areas. Its oscillating tines penetrate deep into the soil profile and create a heaving action to relieve compaction. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Redexim Verti-Drain deep-tine aerator at Ranfurlie Golf Club. The Verti-Drain is a PTO-driven implement towed behind a tractor, used for deep aeration of greens, tees, fairways and other turf areas. Its oscillating tines penetrate deep into the soil profile and create a heaving action to relieve compaction. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "PTO Entanglement", desc: "The Verti-Drain is PTO-driven — same lethal entanglement risks as any PTO implement. The driveshaft spins at 540 RPM and will wrap loose clothing in a fraction of a second." },
       { label: "Crushing / Struck-By Tines", desc: "The tines oscillate rapidly with tremendous force. Being struck by a tine or caught between the machine and the ground is a severe crush/puncture injury." },
@@ -341,7 +341,7 @@ module.exports = [
         "Establish an exclusion zone — no people within 10 metres of the operating implement.",
       ]},
       { heading: "Documentation", items: [
-        "Scan the Task Tracker QR code (tractor and implement).",
+        "Complete the TurfDog pre-start for both the tractor and the implement before use, including the staff acknowledgement at the end. Any fault found: tag it out and report it in Slack #machinery.",
         "Check TurfDog for the aeration plan: area, tine size, depth, spacing.",
       ]},
     ],
@@ -376,14 +376,14 @@ module.exports = [
       "Park the tractor and implement safely.",
       "Clean tines and frame — remove soil and debris.",
       "Inspect tines for damage — replace bent tines immediately.",
-      "Record hours and defects in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
     ],
     maintenance: [
       "After each use: Clean, inspect tines, check PTO guard.",
       "Replace tines at the first sign of bending, cracking or excessive wear.",
       "Lubricate cam mechanism and bearings per manufacturer schedule.",
       "PTO guard must be checked before EVERY use.",
-      "All maintenance logged in Task Tracker.",
+      "All servicing and repairs logged as work orders in taskTracker.",
     ],
   },
 
@@ -392,7 +392,7 @@ module.exports = [
     code: "MCH-25",
     title: "Safe Operation of 1st Product UA60 Aera-Vator Seeder",
     makeModel: "1st Products UA60 Aera-Vator",
-    purpose: "This procedure covers the safe operation of the 1st Products UA60 Aera-Vator combination aerator/seeder at Ranfurlie Golf Club. The Aera-Vator combines vibrating tines with an optional seed or sand hopper to aerate and overseed in one pass. It is PTO-driven and towed behind a tractor. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the 1st Products UA60 Aera-Vator combination aerator/seeder at Ranfurlie Golf Club. The Aera-Vator combines vibrating tines with an optional seed or sand hopper to aerate and overseed in one pass. It is PTO-driven and towed behind a tractor. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "PTO Entanglement", desc: "PTO-driven — same lethal hazards as the Verti-Drain. The vibrating mechanism adds complexity." },
       { label: "Vibrating Tines", desc: "The tines vibrate at high frequency — contact causes severe puncture, laceration or crush injuries." },
@@ -431,7 +431,7 @@ module.exports = [
         "Establish exclusion zone.",
       ]},
       { heading: "Documentation", items: [
-        "Scan Task Tracker QR code.",
+        "Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.",
         "Check TurfDog for the aeration/seeding plan.",
       ]},
     ],
@@ -456,13 +456,13 @@ module.exports = [
       "Empty remaining seed from the hopper — store in a sealed container.",
       "Clean tines, hopper and frame.",
       "Inspect tines for damage.",
-      "Record hours and defects in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
     ],
     maintenance: [
       "After each use: Clean thoroughly, check tines, lubricate vibrating mechanism.",
       "Check PTO guard before every use.",
       "Replace worn tines promptly.",
-      "All maintenance logged in Task Tracker.",
+      "All servicing and repairs logged as work orders in taskTracker.",
     ],
   },
 
@@ -471,7 +471,7 @@ module.exports = [
     code: "MCH-26",
     title: "Safe Operation of Toro ProCore 648s",
     makeModel: "Toro ProCore 648",
-    purpose: "This procedure covers the safe operation of the Toro ProCore 648 walk-behind aerator at Ranfurlie Golf Club. The ProCore 648 is a self-propelled walk-behind machine used for coring greens, tees and other fine turf areas. It produces hollow or solid tine cores and is a critical part of the greens maintenance program. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Toro ProCore 648 walk-behind aerator at Ranfurlie Golf Club. The ProCore 648 is a self-propelled walk-behind machine used for coring greens, tees and other fine turf areas. It produces hollow or solid tine cores and is a critical part of the greens maintenance program. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Crush / Puncture by Tines", desc: "Hydraulically-driven coring tines punch into the ground with significant force. Feet, hands or other body parts caught under the machine will be punctured." },
       { label: "Hydraulic Hazards", desc: "High-pressure hydraulic system for tine drive and depth control — same injection and leak risks." },
@@ -509,7 +509,7 @@ module.exports = [
         "Confirm core size and spacing with the superintendent per TurfDog.",
       ]},
       { heading: "Documentation", items: [
-        "Scan Task Tracker QR code.",
+        "Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.",
         "Check TurfDog for the coring plan.",
       ]},
     ],
@@ -538,13 +538,13 @@ module.exports = [
       "Clean the machine — remove soil, cores and debris from tines and frame.",
       "Inspect tines for breakage. Remove any broken tine tips from the green.",
       "Refuel with engine off.",
-      "Record hours and defects in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
     ],
     maintenance: [
       "After each use: Clean, inspect tines, check hydraulic hoses.",
       "Replace broken or worn tines immediately.",
       "Grease bearings and moving parts per schedule.",
-      "All maintenance logged in Task Tracker.",
+      "All servicing and repairs logged as work orders in taskTracker.",
     ],
   },
 
@@ -553,7 +553,7 @@ module.exports = [
     code: "MCH-27",
     title: "Safe Operation of Turfco 1550 WS Top Dresser",
     makeModel: "Turfco WideSpin 1550",
-    purpose: "This procedure covers the safe operation of the Turfco WideSpin 1550 top dresser at Ranfurlie Golf Club. The 1550 is towed behind a Workman or Gator and spreads sand, compost or topdressing material evenly over greens and other turf areas. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Turfco WideSpin 1550 top dresser at Ranfurlie Golf Club. The 1550 is towed behind a Workman and spreads sand, compost or topdressing material evenly over greens and other turf areas. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Rotating Spinner", desc: "The spinning disc mechanism throws material at high speed — impact injury risk to anyone standing in the spread pattern." },
       { label: "Entanglement", desc: "Conveyor belt, spinner and drive mechanism — entanglement risk during maintenance or clearing blockages." },
@@ -589,7 +589,7 @@ module.exports = [
         "Do not overload the hopper beyond the rated capacity.",
       ]},
       { heading: "Documentation", items: [
-        "Scan Task Tracker QR code.",
+        "Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.",
         "Check TurfDog for the topdressing plan.",
       ]},
     ],
@@ -607,12 +607,12 @@ module.exports = [
       "Empty remaining material from the hopper if not needed for the next application.",
       "Clean the conveyor, spinner, hopper and frame thoroughly.",
       "Inspect the conveyor belt for wear or damage.",
-      "Record hours and defects in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
     ],
     maintenance: [
       "After each use: Clean thoroughly, check belt tension and tracking.",
       "Weekly: Lubricate bearings and moving parts, inspect spinner.",
-      "Per schedule: Replace conveyor belt, full service. Logged in Task Tracker.",
+      "Per schedule: Replace conveyor belt, full service. Work orders logged in taskTracker.",
     ],
   },
 
@@ -623,7 +623,7 @@ module.exports = [
     code: "MCH-28",
     title: "Safe Operation of TrenchMaster 150",
     makeModel: "TrenchMaster 150",
-    purpose: "This procedure covers the safe operation of the TrenchMaster 150 trenching machine at Ranfurlie Golf Club. The TrenchMaster is used for cutting trenches for irrigation pipe, drainage, electrical conduit and other underground services installation. It features a rotating chain or blade that cuts into the ground. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the TrenchMaster 150 trenching machine at Ranfurlie Golf Club. The TrenchMaster is used for cutting trenches for irrigation pipe, drainage, electrical conduit and other underground services installation. It features a rotating chain or blade that cuts into the ground. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Rotating Chain/Blade", desc: "The cutting chain rotates at high speed with carbide-tipped teeth — severe laceration, amputation and entanglement risk." },
       { label: "Underground Services", desc: "Trenching can strike irrigation lines, electrical cables, gas pipes and telecommunications conduits. Contact with electrical cables is potentially fatal." },
@@ -664,7 +664,7 @@ module.exports = [
         "Plan the trench line and depth.",
       ]},
       { heading: "Documentation", items: [
-        "Scan Task Tracker QR code.",
+        "Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.",
         "Complete a risk assessment for the specific trenching task.",
       ]},
     ],
@@ -688,12 +688,12 @@ module.exports = [
       "Clean the machine.",
       "Inspect the chain for damage or wear.",
       "Barrier or backfill any open trenches before leaving.",
-      "Record hours and defects in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
     ],
     maintenance: [
       "After each use: Clean, inspect chain teeth and tension, check hydraulics.",
       "Replace worn chain teeth promptly — dull teeth increase force and vibration.",
-      "All maintenance logged in Task Tracker.",
+      "All servicing and repairs logged as work orders in taskTracker.",
     ],
   },
 
@@ -702,7 +702,7 @@ module.exports = [
     code: "MCH-29",
     title: "Safe Operation of Wiedenmann Terra Rake 2.3m",
     makeModel: "Wiedenmann Terra Rake 2.3m",
-    purpose: "This procedure covers the safe operation of the Wiedenmann Terra Rake at Ranfurlie Golf Club. The Terra Rake is a PTO-driven implement used for surface cultivation, thatch removal, levelling and seedbed preparation. It is towed behind a tractor. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Wiedenmann Terra Rake at Ranfurlie Golf Club. The Terra Rake is a PTO-driven implement used for surface cultivation, thatch removal, levelling and seedbed preparation. It is towed behind a tractor. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "PTO Entanglement", desc: "PTO-driven — same lethal entanglement risks as all PTO implements." },
       { label: "Rotating Tines / Blades", desc: "The rake mechanism rotates at speed — contact causes severe laceration or entanglement." },
@@ -723,7 +723,7 @@ module.exports = [
       ]},
       { heading: "Tractor Connection", items: ["Follow MCH-17 hitching procedures.", "Test PTO at low RPM before engaging on turf."] },
       { heading: "Work Area", items: ["Walk area, remove debris.", "Check for underground services and sprinkler heads.", "Establish exclusion zone."] },
-      { heading: "Documentation", items: ["Scan Task Tracker QR code.", "Check TurfDog for the cultivation plan."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.", "Check TurfDog for the cultivation plan."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -734,8 +734,8 @@ module.exports = [
         "NEVER step over the PTO shaft.",
       ]},
     ],
-    postOps: ["Disengage PTO. Park safely.", "Clean implement thoroughly.", "Inspect tines for damage.", "Record in Task Tracker."],
-    maintenance: ["After each use: Clean, inspect tines, check PTO guard.", "Lubricate per schedule.", "All logged in Task Tracker."],
+    postOps: ["Disengage PTO. Park safely.", "Clean implement thoroughly.", "Inspect tines for damage.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["After each use: Clean, inspect tines, check PTO guard.", "Lubricate per schedule.", "All work orders logged in taskTracker."],
   },
 
   // MCH-30: Kanga 1.5m Landscape Rake
@@ -743,7 +743,7 @@ module.exports = [
     code: "MCH-30",
     title: "Safe Operation of Kanga 1.5m Landscape Rake",
     makeModel: "Kanga 1.5m Landscape Rake",
-    purpose: "This procedure covers the safe operation of the Kanga 1.5m landscape rake at Ranfurlie Golf Club. The landscape rake is a tractor-mounted implement used for grading, levelling and seedbed preparation. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Kanga 1.5m landscape rake at Ranfurlie Golf Club. The landscape rake is a tractor-mounted implement used for grading, levelling and seedbed preparation. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Crush / Struck-By", desc: "Being caught between the rake and tractor frame during hitching or operation." },
       { label: "Flying Debris", desc: "Rocks and debris raked up by the tines." },
@@ -756,7 +756,7 @@ module.exports = [
       { heading: "Inspection", items: ["Inspect tines for damage and secure mounting.", "Check hitch points, pins and hydraulic connections.", "Inspect frame for cracks."] },
       { heading: "Tractor Connection", items: ["Follow MCH-17 hitching procedures."] },
       { heading: "Work Area", items: ["Walk area, remove large debris and rocks.", "Check for underground services."] },
-      { heading: "Documentation", items: ["Scan Task Tracker QR code.", "Check TurfDog for the task."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.", "Check TurfDog for the task."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -767,8 +767,8 @@ module.exports = [
         "Keep people clear of the work area.",
       ]},
     ],
-    postOps: ["Lower implement. Park safely.", "Clean the rake.", "Inspect tines.", "Record in Task Tracker."],
-    maintenance: ["After each use: Clean, check tines.", "Replace bent tines.", "Logged in Task Tracker."],
+    postOps: ["Lower implement. Park safely.", "Clean the rake.", "Inspect tines.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["After each use: Clean, check tines.", "Replace bent tines.", "Work orders logged in taskTracker."],
   },
 
   // MCH-31: Sod Cutter
@@ -776,7 +776,7 @@ module.exports = [
     code: "MCH-31",
     title: "Safe Operation of Sod Cutter",
     makeModel: "Ryan Jr Sod Cutter",
-    purpose: "This procedure covers the safe operation of the sod cutter at Ranfurlie Golf Club. The sod cutter is a walk-behind machine used for removing sections of turf for renovation, repair or transplanting. It features a horizontal blade that cuts beneath the turf surface. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the sod cutter at Ranfurlie Golf Club. The sod cutter is a walk-behind machine used for removing sections of turf for renovation, repair or transplanting. It features a horizontal blade that cuts beneath the turf surface. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Blade Contact", desc: "The oscillating horizontal blade cuts beneath the surface — severe laceration risk to feet and hands if they enter the cutting zone." },
       { label: "Vibration", desc: "High hand-arm vibration during operation — white-finger risk with extended use." },
@@ -810,7 +810,7 @@ module.exports = [
         "Confirm ground is firm — avoid slopes or wet areas where traction is poor.",
         "Exclude unauthorised persons from the work area.",
       ]},
-      { heading: "Documentation", items: ["Scan Task Tracker QR code.", "Check TurfDog for the task."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.", "Check TurfDog for the task."] },
     ],
     operation: [
       { heading: "Start-Up", items: ["Engage choke if cold starting.", "Pull starter cord firmly.", "Warm up engine before engaging blade."] },
@@ -839,10 +839,10 @@ module.exports = [
       "Inspect and report any damage.",
       "Return to designated storage area.",
       "Refuel if required.",
-      "Record in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
     ],
     maintenance: [
-      "After each use: Clean, inspect blade.", "Sharpen blade regularly.", "Change oil per schedule.", "Logged in Task Tracker.",
+      "After each use: Clean, inspect blade.", "Sharpen blade regularly.", "Change oil per schedule.", "Work orders logged in taskTracker.",
     ],
   },
 
@@ -851,7 +851,7 @@ module.exports = [
     code: "MCH-32",
     title: "Safe Operation of Tru Turf RE50 Electric Roller",
     makeModel: "Tru Turf RE50",
-    purpose: "This procedure covers the safe operation of the Tru Turf RE50 electric golf green roller at Ranfurlie Golf Club. The RE50 is used to smooth and firm putting surfaces by rolling greens at precise speeds and pressures. It is battery-powered and very quiet. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Tru Turf RE50 electric golf green roller at Ranfurlie Golf Club. The RE50 is used to smooth and firm putting surfaces by rolling greens at precise speeds and pressures. It is battery-powered and very quiet. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Entanglement", desc: "Drive chains, shafts and rollers can catch clothing, jewellery or fingers." },
       { label: "Impact & Crush", desc: "The machine's weight can tip, pin or roll over feet. The roller drums exert significant ground pressure." },
@@ -869,7 +869,7 @@ module.exports = [
     preOps: [
       { heading: "General Preparation", items: [
         "Familiarise yourself with the operator's manual and controls.",
-        "Complete a pre-use risk assessment via the Task Tracker QR code.",
+        "Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.",
       ]},
       { heading: "Worksite Inspection", items: [
         "Examine the green for rocks, debris, sprinkler heads or wet patches.",
@@ -911,12 +911,12 @@ module.exports = [
       "Clean grass and debris from rollers. Inspect all components during cleaning.",
       "Check for loosened bolts or damaged decals.",
       "Park in the designated storage area. Connect to the charger.",
-      "Log maintenance needs or unusual performance in Task Tracker.",
+      "Report maintenance needs or unusual performance in Slack #machinery.",
     ],
     maintenance: [
       "Daily: Clean rollers, check battery, inspect chain and bearings.",
       "Weekly: Check tyre pressure, grease zerks, inspect all fasteners.",
-      "Per schedule: Battery service, full machine inspection. Logged in Task Tracker.",
+      "Per schedule: Battery service, full machine inspection. Work orders logged in taskTracker.",
       "Only trained personnel may work on the electrical/battery system.",
     ],
   },
@@ -926,7 +926,7 @@ module.exports = [
     code: "MCH-33",
     title: "Safe Operation of Tru Turf RB70 Petrol Roller",
     makeModel: "Tru Turf RB70",
-    purpose: "This procedure covers the safe operation of the Tru Turf RB70 petrol-powered golf green roller at Ranfurlie Golf Club. The RB70 operates similarly to the RE50 but uses a petrol engine instead of electric drive. Same rolling procedures apply, with additional fuel safety requirements. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Tru Turf RB70 petrol-powered golf green roller at Ranfurlie Golf Club. The RB70 operates similarly to the RE50 but uses a petrol engine instead of electric drive. Same rolling procedures apply, with additional fuel safety requirements. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Same as RE50", desc: "All hazards listed in MCH-32 (Tru Turf RE50) apply." },
       { label: "Fuel / Fire", desc: "Petrol engine — highly flammable fuel vapour during refuelling. Hot exhaust components." },
@@ -944,7 +944,7 @@ module.exports = [
         "Inspect the exhaust system for leaks or damage.",
         "Check the pull-cord and engine start mechanism.",
       ]},
-      { heading: "Documentation", items: ["Scan Task Tracker QR code."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery."] },
     ],
     operation: [
       { heading: "Operation", items: [
@@ -954,8 +954,8 @@ module.exports = [
         "Refuel only with engine off and cool.",
       ]},
     ],
-    postOps: ["Same as MCH-32 plus: Refuel at the fuel bay.", "Record in Task Tracker."],
-    maintenance: ["Same as MCH-32 plus: Oil changes, spark plug, air filter per engine schedule.", "Logged in Task Tracker."],
+    postOps: ["Same as MCH-32 plus: Refuel at the fuel bay.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["Same as MCH-32 plus: Oil changes, spark plug, air filter per engine schedule.", "Work orders logged in taskTracker."],
   },
 
   // MCH-34: JD 1200A Bunker Rake
@@ -963,7 +963,7 @@ module.exports = [
     code: "MCH-34",
     title: "Safe Operation of JD 1200A Bunker Rake",
     makeModel: "John Deere 1200A",
-    purpose: "This procedure covers the safe operation of the John Deere 1200A bunker maintenance machine at Ranfurlie Golf Club. The 1200A is used for raking and conditioning bunkers, and can also be used for light utility work with attachments. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the John Deere 1200A bunker maintenance machine at Ranfurlie Golf Club. The 1200A is used for raking and conditioning bunkers, and can also be used for light utility work with attachments. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Rollover", desc: "Bunker faces, steep lips and uneven bunker floors create significant rollover risk. The 1200A can easily tip on the steep faces of deep bunkers." },
       { label: "Entanglement", desc: "Rotating rake and scarifier attachments — keep hands and feet clear." },
@@ -989,7 +989,7 @@ module.exports = [
         "Remove any debris, sticks or rocks from the bunker.",
         "Check for golfers on or approaching the hole.",
       ]},
-      { heading: "Documentation", items: ["Scan Task Tracker QR code.", "Check TurfDog for bunker assignment."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.", "Check TurfDog for bunker assignment."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -1013,12 +1013,12 @@ module.exports = [
       "Clean the machine — remove sand from all components.",
       "Inspect rake attachments.",
       "Refuel at the fuel bay.",
-      "Record in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
     ],
     maintenance: [
       "Daily: Clean thoroughly (sand is abrasive), check oil, inspect rake.",
       "Weekly: Grease zerks, check tyres, inspect hydraulic hoses.",
-      "Per schedule: Full service. Logged in Task Tracker.",
+      "Per schedule: Full service. Work orders logged in taskTracker.",
     ],
   },
 
@@ -1027,7 +1027,7 @@ module.exports = [
     code: "MCH-35",
     title: "Safe Operation of Toro Sand Pro 5040 / Bunker Rake",
     makeModel: "Toro Sand Pro 5040",
-    purpose: "This procedure covers the safe operation of the Toro Sand Pro 5040 bunker maintenance machine at Ranfurlie Golf Club. The Sand Pro is used for raking, conditioning and levelling bunker sand. It operates similarly to the JD 1200A but with Toro-specific controls and features. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Toro Sand Pro 5040 bunker maintenance machine at Ranfurlie Golf Club. The Sand Pro is used for raking, conditioning and levelling bunker sand. It operates similarly to the JD 1200A but with Toro-specific controls and features. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Same as MCH-34", desc: "All hazards listed in MCH-34 (JD 1200A Bunker Rake) apply: rollover on bunker faces, entanglement, crush, sand debris, noise, golfer interaction." },
     ],
@@ -1040,7 +1040,7 @@ module.exports = [
         "Same checks as MCH-34 — fuel, oil, attachments, tyres, brakes, hydraulics.",
         "Check Toro-specific controls and features per the operator's manual.",
       ]},
-      { heading: "Documentation", items: ["Scan Task Tracker QR code.", "Check TurfDog for bunker assignment."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.", "Check TurfDog for bunker assignment."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -1049,8 +1049,8 @@ module.exports = [
         "Same bunker safety rules: shallow entry/exit, up and down not across slopes, yield to golfers.",
       ]},
     ],
-    postOps: ["Same as MCH-34.", "Record in Task Tracker."],
-    maintenance: ["Same as MCH-34.", "Logged in Task Tracker."],
+    postOps: ["Same as MCH-34.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["Same as MCH-34.", "Work orders logged in taskTracker."],
   },
 
   // MCH-36: Toro 3040 Bunker Rake
@@ -1058,7 +1058,7 @@ module.exports = [
     code: "MCH-36",
     title: "Safe Operation of Toro 3040 Bunker Rake",
     makeModel: "Toro Sand Pro 3040",
-    purpose: "This procedure covers the safe operation of the Toro Sand Pro 3040 bunker maintenance machine at Ranfurlie Golf Club. The 3040 is a smaller bunker rake used for tight bunkers and detail work. Same operating principles as the 5040 but with a narrower profile. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Toro Sand Pro 3040 bunker maintenance machine at Ranfurlie Golf Club. The 3040 is a smaller bunker rake used for tight bunkers and detail work. Same operating principles as the 5040 but with a narrower profile. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Same as MCH-34/35", desc: "All hazards listed in MCH-34 and MCH-35 apply. The 3040's smaller size does not reduce the rollover risk on steep bunker faces." },
     ],
@@ -1068,7 +1068,7 @@ module.exports = [
     ppeRecommended: ["Sunscreen and hat."],
     preOps: [
       { heading: "Inspection", items: ["Same checks as MCH-34/35.", "Check the 3040-specific controls."] },
-      { heading: "Documentation", items: ["Scan Task Tracker QR code.", "Check TurfDog for assignment."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.", "Check TurfDog for assignment."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -1076,7 +1076,7 @@ module.exports = [
         "The 3040's narrower width allows access to tighter bunkers but does not reduce rollover risk — same caution on slopes.",
       ]},
     ],
-    postOps: ["Same as MCH-34/35.", "Record in Task Tracker."],
-    maintenance: ["Same as MCH-34/35.", "Logged in Task Tracker."],
+    postOps: ["Same as MCH-34/35.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["Same as MCH-34/35.", "Work orders logged in taskTracker."],
   },
 ];

@@ -6,7 +6,7 @@ module.exports = [
     code: "MCH-37",
     title: "Safe Operation of Backpack Blower",
     makeModel: "Various (2-stroke combustion & lithium-ion battery models)",
-    purpose: "This procedure covers the safe operation of backpack blowers (both combustion 2-stroke and lithium-ion battery-powered models) at Ranfurlie Golf Club. Blowers are used daily for cleaning paths, cart tracks, greens surrounds, car parks and building areas. EPA noise restrictions apply to combustion models near residential boundaries. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of backpack blowers (both combustion 2-stroke and lithium-ion battery-powered models) at Ranfurlie Golf Club. Blowers are used daily for cleaning paths, cart tracks, greens surrounds, car parks and building areas. EPA noise restrictions apply to combustion models near residential boundaries. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Noise Exposure", desc: "Combustion blowers emit extreme noise (95–105 dB(A)) causing hearing damage. Nearby residents are also affected — EPA restrictions apply." },
       { label: "Exhaust Fumes", desc: "2-stroke engines release carbon monoxide and toxic gases — respiratory risk in enclosed or still-air areas." },
@@ -43,7 +43,7 @@ module.exports = [
         "Identify hazards: flammable materials, uneven terrain, bystanders.",
         "Ensure the area is clear of people, animals and vehicles in the blast zone.",
       ]},
-      { heading: "Documentation", items: ["Scan Task Tracker QR code.", "Check TurfDog for the day's assignment."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.", "Check TurfDog for the day's assignment."] },
     ],
     operation: [
       { heading: "Start-Up", items: [
@@ -71,12 +71,12 @@ module.exports = [
       "Clean the air intake, nozzle and body.",
       "Charge lithium batteries in the designated well-ventilated charging area only.",
       "Refuel combustion models at the fuel bay with engine cold.",
-      "Record usage and defects in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
     ],
     maintenance: [
       "Daily: Clean air filter, inspect nozzle, check straps.",
       "Weekly: Clean/replace air filter, check spark plug (combustion), inspect battery (lithium).",
-      "Per schedule: Full service. Logged in Task Tracker.",
+      "Per schedule: Full service. Work orders logged in taskTracker.",
       "Never dispose of lithium batteries in general waste — use manufacturer recycling.",
     ],
   },
@@ -86,7 +86,7 @@ module.exports = [
     code: "MCH-38",
     title: "Safe Operation of Toro ProForce 44552 Blower",
     makeModel: "Toro ProForce 44552",
-    purpose: "This procedure covers the safe operation of the Toro ProForce 44552 stand-on blower at Ranfurlie Golf Club. The ProForce is a large, high-output blower used for clearing leaves, debris and clippings from large areas, paths, car parks and building surrounds. It is significantly more powerful than backpack blowers. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Toro ProForce 44552 stand-on blower at Ranfurlie Golf Club. The ProForce is a large, high-output blower used for clearing leaves, debris and clippings from large areas, paths, car parks and building surrounds. It is significantly more powerful than backpack blowers. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Extreme Debris Ejection", desc: "The ProForce produces very high airflow — it will throw rocks, sticks and debris much further and faster than a backpack blower. Serious injury to bystanders is a real risk." },
       { label: "Noise", desc: "Engine noise is very high — hearing protection is critical." },
@@ -111,7 +111,7 @@ module.exports = [
         "Establish an exclusion zone: keep people at least 20 metres from the discharge direction.",
         "Same EPA noise restrictions as MCH-37 for combustion models.",
       ]},
-      { heading: "Documentation", items: ["Scan Task Tracker QR code."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -128,12 +128,12 @@ module.exports = [
       "Shut down the blower. Turn off engine. Remove key.",
       "Clean the machine.",
       "Refuel at the fuel bay with engine cold.",
-      "Record in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
     ],
     maintenance: [
       "Daily: Check oil, clean impeller housing and discharge nozzle.",
       "Weekly: Inspect impeller, check belts, clean air filter.",
-      "Per schedule: Full service. Logged in Task Tracker.",
+      "Per schedule: Full service. Work orders logged in taskTracker.",
     ],
   },
 
@@ -142,7 +142,7 @@ module.exports = [
     code: "MCH-39",
     title: "Safe Operation of Whipper Snipper — Stihl FS420",
     makeModel: "Stihl FS420",
-    purpose: "This procedure covers the safe operation of the Stihl FS420 brush cutter / whipper snipper at Ranfurlie Golf Club. The FS420 is a heavy-duty professional line trimmer used for edging, trimming around obstacles and cutting dense vegetation. It is a powerful machine that demands respect and proper training. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Stihl FS420 brush cutter / whipper snipper at Ranfurlie Golf Club. The FS420 is a heavy-duty professional line trimmer used for edging, trimming around obstacles and cutting dense vegetation. It is a powerful machine that demands respect and proper training. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Cutting Head Contact", desc: "The spinning line or blade cuts at extreme speed — severe laceration risk to legs, feet and arms. Can cut through boots that are not steel-capped." },
       { label: "Debris Ejection", desc: "Rocks, glass, wire, sticks and other objects are thrown at very high speed — serious eye, face and leg injury risk to operator and bystanders." },
@@ -187,7 +187,7 @@ module.exports = [
         "Plan your work direction to throw debris away from buildings, paths and people.",
         "Check for golfers in the area.",
       ]},
-      { heading: "Documentation", items: ["Scan Task Tracker QR code.", "Check TurfDog for the day's trimming assignment."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.", "Check TurfDog for the day's trimming assignment."] },
     ],
     operation: [
       { heading: "Start-Up", items: [
@@ -218,12 +218,12 @@ module.exports = [
       "Clean the machine — remove grass and debris from the guard, head and shaft.",
       "Inspect the cutting line/blade and guard.",
       "Refuel at the fuel bay with engine cold.",
-      "Record usage and defects in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
     ],
     maintenance: [
       "Daily: Clean, inspect cutting head, check guard, clean air filter.",
       "Weekly: Replace line or sharpen blade, clean spark plug, check harness.",
-      "Per schedule: Full engine service. Logged in Task Tracker.",
+      "Per schedule: Full engine service. Work orders logged in taskTracker.",
       "Always disconnect spark plug before changing line or blade.",
     ],
   },
@@ -233,7 +233,7 @@ module.exports = [
     code: "MCH-40",
     title: "Safe Operation of Hedge Trimmers",
     makeModel: "Husqvarna / Stihl (various models)",
-    purpose: "This procedure covers the safe operation of powered hedge trimmers at Ranfurlie Golf Club, including both petrol and battery-powered models. Hedge trimmers are used for maintaining hedges, shrubs and feature planting around the course, clubhouse and boundaries. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of powered hedge trimmers at Ranfurlie Golf Club, including both petrol and battery-powered models. Hedge trimmers are used for maintaining hedges, shrubs and feature planting around the course, clubhouse and boundaries. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Blade Contact", desc: "Reciprocating blades are exposed along the entire cutting bar — severe laceration and amputation risk to hands, arms and legs." },
       { label: "Falling Branches", desc: "Cut material can fall on the operator or bystanders — head and eye injury risk." },
@@ -263,7 +263,7 @@ module.exports = [
         "If working at height: set up ladder or platform correctly. See MCH-61 (EWP) if using elevated platform.",
         "Establish exclusion zone — keep people clear of falling debris.",
       ]},
-      { heading: "Documentation", items: ["Scan Task Tracker QR code."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -286,12 +286,12 @@ module.exports = [
       "Turn off the machine. Wait for blades to stop completely.",
       "Fit the blade guard/scabbard for transport and storage.",
       "Clean the blades — remove sap and debris. Apply blade lubricant.",
-      "Record in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
     ],
     maintenance: [
       "After each use: Clean and lubricate blades, inspect for damage.",
       "Weekly: Sharpen blades (or have sharpened), check air filter and spark plug (petrol).",
-      "Per schedule: Full service. Logged in Task Tracker.",
+      "Per schedule: Full service. Work orders logged in taskTracker.",
     ],
   },
 
@@ -300,7 +300,7 @@ module.exports = [
     code: "MCH-41",
     title: "Safe Operation of Chainsaws",
     makeModel: "Milwaukee / Husqvarna (various models)",
-    purpose: "This procedure covers the safe operation of chainsaws at Ranfurlie Golf Club. Chainsaws are HIGH-RISK equipment used for tree limb removal, storm damage clean-up and vegetation management. Only trained and competent operators may use a chainsaw. Serious injury or death results from improper use. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of chainsaws at Ranfurlie Golf Club. Chainsaws are HIGH-RISK equipment used for tree limb removal, storm damage clean-up and vegetation management. Only trained and competent operators may use a chainsaw. Serious injury or death results from improper use. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Kickback", desc: "The most dangerous chainsaw hazard. The upper portion of the bar tip can catch material and violently throw the saw upward and back toward the operator. Kickback is the leading cause of chainsaw injuries and fatalities." },
       { label: "Chain Contact", desc: "The chain moves at over 20 metres per second — it cuts through flesh and bone instantly. Lacerations, amputations and fatal injuries." },
@@ -347,7 +347,7 @@ module.exports = [
         "Never work alone with a chainsaw.",
       ]},
       { heading: "Documentation", items: [
-        "Scan Task Tracker QR code.",
+        "Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.",
         "Complete a risk assessment for the specific cutting task.",
         "Confirm with the superintendent that the tree work is authorised (EMP vegetation management may apply).",
       ]},
@@ -390,12 +390,12 @@ module.exports = [
       "Inspect the chain, bar and chain brake after use.",
       "Refuel (petrol) or charge battery in the designated area.",
       "Clean up the work site — remove all cut material and debris.",
-      "Record in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
     ],
     maintenance: [
       "After each use: Clean, sharpen chain, check bar wear, top up bar oil.",
       "Weekly: Check chain tension, inspect chain brake, clean air filter, check spark arrester.",
-      "Per schedule: Full service. Logged in Task Tracker.",
+      "Per schedule: Full service. Work orders logged in taskTracker.",
       "Never attempt to sharpen a chainsaw chain unless you have been specifically trained.",
     ],
   },
@@ -405,7 +405,7 @@ module.exports = [
     code: "MCH-42",
     title: "Safe Operation of Pole Saw",
     makeModel: "Husqvarna 530iPT5 / Milwaukee (battery)",
-    purpose: "This procedure covers the safe operation of pole saws at Ranfurlie Golf Club. Pole saws are used for cutting branches and limbs that are out of reach from the ground, eliminating the need for ladders or climbing. Despite being safer than climbing, they present significant overhead strike, fatigue and control hazards. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of pole saws at Ranfurlie Golf Club. Pole saws are used for cutting branches and limbs that are out of reach from the ground, eliminating the need for ladders or climbing. Despite being safer than climbing, they present significant overhead strike, fatigue and control hazards. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Falling Branches", desc: "The primary hazard. Cut branches fall from height directly toward the operator. The operator is looking upward and may not react in time." },
       { label: "Kickback", desc: "Same kickback hazard as chainsaws — the bar tip can catch and throw the saw toward the operator, amplified by the long pole." },
@@ -445,7 +445,7 @@ module.exports = [
         "Look UP before each cut — are there other limbs that could fall?",
         "Never work alone.",
       ]},
-      { heading: "Documentation", items: ["Scan Task Tracker QR code.", "Risk assessment for the specific task."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.", "Risk assessment for the specific task."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -469,11 +469,11 @@ module.exports = [
       "Fit bar cover.",
       "Clean up all cut material from the work area.",
       "Inspect chain and bar.",
-      "Record in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
     ],
     maintenance: [
       "After each use: Clean, sharpen chain, check bar, inspect pole connections.",
-      "Per schedule: Full service. Logged in Task Tracker.",
+      "Per schedule: Full service. Work orders logged in taskTracker.",
     ],
   },
 
@@ -482,7 +482,7 @@ module.exports = [
     code: "MCH-43",
     title: "Safe Operation of Kobelco 3.6t Excavator",
     makeModel: "Kobelco 3.6t Excavator",
-    purpose: "This procedure ensures the safe operation, maintenance, and transportation of the Kobelco 3.6t excavator at Ranfurlie Golf Club, incorporating insights from the asset risk assessment. It highlights hazards, controls, and compliance requirements to protect operators, bystanders, and the environment. Service records are maintained through Task Tracker, and all services are conducted by Melbourne Tractors.",
+    purpose: "This procedure ensures the safe operation, maintenance, and transportation of the Kobelco 3.6t excavator at Ranfurlie Golf Club, incorporating insights from the asset risk assessment. It highlights hazards, controls, and compliance requirements to protect operators, bystanders, and the environment. Servicing and repairs are logged as work orders in taskTracker, and all services are conducted by Melbourne Tractors.",
     hazards: [
       { label: "Machine Rollover", desc: "Risk of tipping or rolling over, especially on uneven terrain or slopes." },
       { label: "Crush Injuries", desc: "Danger of being caught between the excavator and other objects." },
@@ -522,7 +522,7 @@ module.exports = [
         "Operators must be free from alcohol, drugs or impairing medications.",
       ]},
       { heading: "Documentation", items: [
-        "Record all pre-start checks in Task Tracker.",
+        "Complete the TurfDog pre-start before every use.",
         "Review and acknowledge this SWP before starting.",
       ]},
     ],
@@ -559,14 +559,14 @@ module.exports = [
       "Remove the key. Engage the parking brake.",
       "Clean tracks and attachments to remove debris.",
       "Inspect for new damage or leaks — report immediately.",
-      "Log maintenance or repairs in Task Tracker.",
+      "Report faults in Slack #machinery; repairs are logged as work orders in taskTracker.",
       "Store securely, away from unauthorised access. Close and lock all hatches.",
     ],
     maintenance: [
       "All maintenance and servicing conducted through Melbourne Tractors.",
-      "Maintenance schedules must align with manufacturer recommendations. Logged in Task Tracker.",
+      "Maintenance schedules must align with manufacturer recommendations. Work orders logged in taskTracker.",
       "Pre-service: Clean the excavator before servicing. Provide detailed issue reports to Melbourne Tractors.",
-      "Post-service: Record all service actions in Task Tracker.",
+      "Post-service: Log all service actions on the taskTracker work order.",
     ],
   },
 
@@ -575,7 +575,7 @@ module.exports = [
     code: "MCH-44",
     title: "Safe Operation of 10 Tonne Hydrema",
     makeModel: "Hydrema 10 Tonne Dumper",
-    purpose: "This procedure covers the safe operation of the Hydrema 10 tonne articulated dumper at Ranfurlie Golf Club. The Hydrema is a heavy earthmoving machine used for transporting large volumes of soil, sand, mulch and aggregate on-site. Its articulated steering and 10-tonne load capacity demand specific training and extreme caution. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Hydrema 10 tonne articulated dumper at Ranfurlie Golf Club. The Hydrema is a heavy earthmoving machine used for transporting large volumes of soil, sand, mulch and aggregate on-site. Its articulated steering and 10-tonne load capacity demand specific training and extreme caution. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Rollover", desc: "10-tonne loaded weight on potentially soft, uneven or sloped ground. Articulated steering can cause the machine to fold if operated incorrectly on slopes." },
       { label: "Crush / Run-Over", desc: "Massive machine weight — being struck or run over is almost certainly fatal. Limited visibility, especially to the rear." },
@@ -603,7 +603,7 @@ module.exports = [
         "Establish exclusion zones around loading and tipping areas.",
         "Check ground stability at dumping locations.",
       ]},
-      { heading: "Documentation", items: ["Scan Task Tracker QR code.", "Confirm operator training for this machine."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.", "Confirm operator training for this machine."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -619,9 +619,9 @@ module.exports = [
     ],
     postOps: [
       "Lower the tipping body fully.", "Park on level ground. Engage park brake. Turn off engine.",
-      "Clean the machine.", "Inspect for damage and leaks.", "Record in Task Tracker.",
+      "Clean the machine.", "Inspect for damage and leaks.", "Report any faults or damage in Slack #machinery.",
     ],
-    maintenance: ["Daily: Check fluids, tyres, articulation, brakes.", "Per schedule: Full service. Logged in Task Tracker."],
+    maintenance: ["Daily: Check fluids, tyres, articulation, brakes.", "Per schedule: Full service. Work orders logged in taskTracker."],
   },
 
   // ─── MCH-45: 9 Tonne Front Dumper / Moxy ───
@@ -629,7 +629,7 @@ module.exports = [
     code: "MCH-45",
     title: "Safe Operation of 9 Tonne Front Dumper / Moxy",
     makeModel: "Moxy 9 Tonne Front Dumper",
-    purpose: "This procedure covers the safe operation of the 9 tonne front dumper (Moxy) at Ranfurlie Golf Club. The front dumper tips its load forward — unlike rear-tipping machines. This requires specific awareness of the tipping zone and operator positioning. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the 9 tonne front dumper (Moxy) at Ranfurlie Golf Club. The front dumper tips its load forward — unlike rear-tipping machines. This requires specific awareness of the tipping zone and operator positioning. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Forward Tipping Zone", desc: "The load tips FORWARD — the danger zone is in front of the machine. Operators must ensure the forward tipping area is completely clear." },
       { label: "Rollover", desc: "9-tonne loaded machine on potentially unstable ground. Articulated steering adds fold-over risk on slopes." },
@@ -651,7 +651,7 @@ module.exports = [
         "CRITICAL: The dump zone is IN FRONT of the machine — ensure forward clearance before tipping.",
         "Establish exclusion zones. Check ground stability at dump locations.",
       ]},
-      { heading: "Documentation", items: ["Scan Task Tracker QR code.", "Confirm operator training."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.", "Confirm operator training."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -662,8 +662,8 @@ module.exports = [
         "Drive forward to clear the dumped material before lowering the body.",
       ]},
     ],
-    postOps: ["Same as MCH-44.", "Record in Task Tracker."],
-    maintenance: ["Same as MCH-44.", "Logged in Task Tracker."],
+    postOps: ["Same as MCH-44.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["Same as MCH-44.", "Work orders logged in taskTracker."],
   },
 
   // ─── MCH-46 through MCH-62: Workshop & Miscellaneous Equipment ───
@@ -672,7 +672,7 @@ module.exports = [
     code: "MCH-46",
     title: "Safe Operation of Welder",
     makeModel: "Cigweld (MIG/Stick)",
-    purpose: "This procedure covers the safe operation of welding equipment at Ranfurlie Golf Club. Welding is HOT WORK and requires specific controls for fire, fumes, radiation and electrical hazards. Only trained operators may weld. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of welding equipment at Ranfurlie Golf Club. Welding is HOT WORK and requires specific controls for fire, fumes, radiation and electrical hazards. Only trained operators may weld. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Arc Eye / UV Radiation", desc: "The welding arc produces intense ultraviolet and infrared radiation that causes severe eye burns (arc eye / welder's flash) and skin burns. Even brief exposure without protection causes injury." },
       { label: "Fire & Explosion", desc: "Sparks, molten metal and hot slag are thrown several metres. Flammable materials, fuels, paints and solvents in the area can ignite. Welding on containers that held flammable substances can cause explosion." },
@@ -705,7 +705,7 @@ module.exports = [
         "On Total Fire Ban days: NO welding outdoors. Indoor welding with permit only.",
         "Post a fire watch during and for 30 minutes after welding.",
       ]},
-      { heading: "Documentation", items: ["Scan Task Tracker QR code.", "Complete a hot work permit if required."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.", "Complete a hot work permit if required."] },
     ],
     operation: [
       { heading: "During Welding", items: [
@@ -730,13 +730,13 @@ module.exports = [
       "Allow all workpieces to cool. Mark hot items with 'HOT' signs.",
       "Clean the work area — collect slag, wire ends and scrap.",
       "Coil leads neatly. Store the welder and accessories.",
-      "Record in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
     ],
-    maintenance: ["Inspect leads, clamps and connections before each use.", "Per schedule: Professional inspection of the welder. Logged in Task Tracker."],
+    maintenance: ["Inspect leads, clamps and connections before each use.", "Per schedule: Professional inspection of the welder. Work orders logged in taskTracker."],
   },
 
   { code: "MCH-47", title: "Safe Operation of Air Compressor", makeModel: "McMillan CP19",
-    purpose: "This procedure covers the safe operation of the McMillan CP19 portable air compressor at Ranfurlie Golf Club. The compressor is used for inflating tyres, powering pneumatic tools, blowing out irrigation lines and general workshop use. Compressed air is a serious hazard that is often underestimated. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the McMillan CP19 portable air compressor at Ranfurlie Golf Club. The compressor is used for inflating tyres, powering pneumatic tools, blowing out irrigation lines and general workshop use. Compressed air is a serious hazard that is often underestimated. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Pressurised Air", desc: "Compressed air at workshop pressures (100–150 psi) can penetrate skin, rupture eardrums and cause fatal air embolism. NEVER direct compressed air at a person." },
       { label: "Noise", desc: "Compressor operation and air discharge are very loud." },
@@ -756,7 +756,7 @@ module.exports = [
         "Inspect the power cord and plug for damage.",
         "Ensure the pressure gauge is readable and accurate.",
       ]},
-      { heading: "Documentation", items: ["Scan Task Tracker QR code."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -769,12 +769,12 @@ module.exports = [
         "Turn off the compressor before disconnecting tools or hoses.",
       ]},
     ],
-    postOps: ["Turn off. Bleed pressure from the lines.", "Drain the tank.", "Coil hoses neatly.", "Record in Task Tracker."],
-    maintenance: ["Daily: Drain condensate, check oil (if applicable).", "Annual: Professional pressure vessel inspection.", "Logged in Task Tracker."],
+    postOps: ["Turn off. Bleed pressure from the lines.", "Drain the tank.", "Coil hoses neatly.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["Daily: Drain condensate, check oil (if applicable).", "Annual: Professional pressure vessel inspection.", "Work orders logged in taskTracker."],
   },
 
   { code: "MCH-48", title: "Safe Operation of Drop Saw", makeModel: "Ozito Compound Mitre Saw",
-    purpose: "This procedure covers the safe operation of the drop saw (compound mitre saw) in the workshop at Ranfurlie Golf Club. The drop saw is used for cutting timber, PVC pipe, aluminium and other materials for course furniture, signs and repairs. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the drop saw (compound mitre saw) in the workshop at Ranfurlie Golf Club. The drop saw is used for cutting timber, PVC pipe, aluminium and other materials for course furniture, signs and repairs. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Blade Contact", desc: "The spinning blade cuts through material — and flesh — in an instant. Fingers, hands and arms are at extreme risk." },
       { label: "Kickback", desc: "Material can kick back toward the operator if not properly secured or if the blade binds." },
@@ -793,7 +793,7 @@ module.exports = [
         "Inspect the power cord and switch.",
         "Connect dust extraction if available.",
       ]},
-      { heading: "Documentation", items: ["Scan Task Tracker QR code."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -807,12 +807,12 @@ module.exports = [
         "One person operates the saw at a time.",
       ]},
     ],
-    postOps: ["Turn off and unplug.", "Wait for blade to stop.", "Clean sawdust.", "Record in Task Tracker."],
-    maintenance: ["Inspect blade regularly. Replace dull or damaged blades.", "Check guard function.", "Logged in Task Tracker."],
+    postOps: ["Turn off and unplug.", "Wait for blade to stop.", "Clean sawdust.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["Inspect blade regularly. Replace dull or damaged blades.", "Check guard function.", "Work orders logged in taskTracker."],
   },
 
   { code: "MCH-49", title: "Safe Operation of Compactor Plate", makeModel: "Wacker Neuson VPH70",
-    purpose: "This procedure covers the safe operation of the Wacker Neuson VPH70 compactor plate at Ranfurlie Golf Club. The compactor is used for compacting soil, gravel, sand and base course for path construction, drainage works and other hardscape projects. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Wacker Neuson VPH70 compactor plate at Ranfurlie Golf Club. The compactor is used for compacting soil, gravel, sand and base course for path construction, drainage works and other hardscape projects. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Hand-Arm Vibration", desc: "The compactor transmits extreme vibration through the handle. Extended use causes white-finger syndrome and permanent nerve damage." },
       { label: "Foot Crush", desc: "The heavy vibrating plate can run over feet — steel-capped boots are critical." },
@@ -824,7 +824,7 @@ module.exports = [
     ppeRecommended: ["Dust mask.", "Sunscreen and hat."],
     preOps: [
       { heading: "Inspection", items: ["Check fuel and oil.", "Inspect the base plate for damage.", "Check the handle anti-vibration mounts.", "Test the throttle and kill switch."] },
-      { heading: "Documentation", items: ["Scan Task Tracker QR code."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -835,12 +835,12 @@ module.exports = [
         "Keep bystanders clear.",
       ]},
     ],
-    postOps: ["Turn off. Allow to cool.", "Clean the base plate.", "Record in Task Tracker."],
-    maintenance: ["Check anti-vibration mounts. Check oil. Logged in Task Tracker."],
+    postOps: ["Turn off. Allow to cool.", "Clean the base plate.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["Check anti-vibration mounts. Check oil. Work orders logged in taskTracker."],
   },
 
   { code: "MCH-50", title: "Safe Operation of Earth Auger", makeModel: "Stihl BT131-Z",
-    purpose: "This procedure covers the safe operation of the Stihl BT131-Z one-man earth auger at Ranfurlie Golf Club. The auger is used for drilling holes for tree planting, sign posts, fence posts and irrigation installations. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Stihl BT131-Z one-man earth auger at Ranfurlie Golf Club. The auger is used for drilling holes for tree planting, sign posts, fence posts and irrigation installations. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Rotation / Entanglement", desc: "The auger bit rotates with considerable torque. If it hits a rock or root, the entire machine can spin violently — the operator can be thrown or their arms twisted." },
       { label: "Underground Services", desc: "Drilling can strike irrigation pipes, electrical cables and drainage lines." },
@@ -853,7 +853,7 @@ module.exports = [
     preOps: [
       { heading: "Inspection", items: ["Check fuel/oil mix.", "Inspect the auger bit: sharp, undamaged.", "Check handles and anti-vibration mounts.", "Test kill switch."] },
       { heading: "Underground Services", items: ["Consult DBYD and site drawings.", "Hand-dig to identify services near the hole location."] },
-      { heading: "Documentation", items: ["Scan Task Tracker QR code.", "Risk assessment for the task."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.", "Risk assessment for the task."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -865,12 +865,12 @@ module.exports = [
         "Limit continuous drilling to 15–20 minutes to manage vibration.",
       ]},
     ],
-    postOps: ["Turn off engine. Clean the auger bit.", "Cover open holes if leaving the site.", "Record in Task Tracker."],
-    maintenance: ["Clean and sharpen bit. Check anti-vibration mounts. Logged in Task Tracker."],
+    postOps: ["Turn off engine. Clean the auger bit.", "Cover open holes if leaving the site.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["Clean and sharpen bit. Check anti-vibration mounts. Work orders logged in taskTracker."],
   },
 
   { code: "MCH-51", title: "Safe Operation of Honda Water Pump", makeModel: "Honda Water Pump",
-    purpose: "This procedure covers the safe operation of the Honda water pump at Ranfurlie Golf Club. The pump is used for dewatering bunkers, drainage works and emergency flood management. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Honda water pump at Ranfurlie Golf Club. The pump is used for dewatering bunkers, drainage works and emergency flood management. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Drowning", desc: "Working near water bodies, flooded bunkers and drainage channels. Slip into water while handling pump and hoses." },
       { label: "Electrical Risk", desc: "Water and electricity near pump motor (if electric). Petrol pumps: static discharge risk." },
@@ -884,7 +884,7 @@ module.exports = [
     preOps: [
       { heading: "Inspection", items: ["Check fuel and oil.", "Inspect suction and discharge hoses for damage.", "Check the strainer/foot valve.", "Prime the pump if required.", "Test start mechanism."] },
       { heading: "Work Area", items: ["Assess the water body or flooded area.", "Plan pump placement on stable, dry ground.", "Identify discharge location — avoid creating erosion or contaminating waterways."] },
-      { heading: "Documentation", items: ["Scan Task Tracker QR code."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -897,12 +897,12 @@ module.exports = [
         "Keep the pump engine exhaust downwind from people.",
       ]},
     ],
-    postOps: ["Turn off. Drain hoses. Clean strainer.", "Store in dry area.", "Record in Task Tracker."],
-    maintenance: ["Clean strainer after each use. Change oil per schedule. Logged in Task Tracker."],
+    postOps: ["Turn off. Drain hoses. Clean strainer.", "Store in dry area.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["Clean strainer after each use. Change oil per schedule. Work orders logged in taskTracker."],
   },
 
   { code: "MCH-52", title: "Safe Operation of Silvan Slasher", makeModel: "Silvan Slasher",
-    purpose: "This procedure covers the safe operation of the Silvan slasher at Ranfurlie Golf Club. The slasher is a PTO-driven rotary cutting implement towed behind a tractor, used for cutting long grass, rough and undeveloped areas. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Silvan slasher at Ranfurlie Golf Club. The slasher is a PTO-driven rotary cutting implement towed behind a tractor, used for cutting long grass, rough and undeveloped areas. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "PTO Entanglement", desc: "PTO-driven — same lethal entanglement risks as all PTO implements." },
       { label: "Blade / Debris Ejection", desc: "Heavy-duty slasher blades throw rocks, wire, sticks and debris at extreme speed — lethal projectile hazard." },
@@ -916,7 +916,7 @@ module.exports = [
       { heading: "Inspection", items: ["Inspect blades for damage and secure mounting.", "Check PTO shaft and guard.", "Inspect the skid shoes and frame.", "Check hydraulic hoses for depth adjustment."] },
       { heading: "Tractor Connection", items: ["Follow MCH-17 hitching procedures.", "Ensure PTO guard covers entire shaft."] },
       { heading: "Work Area", items: ["Walk the area if possible — identify and remove visible hazards.", "Establish exclusion zone: at least 30 metres from the discharge side.", "Warn golfers and staff."] },
-      { heading: "Documentation", items: ["Scan Task Tracker QR code."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -928,12 +928,12 @@ module.exports = [
         "In fire danger conditions: check for sparks from blade/rock strikes.",
       ]},
     ],
-    postOps: ["Disengage PTO. Park safely.", "Inspect blades. Clean the implement.", "Record in Task Tracker."],
-    maintenance: ["Inspect and sharpen blades regularly. Check PTO guard before every use. Logged in Task Tracker."],
+    postOps: ["Disengage PTO. Park safely.", "Inspect blades. Clean the implement.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["Inspect and sharpen blades regularly. Check PTO guard before every use. Work orders logged in taskTracker."],
   },
 
   { code: "MCH-53", title: "Safe Operation of Trailers", makeModel: "Dean / Roshar Trailers",
-    purpose: "This procedure covers the safe towing and use of trailers at Ranfurlie Golf Club. Trailers are used for transporting materials, machinery, equipment and waste around the course and on public roads. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe towing and use of trailers at Ranfurlie Golf Club. Trailers are used for transporting materials, machinery, equipment and waste around the course and on public roads. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Unhitching / Runaway", desc: "Trailer disconnecting from the tow vehicle due to improper hitching — the trailer becomes an uncontrolled projectile." },
       { label: "Towing Instability", desc: "Overloading, uneven loading or excessive speed causes trailer sway and jackknifing." },
@@ -965,7 +965,7 @@ module.exports = [
         "Do not exceed the rated load capacity — check the trailer plate.",
         "Ensure the load does not project beyond the trailer without proper flags/lights.",
       ]},
-      { heading: "Documentation", items: ["Scan Task Tracker QR code."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery."] },
     ],
     operation: [
       { heading: "Towing", items: [
@@ -976,12 +976,12 @@ module.exports = [
         "On slopes: use low gear. Never coast in neutral while towing.",
       ]},
     ],
-    postOps: ["Unhitch only on level ground with park brake engaged.", "Chock the trailer wheels.", "Inspect hitch and tyres.", "Record in Task Tracker."],
-    maintenance: ["Regular tyre, light and bearing checks. Annual trailer inspection. Logged in Task Tracker."],
+    postOps: ["Unhitch only on level ground with park brake engaged.", "Chock the trailer wheels.", "Inspect hitch and tyres.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["Regular tyre, light and bearing checks. Annual trailer inspection. Work orders logged in taskTracker."],
   },
 
   { code: "MCH-54", title: "Safe Operation of Manual Fork Stacker", makeModel: "BIS FSR001",
-    purpose: "This procedure covers the safe operation of the BIS FSR001 manual hydraulic fork stacker at Ranfurlie Golf Club. The fork stacker is used for lifting and moving pallets, heavy items and equipment in the workshop and storage areas. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the BIS FSR001 manual hydraulic fork stacker at Ranfurlie Golf Club. The fork stacker is used for lifting and moving pallets, heavy items and equipment in the workshop and storage areas. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Crush / Tip-Over", desc: "Overloading or uneven loading can cause the stacker to tip. Loads falling from the forks." },
       { label: "Foot Crush", desc: "Forks or the stacker base rolling over feet." },
@@ -992,7 +992,7 @@ module.exports = [
     ppeRecommended: ["Safety glasses when lifting dusty loads."],
     preOps: [
       { heading: "Inspection", items: ["Check hydraulic pump and cylinder for leaks.", "Inspect forks for cracks or bends.", "Check wheels for damage and free rotation.", "Test the lift and lower function.", "Verify rated capacity on the plate."] },
-      { heading: "Documentation", items: ["Scan Task Tracker QR code."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -1005,12 +1005,12 @@ module.exports = [
         "Only use on flat, smooth, hard floors — not on turf or gravel.",
       ]},
     ],
-    postOps: ["Lower forks to ground. Release hydraulic pressure.", "Park in designated area.", "Record in Task Tracker."],
-    maintenance: ["Check hydraulic fluid, wheels and forks regularly. Logged in Task Tracker."],
+    postOps: ["Lower forks to ground. Release hydraulic pressure.", "Park in designated area.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["Check hydraulic fluid, wheels and forks regularly. Work orders logged in taskTracker."],
   },
 
   { code: "MCH-55", title: "Safe Operation of Fertiliser Spreaders", makeModel: "KSAB Duo / Gamberini",
-    purpose: "This procedure covers the safe operation of walk-behind and tractor-mounted fertiliser spreaders at Ranfurlie Golf Club. Spreaders are used for applying granular fertilisers, lime, gypsum and seed across the course. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of walk-behind and tractor-mounted fertiliser spreaders at Ranfurlie Golf Club. Spreaders are used for applying granular fertilisers, lime, gypsum and seed across the course. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Chemical Exposure", desc: "Fertilisers can cause skin irritation, eye burns and respiratory issues. Some fertilisers are hygroscopic and generate heat when wet." },
       { label: "Dust Inhalation", desc: "Fine granular and dust particles become airborne during loading and spreading." },
@@ -1022,8 +1022,8 @@ module.exports = [
     ppeRecommended: ["Sunscreen and hat."],
     preOps: [
       { heading: "Inspection", items: ["Inspect the hopper for damage and clean of previous product residue.", "Check the spreading mechanism: spinner, gate, metering.", "Calibrate the spread rate per TurfDog instructions.", "Inspect the drive mechanism (ground drive or PTO)."] },
-      { heading: "Product Check", items: ["Confirm the correct fertiliser product and rate.", "Read the SDS for PPE requirements.", "Log product withdrawal in Task Tracker."] },
-      { heading: "Documentation", items: ["Scan Task Tracker QR code.", "Record application details in Spray Diary / Task Tracker."] },
+      { heading: "Product Check", items: ["Confirm the correct fertiliser product and rate.", "Read the SDS for PPE requirements.", "Record every product used in the Spray Diary."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.", "Record the application in the Spray Diary."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -1035,12 +1035,12 @@ module.exports = [
         "Wash hands and face after handling fertiliser.",
       ]},
     ],
-    postOps: ["Empty remaining product. Clean the spreader thoroughly — fertiliser residue corrodes metal.", "Record application in Task Tracker."],
-    maintenance: ["Clean after EVERY use. Lubricate moving parts. Logged in Task Tracker."],
+    postOps: ["Empty remaining product. Clean the spreader thoroughly — fertiliser residue corrodes metal.", "Record the application in the Spray Diary."],
+    maintenance: ["Clean after EVERY use. Lubricate moving parts. Work orders logged in taskTracker."],
   },
 
   { code: "MCH-56", title: "Safe Operation of FJDynamics Autonomous Ball Picker", makeModel: "FJDynamics Autonomous Ball Picker",
-    purpose: "This procedure covers the safe deployment and supervision of the FJDynamics autonomous ball picker at Ranfurlie Golf Club's driving range. The machine operates autonomously to collect range balls using GNSS navigation and obstacle detection. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe deployment and supervision of the FJDynamics autonomous ball picker at Ranfurlie Golf Club's driving range. The machine operates autonomously to collect range balls using GNSS navigation and obstacle detection. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Collision", desc: "Autonomous machine on an active driving range. Despite obstacle detection, risk of collision with people, especially on the range." },
       { label: "Being Hit by Golf Balls", desc: "The machine operates on an active range where balls are being hit at high speed." },
@@ -1063,7 +1063,7 @@ module.exports = [
         "Ensure golfers on the range are aware the machine is operating.",
         "Post signage if required.",
       ]},
-      { heading: "Documentation", items: ["Log deployment in Task Tracker."] },
+      { heading: "Documentation", items: ["Confirm the run is on today's TurfDog board."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -1073,12 +1073,12 @@ module.exports = [
         "If the machine stops unexpectedly, investigate before restarting.",
       ]},
     ],
-    postOps: ["Return to charging station.", "Clean the machine and empty collected balls.", "Record in Task Tracker."],
-    maintenance: ["Clean sensors daily. Inspect collection mechanism. Battery health checks. Logged in Task Tracker."],
+    postOps: ["Return to charging station.", "Clean the machine and empty collected balls.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["Clean sensors daily. Inspect collection mechanism. Battery health checks. Work orders logged in taskTracker."],
   },
 
   { code: "MCH-57", title: "Safe Operation of Chainsaw Sharpener", makeModel: "Tecomec 350W",
-    purpose: "This procedure covers the safe operation of the Tecomec 350W electric chainsaw chain sharpener at Ranfurlie Golf Club. The sharpener is used to maintain chainsaw chains at the correct angle and depth. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Tecomec 350W electric chainsaw chain sharpener at Ranfurlie Golf Club. The sharpener is used to maintain chainsaw chains at the correct angle and depth. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Grinding Wheel Contact", desc: "The spinning grinding disc removes metal — contact with fingers causes cuts and burns." },
       { label: "Flying Sparks / Swarf", desc: "Metal grinding produces sparks and hot metal particles." },
@@ -1090,7 +1090,7 @@ module.exports = [
     ppeRecommended: ["Face shield for extended grinding sessions."],
     preOps: [
       { heading: "Inspection", items: ["Check the grinding disc for wear or cracks.", "Ensure the chain clamp is functioning.", "Check the angle and depth stop settings.", "Inspect power cord and switch."] },
-      { heading: "Documentation", items: ["Scan Task Tracker QR code."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -1103,12 +1103,12 @@ module.exports = [
         "Keep fingers clear of the grinding disc.",
       ]},
     ],
-    postOps: ["Turn off and unplug.", "Clean swarf from the machine.", "Record in Task Tracker."],
-    maintenance: ["Replace worn grinding discs. Check electrical connections. Logged in Task Tracker."],
+    postOps: ["Turn off and unplug.", "Clean swarf from the machine.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["Replace worn grinding discs. Check electrical connections. Work orders logged in taskTracker."],
   },
 
   { code: "MCH-58", title: "Safe Operation of Karcher S6 Push Sweeper", makeModel: "Karcher S6",
-    purpose: "This procedure covers the safe operation of the Karcher S6 manual push sweeper at Ranfurlie Golf Club. The sweeper is used for cleaning paths, car parks, shed floors and hard surfaces. It is manually powered (no engine or battery). Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Karcher S6 manual push sweeper at Ranfurlie Golf Club. The sweeper is used for cleaning paths, car parks, shed floors and hard surfaces. It is manually powered (no engine or battery). Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Ergonomic Strain", desc: "Pushing for extended periods on hard surfaces or slight inclines." },
       { label: "Dust", desc: "Fine dust stirred up during sweeping — respiratory risk." },
@@ -1118,7 +1118,7 @@ module.exports = [
     ppeRecommended: ["Safety glasses in dusty conditions.", "Gloves."],
     preOps: [
       { heading: "Inspection", items: ["Check brushes for wear.", "Empty the collection hopper.", "Check the handle height adjustment.", "Inspect wheels."] },
-      { heading: "Documentation", items: ["Scan Task Tracker QR code."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -1127,12 +1127,12 @@ module.exports = [
         "Take breaks every 30 minutes.",
       ]},
     ],
-    postOps: ["Empty the hopper. Clean brushes.", "Store in designated area.", "Record in Task Tracker."],
-    maintenance: ["Replace worn brushes. Keep wheels clean. Logged in Task Tracker."],
+    postOps: ["Empty the hopper. Clean brushes.", "Store in designated area.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["Replace worn brushes. Keep wheels clean. Work orders logged in taskTracker."],
   },
 
   { code: "MCH-59", title: "Safe Operation of Diesel Heater", makeModel: "Lavor PT70",
-    purpose: "This procedure covers the safe operation of the Lavor PT70 diesel-fired portable heater at Ranfurlie Golf Club. The heater is used for warming the workshop and shed areas during cold months. It burns diesel fuel and produces direct heat and exhaust gases. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Lavor PT70 diesel-fired portable heater at Ranfurlie Golf Club. The heater is used for warming the workshop and shed areas during cold months. It burns diesel fuel and produces direct heat and exhaust gases. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Fire", desc: "Open flame and hot surfaces. Risk of igniting flammable materials, clothing, rags or fuel vapour." },
       { label: "Carbon Monoxide", desc: "Diesel combustion in enclosed spaces produces CO — a colourless, odourless killer. MUST have adequate ventilation." },
@@ -1145,7 +1145,7 @@ module.exports = [
     preOps: [
       { heading: "Inspection", items: ["Check fuel level.", "Inspect the burner nozzle and igniter.", "Check the fuel line for leaks.", "Ensure the safety thermostat and tip-over switch are functional.", "Clear a 2-metre zone around the heater of ALL flammable materials."] },
       { heading: "Ventilation", items: ["CRITICAL: Ensure adequate ventilation — open doors or windows.", "Never operate in a fully enclosed, unventilated space.", "If a CO detector is available, ensure it is on and functioning."] },
-      { heading: "Documentation", items: ["Scan Task Tracker QR code."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -1157,12 +1157,12 @@ module.exports = [
         "Keep a fire extinguisher within reach.",
       ]},
     ],
-    postOps: ["Turn off. Allow to cool completely before moving or storing.", "Check for fuel leaks.", "Record in Task Tracker."],
-    maintenance: ["Clean burner nozzle regularly. Inspect fuel line. Logged in Task Tracker."],
+    postOps: ["Turn off. Allow to cool completely before moving or storing.", "Check for fuel leaks.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["Clean burner nozzle regularly. Inspect fuel line. Work orders logged in taskTracker."],
   },
 
   { code: "MCH-60", title: "Safe Operation of Molnar SM440-A 4-Post Hoist", makeModel: "Molnar SM440-A",
-    purpose: "This procedure covers the safe operation of the Molnar SM440-A 4-tonne 4-post vehicle hoist in the workshop at Ranfurlie Golf Club. The hoist is used for raising vehicles and mowers for underneath inspection, maintenance and repair. It is a HIGH-RISK piece of equipment — a falling vehicle is fatal. Only trained operators may use the hoist. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Molnar SM440-A 4-tonne 4-post vehicle hoist in the workshop at Ranfurlie Golf Club. The hoist is used for raising vehicles and mowers for underneath inspection, maintenance and repair. It is a HIGH-RISK piece of equipment — a falling vehicle is fatal. Only trained operators may use the hoist. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Crush — Vehicle Falling", desc: "The primary and most serious hazard. If the vehicle falls from the hoist due to mechanical failure, overloading, or improper use, it will kill anyone underneath. This is a LIFE-THREATENING hazard." },
       { label: "Overloading", desc: "Exceeding the 4-tonne rated capacity can cause structural failure of the hoist." },
@@ -1189,7 +1189,7 @@ module.exports = [
         "Put the vehicle in park (auto) or in gear (manual).",
         "Turn off the vehicle engine.",
       ]},
-      { heading: "Documentation", items: ["Scan Task Tracker QR code."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery."] },
     ],
     operation: [
       { heading: "Raising the Vehicle", items: [
@@ -1217,12 +1217,12 @@ module.exports = [
       { label: "Vehicle Falls / Hoist Failure", text: "EVACUATE immediately. Call 000. Do NOT approach until the scene is confirmed safe. If a person is trapped, call 000 and SES — do not attempt to lift the vehicle without professional rescue equipment." },
       { label: "Hydraulic Failure", text: "The safety locks should catch the hoist. Do NOT go under the vehicle. Report the failure. Have the hoist professionally inspected before reuse." },
     ],
-    postOps: ["Lower the vehicle fully. Drive it off the platforms.", "Inspect the hoist for damage after each use.", "Report any issues immediately.", "Record in Task Tracker."],
-    maintenance: ["Regular inspection of cables, hydraulic system, safety locks and structure.", "Annual professional inspection is MANDATORY.", "All logged in Task Tracker."],
+    postOps: ["Lower the vehicle fully. Drive it off the platforms.", "Inspect the hoist for damage after each use.", "Report any issues immediately.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["Regular inspection of cables, hydraulic system, safety locks and structure.", "Annual professional inspection is MANDATORY.", "All work orders logged in taskTracker."],
   },
 
   { code: "MCH-61", title: "Safe Operation of Elevated Work Platform", makeModel: "Various (Scissor Lift / Boom Lift)",
-    purpose: "This procedure covers the safe operation of elevated work platforms (EWPs) at Ranfurlie Golf Club, including scissor lifts, boom lifts and cherry pickers. EWPs are used for tree work, building maintenance, sign installation and other tasks at height. Only trained and licensed operators may use EWPs. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of elevated work platforms (EWPs) at Ranfurlie Golf Club, including scissor lifts, boom lifts and cherry pickers. EWPs are used for tree work, building maintenance, sign installation and other tasks at height. Only trained and licensed operators may use EWPs. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Falls from Height", desc: "The primary hazard. Falls from EWPs are frequently fatal. The platform can collapse, tip, or the operator can overreach and fall." },
       { label: "Electrocution", desc: "Contact with overhead power lines — often fatal. Minimum clearance distances must be maintained." },
@@ -1261,7 +1261,7 @@ module.exports = [
         "Place warning signage and barricades.",
         "Check the weather — do not operate in wind above 45 km/h or as specified by the manufacturer.",
       ]},
-      { heading: "Documentation", items: ["Scan Task Tracker QR code.", "Confirm operator training/licence."] },
+      { heading: "Documentation", items: ["Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.", "Confirm operator training/licence."] },
     ],
     operation: [
       { heading: "During Operation", items: [
@@ -1281,8 +1281,8 @@ module.exports = [
       { label: "Mechanical Failure at Height", text: "Stop work. Use the emergency lowering procedure. If the platform cannot be lowered, call for rescue — do not attempt to climb down." },
       { label: "Person Falls", text: "Call 000 immediately. Do not move the person if spinal injury is possible." },
     ],
-    postOps: ["Lower platform fully.", "Turn off. Remove key.", "End-of-shift inspection.", "Report faults or damage.", "Clean and store.", "Record in Task Tracker."],
-    maintenance: ["Regular inspection per manufacturer schedule.", "Annual professional inspection is MANDATORY.", "Logged in Task Tracker."],
+    postOps: ["Lower platform fully.", "Turn off. Remove key.", "End-of-shift inspection.", "Report faults or damage.", "Clean and store.", "Report any faults or damage in Slack #machinery."],
+    maintenance: ["Regular inspection per manufacturer schedule.", "Annual professional inspection is MANDATORY.", "Work orders logged in taskTracker."],
   },
 
   { code: "MCH-62", title: "Safe Use of Lithium-Ion Batteries & Equipment", makeModel: "Various (all lithium-ion battery-powered equipment)",
@@ -1322,7 +1322,7 @@ module.exports = [
         "Ensure the charging station is dry, cool (15–25°C) and away from direct sunlight.",
         "Use ONLY the manufacturer-approved charger for the specific battery.",
       ]},
-      { heading: "Documentation", items: ["Log battery charging in Task Tracker as part of machine pre-start."] },
+      { heading: "Documentation", items: ["Check battery charge as part of the TurfDog pre-start."] },
     ],
     operation: [
       { heading: "Charging", items: [
@@ -1361,7 +1361,7 @@ module.exports = [
       "Clean battery contacts with a dry cloth — no water or solvents.",
       "Replace batteries showing signs of degradation (reduced capacity, swelling, overheating).",
       "NEVER dispose of lithium batteries in general waste, recycling bins or landfill. Use the manufacturer's recycling program or an approved battery recycling facility.",
-      "All battery health checks logged in Task Tracker.",
+      "Report any battery damage, swelling or charging faults in Slack #machinery.",
     ],
   },
 ];

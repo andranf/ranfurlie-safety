@@ -69,6 +69,14 @@ Copy `backend/Code.gs` and `backend/Chem.gs` into the sheet's Apps Script editor
 
 `library/` holds the source .docx for each training module written here (`documents.json` has their settings, `questions.json` their knowledge checks). `library/drafts/` are modules that need site details (assembly points, kit locations, wardens etc.) filled in before they go into the Drive Library. The live copy of every document is the one in Drive.
 
+### Machinery SWPs (SWP-14 to SWP-51, WKS-07 to WKS-15)
+
+Built 28 Nov 2026 from `mch-data-*.js` with `node build-machinery.js` (generator `generate-mch.js`, review corrections in `mch-fixes.js`, codes/categories/groups/machines in the `PLAN` list, knowledge checks in `library/machinery-questions.js`). They went into Drive through `reviewImport` one at a time, so each live code matches the code printed in the document header, then live through `reviewDone` with their knowledge check, Machines tab links and a place in `FOCUS_QUEUE`.
+
+Left out on purpose: machines already covered by a live SWP (JD 2550 = SWP-05, JD 8000A = SWP-04, Z997R = SWP-13, eTriFlex 3370 = SWP-03, track loader = SWP-02, HD200 = SWP-12, 5800 = SWP-09, ProCore 648s = SWP-11, Sand Pro 5040/3040 = SWP-08, Kobelco = SWP-07, Workmans and Yamaha UMX = SWP-01), machines that have left the fleet (Gators, JD 7700A), and the Turf Troniq RMS (written for the 7700A).
+
+To change one: edit the data or `mch-fixes.js`, rebuild, and drop the new .docx into its Drive Library folder as a new version (it waits for review, then everyone re-signs).
+
 ## Staff who leave
 
 Untick *Active* on their Staff row (and note the date in Notes). They drop off the staff page, the Matrix, the 7am reminders and the #ohs push; their signatures stay in the Register.

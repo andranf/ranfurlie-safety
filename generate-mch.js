@@ -20,16 +20,17 @@ const noCellBorders = { top: noBorder, bottom: noBorder, left: noBorder, right: 
 
 function makeHeaderTable(swpCode, title, makeModel, issueDate, reviewDate, nextReview, authorisedBy) {
   return new Table({
-    width: { size: 100, type: WidthType.PERCENTAGE },
+    width: { size: 10464, type: WidthType.DXA },
+    columnWidths: [2616, 2616, 2616, 2616],
     layout: TableLayoutType.FIXED,
     rows: [
       // Row 1: Title row
       new TableRow({
         children: [
           new TableCell({
-            width: { size: 50, type: WidthType.PERCENTAGE },
+            width: { size: 5232, type: WidthType.DXA },
             columnSpan: 2,
-            shading: { type: ShadingType.SOLID, color: NAVY },
+            shading: { type: ShadingType.CLEAR, color: "auto", fill: NAVY },
             borders: cellBorders,
             verticalAlign: VerticalAlign.CENTER,
             children: [
@@ -42,8 +43,8 @@ function makeHeaderTable(swpCode, title, makeModel, issueDate, reviewDate, nextR
             ],
           }),
           new TableCell({
-            width: { size: 25, type: WidthType.PERCENTAGE },
-            shading: { type: ShadingType.SOLID, color: LIGHT_GREY },
+            width: { size: 2616, type: WidthType.DXA },
+            shading: { type: ShadingType.CLEAR, color: "auto", fill: LIGHT_GREY },
             borders: cellBorders,
             verticalAlign: VerticalAlign.CENTER,
             children: [
@@ -58,8 +59,8 @@ function makeHeaderTable(swpCode, title, makeModel, issueDate, reviewDate, nextR
             ],
           }),
           new TableCell({
-            width: { size: 25, type: WidthType.PERCENTAGE },
-            shading: { type: ShadingType.SOLID, color: LIGHT_GREY },
+            width: { size: 2616, type: WidthType.DXA },
+            shading: { type: ShadingType.CLEAR, color: "auto", fill: LIGHT_GREY },
             borders: cellBorders,
             verticalAlign: VerticalAlign.CENTER,
             children: [
@@ -79,7 +80,7 @@ function makeHeaderTable(swpCode, title, makeModel, issueDate, reviewDate, nextR
       new TableRow({
         children: [
           new TableCell({
-            width: { size: 25, type: WidthType.PERCENTAGE },
+            width: { size: 2616, type: WidthType.DXA },
             borders: cellBorders,
             verticalAlign: VerticalAlign.CENTER,
             children: [new Paragraph({ children: [
@@ -87,7 +88,7 @@ function makeHeaderTable(swpCode, title, makeModel, issueDate, reviewDate, nextR
             ]})],
           }),
           new TableCell({
-            width: { size: 25, type: WidthType.PERCENTAGE },
+            width: { size: 2616, type: WidthType.DXA },
             borders: cellBorders,
             verticalAlign: VerticalAlign.CENTER,
             children: [new Paragraph({ children: [
@@ -95,7 +96,7 @@ function makeHeaderTable(swpCode, title, makeModel, issueDate, reviewDate, nextR
             ]})],
           }),
           new TableCell({
-            width: { size: 25, type: WidthType.PERCENTAGE },
+            width: { size: 2616, type: WidthType.DXA },
             borders: cellBorders,
             verticalAlign: VerticalAlign.CENTER,
             children: [new Paragraph({ children: [
@@ -103,7 +104,7 @@ function makeHeaderTable(swpCode, title, makeModel, issueDate, reviewDate, nextR
             ]})],
           }),
           new TableCell({
-            width: { size: 25, type: WidthType.PERCENTAGE },
+            width: { size: 2616, type: WidthType.DXA },
             borders: cellBorders,
             verticalAlign: VerticalAlign.CENTER,
             children: [new Paragraph({ children: [
@@ -116,7 +117,7 @@ function makeHeaderTable(swpCode, title, makeModel, issueDate, reviewDate, nextR
       new TableRow({
         children: [
           new TableCell({
-            width: { size: 25, type: WidthType.PERCENTAGE },
+            width: { size: 2616, type: WidthType.DXA },
             borders: cellBorders,
             verticalAlign: VerticalAlign.CENTER,
             children: [new Paragraph({ children: [
@@ -124,7 +125,7 @@ function makeHeaderTable(swpCode, title, makeModel, issueDate, reviewDate, nextR
             ]})],
           }),
           new TableCell({
-            width: { size: 75, type: WidthType.PERCENTAGE },
+            width: { size: 7848, type: WidthType.DXA },
             columnSpan: 3,
             borders: cellBorders,
             verticalAlign: VerticalAlign.CENTER,
@@ -141,7 +142,7 @@ function makeHeaderTable(swpCode, title, makeModel, issueDate, reviewDate, nextR
 function warningParagraph() {
   return new Paragraph({
     spacing: { before: 200, after: 200 },
-    shading: { type: ShadingType.SOLID, color: "FFF3CD" },
+    shading: { type: ShadingType.CLEAR, color: "auto", fill: "FFF3CD" },
     children: [
       new TextRun({ text: "⚠ DO NOT ", bold: true, size: 22, font: "Calibri", color: RED_ACCENT }),
       new TextRun({ text: "use equipment unless you have been trained in its safe use and operation, have read the user manual and conducted a risk assessment.", bold: true, size: 22, font: "Calibri", color: DARK_GREY }),
@@ -152,7 +153,7 @@ function warningParagraph() {
 function sectionHeading(text) {
   return new Paragraph({
     spacing: { before: 300, after: 100 },
-    shading: { type: ShadingType.SOLID, color: NAVY },
+    shading: { type: ShadingType.CLEAR, color: "auto", fill: NAVY },
     children: [
       new TextRun({ text: "  " + text, bold: true, size: 24, font: "Calibri", color: WHITE }),
     ],
@@ -218,8 +219,8 @@ function competentPersonsTable() {
   const headerRow = new TableRow({
     children: ["Name", "Position", "Signature", "Date"].map(h =>
       new TableCell({
-        width: { size: 25, type: WidthType.PERCENTAGE },
-        shading: { type: ShadingType.SOLID, color: NAVY },
+        width: { size: 2616, type: WidthType.DXA },
+        shading: { type: ShadingType.CLEAR, color: "auto", fill: NAVY },
         borders: cellBorders,
         children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [
           new TextRun({ text: h, bold: true, size: 20, font: "Calibri", color: WHITE }),
@@ -233,7 +234,7 @@ function competentPersonsTable() {
     emptyRows.push(new TableRow({
       children: [0, 1, 2, 3].map(() =>
         new TableCell({
-          width: { size: 25, type: WidthType.PERCENTAGE },
+          width: { size: 2616, type: WidthType.DXA },
           borders: cellBorders,
           children: [new Paragraph({ children: [new TextRun({ text: "", size: 20, font: "Calibri" })] })],
         })
@@ -242,7 +243,8 @@ function competentPersonsTable() {
   }
 
   return new Table({
-    width: { size: 100, type: WidthType.PERCENTAGE },
+    width: { size: 10464, type: WidthType.DXA },
+    columnWidths: [2616, 2616, 2616, 2616],
     layout: TableLayoutType.FIXED,
     rows: [headerRow, ...emptyRows],
   });
@@ -256,16 +258,16 @@ function legislationSection() {
     bulletItem("AS/NZS 4024.1 Safety of Machinery", "General principles for design, risk assessment, and safeguarding of machinery."),
     bulletItem("Dangerous Goods (Storage and Handling) Regulations 2012 (Vic)", "Requirements for fuels, oils, hydraulic fluids and other dangerous goods on site."),
     bulletItem("Environment Protection Act 2017 (Vic)", "General environmental duty: prevent harm to human health and the environment from pollution and waste."),
-    bulletItem("EPA Victoria Noise Regulations", "Residential noise limits for equipment operation near boundaries — combustion equipment restricted before 7am weekdays, 9am weekends/public holidays."),
+    bulletItem("Environment Protection Regulations 2021 (Vic) — noise", "No combustion-engine equipment before 7:00am or after 8:00pm on weekdays, or before 9:00am or after 8:00pm on weekends and public holidays. Start in the middle of the course and work towards the residential boundaries."),
   ];
 }
 
 function recordKeepingSection() {
   return [
     sectionHeading("RECORD KEEPING"),
-    bulletItem("Pre-Start Checks", "Recorded via the Task Tracker QR code system before each use. Scan the QR code on the machine to log your inspection."),
-    bulletItem("Maintenance & Repairs", "All servicing, faults and repairs logged in Task Tracker under the machine's asset record."),
-    bulletItem("Training Records", "Operator competency sign-off recorded in the Competent Persons table below and in the site training register."),
+    bulletItem("Pre-Start Checks", "Completed in TurfDog before each use, ending with the staff acknowledgement. Faults found are tagged out and reported in Slack #machinery."),
+    bulletItem("Maintenance & Repairs", "All servicing and repairs logged as work orders in taskTracker. Report faults in Slack #machinery so they reach the mechanic's worklist."),
+    bulletItem("Training Records", "This SWP is read and signed on Ranfurlie Safety. Operator competency sign-off is recorded in the Competent Persons table below."),
     bulletItem("Incident Reports", "Any incidents, near-misses or hazards reported immediately via Slack #ohs channel and the incident report form."),
     bulletItem("TurfDog", "Daily job assignments reference machine allocation — confirm your assignment in TurfDog each morning."),
   ];

@@ -6,7 +6,7 @@ module.exports = [
     code: "MCH-13",
     title: "Safe Operation of JD HPX815E Gator",
     makeModel: "John Deere HPX815E Gator",
-    purpose: "This procedure covers the safe operation of the John Deere HPX815E Gator utility vehicle at Ranfurlie Golf Club. The Gator is the primary transport and light-duty utility vehicle on the course, used for moving staff, tools, materials and light loads. It is not a passenger vehicle and strict rules apply to its operation on the golf course. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the John Deere HPX815E Gator utility vehicle at Ranfurlie Golf Club. The Gator is the primary transport and light-duty utility vehicle on the course, used for moving staff, tools, materials and light loads. It is not a passenger vehicle and strict rules apply to its operation on the golf course. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Rollover / Tip", desc: "The Gator has a relatively high centre of gravity when loaded. Sharp turns, slopes, uneven terrain and overloaded cargo beds increase rollover risk significantly." },
       { label: "Collision", desc: "Limited braking capability compared to road vehicles. Wet grass, gravel paths and slopes extend stopping distances. Risk of collision with golfers, other vehicles and fixed objects." },
@@ -49,7 +49,7 @@ module.exports = [
         "If towing, check the trailer hitch, safety chain and trailer tyre condition.",
       ]},
       { heading: "Documentation", items: [
-        "Scan the Task Tracker QR code to log the pre-start inspection.",
+        "Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.",
         "Check TurfDog for the day's vehicle assignment.",
       ]},
     ],
@@ -89,13 +89,13 @@ module.exports = [
       "Remove all tools and materials from the cargo bed.",
       "Check for damage, leaks or tyre issues.",
       "Refuel at the fuel bay with the engine off.",
-      "Record hours and defects in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
       "Park in the designated shed position.",
     ],
     maintenance: [
       "Daily: Check fluid levels, tyre pressure, lights, brakes.",
       "Weekly: Grease zerks, inspect drive belt, check air filter.",
-      "Per manufacturer schedule: Oil changes, filter replacements, full service. Logged in Task Tracker.",
+      "Per manufacturer schedule: Oil changes, filter replacements, full service. Work orders logged in taskTracker.",
       "Any mechanical issues — report immediately. Do not operate a faulty Gator.",
     ],
   },
@@ -105,7 +105,7 @@ module.exports = [
     code: "MCH-14",
     title: "Safe Operation of Yamaha UMX Heavy Duty",
     makeModel: "Yamaha UMX Heavy Duty",
-    purpose: "This procedure covers the safe operation of the Yamaha UMX Heavy Duty utility vehicle at Ranfurlie Golf Club. The UMX is used as a workhorse utility vehicle for transporting staff, tools and materials around the course. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Yamaha UMX Heavy Duty utility vehicle at Ranfurlie Golf Club. The UMX is used as a workhorse utility vehicle for transporting staff, tools and materials around the course. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Rollover / Tip", desc: "High centre of gravity when loaded on uneven terrain and slopes." },
       { label: "Collision", desc: "Sharing paths with golfers and other vehicles. Limited braking on wet grass and slopes." },
@@ -133,7 +133,7 @@ module.exports = [
         "Check the seatbelt.",
       ]},
       { heading: "Documentation", items: [
-        "Scan the Task Tracker QR code.",
+        "Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.",
         "Check TurfDog for vehicle assignment.",
       ]},
     ],
@@ -158,11 +158,11 @@ module.exports = [
       "Clear the cargo area.",
       "Check for damage or leaks.",
       "Refuel at the fuel bay with engine off.",
-      "Record hours and defects in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
     ],
     maintenance: [
       "Daily: Check fluids, tyres, lights, brakes.",
-      "Per manufacturer schedule: Full service. Logged in Task Tracker.",
+      "Per manufacturer schedule: Full service. Work orders logged in taskTracker.",
       "Report any mechanical issues immediately.",
     ],
   },
@@ -172,7 +172,7 @@ module.exports = [
     code: "MCH-15",
     title: "Safe Operation of Toro GTX Lithium Workman",
     makeModel: "Toro Workman GTX Lithium-Ion",
-    purpose: "This procedure covers the safe operation of the Toro Workman GTX Lithium electric utility vehicle at Ranfurlie Golf Club. The GTX is a battery-powered workhorse used for transporting staff, tools, materials and towing implements. Its lithium-ion battery system introduces specific electrical and charging safety requirements. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Toro Workman GTX Lithium electric utility vehicle at Ranfurlie Golf Club. The GTX is a battery-powered workhorse used for transporting staff, tools, materials and towing implements. Its lithium-ion battery system introduces specific electrical and charging safety requirements. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Rollover / Tip", desc: "Batteries add weight low in the chassis but the vehicle is still vulnerable to tip-over on slopes, especially when loaded or towing." },
       { label: "Collision", desc: "Very quiet electric operation — golfers and bystanders may not hear the vehicle approaching." },
@@ -206,7 +206,7 @@ module.exports = [
         "Check the emergency stop (if equipped).",
       ]},
       { heading: "Documentation", items: [
-        "Scan the Task Tracker QR code.",
+        "Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.",
         "Check TurfDog for vehicle assignment.",
         "Record battery charge level at start.",
       ]},
@@ -241,12 +241,12 @@ module.exports = [
       "Connect to charger in the designated area.",
       "Clear the cargo bed.",
       "Check for damage.",
-      "Record hours, battery level and defects in Task Tracker.",
+      "Note the battery level and report any faults or damage in Slack #machinery.",
     ],
     maintenance: [
       "Daily: Check battery level, tyres, brakes, lights, horn.",
       "Weekly: Inspect battery compartment, check charging port for debris.",
-      "Per manufacturer schedule: Battery health check, full service by Toro dealer. Logged in Task Tracker.",
+      "Per manufacturer schedule: Battery health check, full service by Toro dealer. Work orders logged in taskTracker.",
       "Only Toro-authorised technicians may work on the high-voltage battery system.",
     ],
   },
@@ -256,7 +256,7 @@ module.exports = [
     code: "MCH-16",
     title: "Safe Operation of Mitsubishi Triton Ute",
     makeModel: "Mitsubishi Triton",
-    purpose: "This procedure covers the safe operation of the Mitsubishi Triton utility vehicle (ute) at Ranfurlie Golf Club. The Triton is used for on-road and on-course transport of staff, tools, materials and towing trailers. As a registered road vehicle, it must comply with Victorian road rules when driven on public roads. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Mitsubishi Triton utility vehicle (ute) at Ranfurlie Golf Club. The Triton is used for on-road and on-course transport of staff, tools, materials and towing trailers. As a registered road vehicle, it must comply with Victorian road rules when driven on public roads. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Road Traffic", desc: "The Triton is driven on public roads — collision risk with other vehicles, pedestrians and cyclists." },
       { label: "Rollover", desc: "4WD utes have a higher centre of gravity than cars. Loaded trays and towing raise the centre of gravity further." },
@@ -287,7 +287,7 @@ module.exports = [
       { heading: "Documentation", items: [
         "Ensure the vehicle is registered and insured.",
         "Confirm you hold a valid driver's licence for this vehicle class.",
-        "Scan the Task Tracker QR code.",
+        "Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.",
       ]},
     ],
     operation: [
@@ -317,7 +317,7 @@ module.exports = [
       "Secure the tray and remove any loads.",
       "Check for damage.",
       "Refuel at the fuel bay.",
-      "Record any defects in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
     ],
     maintenance: [
       "Daily: Walk-around check, fluid levels, tyre pressure.",
@@ -332,7 +332,7 @@ module.exports = [
     code: "MCH-17",
     title: "Safe Operation of JD 3520 / Kubota L5740 Tractor",
     makeModel: "John Deere 3520 / Kubota L5740",
-    purpose: "This procedure covers the safe operation of the John Deere 3520 and Kubota L5740 tractors at Ranfurlie Golf Club. These tractors are used for a wide range of tasks including towing implements, verti-draining, topdressing, slashing, and general earthworks. They are heavy machines with PTO, hydraulic and implement hazards that require thorough training. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the John Deere 3520 and Kubota L5740 tractors at Ranfurlie Golf Club. These tractors are used for a wide range of tasks including towing implements, verti-draining, topdressing, slashing, and general earthworks. They are heavy machines with PTO, hydraulic and implement hazards that require thorough training. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Rollover", desc: "Tractors are the leading cause of workplace death in Australian agriculture. Rollover risk on slopes, uneven terrain, near ditches and when towing — the machine weighs 2,500+ kg." },
       { label: "PTO Entanglement", desc: "The power take-off shaft spins at 540 or 1000 RPM and will catch and wrap loose clothing, hair, lanyards or limbs in a fraction of a second. PTO entanglement is almost always fatal or results in amputation." },
@@ -379,7 +379,7 @@ module.exports = [
         "Identify overhead powerlines (minimum clearance distances apply).",
       ]},
       { heading: "Documentation", items: [
-        "Scan the Task Tracker QR code.",
+        "Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.",
         "Ensure operator is trained and authorised for this tractor AND the implement being used.",
         "Conduct a task-specific risk assessment.",
       ]},
@@ -426,13 +426,13 @@ module.exports = [
       "Clean the tractor and implement.",
       "Inspect for damage, leaks or wear.",
       "Refuel at the fuel bay.",
-      "Record hours and defects in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
       "Park in the designated shed position.",
     ],
     maintenance: [
       "Daily: Check fluid levels, tyre pressures, PTO guard condition, grease zerks.",
       "Weekly: Inspect hydraulic hoses, belts, air filter, lights.",
-      "Per manufacturer schedule: Full service by the mechanic or authorised dealer. Logged in Task Tracker.",
+      "Per manufacturer schedule: Full service by the mechanic or authorised dealer. Work orders logged in taskTracker.",
       "PTO guards must be checked before every use — NEVER operate without the guard in place.",
     ],
   },
@@ -442,7 +442,7 @@ module.exports = [
     code: "MCH-18",
     title: "Safe Operation of Massey Ferguson FL2850 Front Loader",
     makeModel: "Massey Ferguson FL2850",
-    purpose: "This procedure covers the safe operation of the Massey Ferguson FL2850 front-end loader at Ranfurlie Golf Club. The front loader is used for moving sand, soil, mulch, aggregate and other bulk materials. It is a heavy machine that requires specific training for safe operation. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Massey Ferguson FL2850 front-end loader at Ranfurlie Golf Club. The front loader is used for moving sand, soil, mulch, aggregate and other bulk materials. It is a heavy machine that requires specific training for safe operation. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Rollover / Tip", desc: "High centre of gravity when the bucket is raised. Overloading, operating on slopes, and sudden turns dramatically increase tip-over risk." },
       { label: "Crush / Struck-By", desc: "Being caught between the loader arms and frame. Being struck by the bucket or its contents. Loads falling from the raised bucket." },
@@ -485,7 +485,7 @@ module.exports = [
         "Identify overhead hazards: powerlines, structures, trees.",
       ]},
       { heading: "Documentation", items: [
-        "Scan the Task Tracker QR code.",
+        "Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.",
         "Confirm operator training for this specific machine.",
       ]},
     ],
@@ -513,11 +513,11 @@ module.exports = [
       "Park on level ground. Engage park brake. Turn off engine. Remove key.",
       "Clean the machine.",
       "Inspect for damage, leaks or wear.",
-      "Record hours and defects in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
     ],
     maintenance: [
       "Daily: Check fluid levels, bucket pins, hydraulic hoses, tyre pressure.",
-      "Per manufacturer schedule: Full service. Logged in Task Tracker.",
+      "Per manufacturer schedule: Full service. Work orders logged in taskTracker.",
       "Only trained operators may adjust or replace bucket cutting edges or pins.",
     ],
   },
@@ -527,7 +527,7 @@ module.exports = [
     code: "MCH-19",
     title: "Safe Operation of New Holland C227 Track Loader",
     makeModel: "New Holland C227",
-    purpose: "This procedure covers the safe operation of the New Holland C227 track loader (compact track loader / CTL) at Ranfurlie Golf Club. The track loader is used for earthworks, material handling, grading and other construction-type tasks on the course. Its rubber tracks distribute weight better than wheeled loaders but can still damage turf if operated carelessly. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the New Holland C227 track loader (compact track loader / CTL) at Ranfurlie Golf Club. The track loader is used for earthworks, material handling, grading and other construction-type tasks on the course. Its rubber tracks distribute weight better than wheeled loaders but can still damage turf if operated carelessly. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Machine Rollover", desc: "Increased risk on undulating fairways, bunker edges and embankments." },
       { label: "Turf Damage", desc: "Tracks and attachments can cause divots or rutting on fine-cut turf — heavy weight on sensitive surfaces." },
@@ -566,7 +566,7 @@ module.exports = [
         "Be aware of golfers — communicate closures of work zones if necessary.",
       ]},
       { heading: "Documentation", items: [
-        "Scan the Task Tracker QR code.",
+        "Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.",
         "Confirm operator is trained for this specific machine.",
         "Review the Safe Work Method Statement or this SWP.",
       ]},
@@ -601,12 +601,12 @@ module.exports = [
       "Turn off the engine. Remove the key.",
       "Clean tracks and attachments — remove sand, grass and debris.",
       "Inspect for damage, leaks or wear. Report findings.",
-      "Record hours and defects in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
       "Store in a secure location. Lock hatches and compartments.",
     ],
     maintenance: [
       "Daily: Clean tracks and attachments, check fluid levels, inspect hoses.",
-      "Per manufacturer schedule: Full service by the mechanic or authorised dealer. Logged in Task Tracker.",
+      "Per manufacturer schedule: Full service by the mechanic or authorised dealer. Work orders logged in taskTracker.",
       "Track tension must be checked regularly — loose tracks can derail, over-tight tracks cause premature wear.",
     ],
   },
@@ -616,7 +616,7 @@ module.exports = [
     code: "MCH-20",
     title: "Safe Operation of Titan Bucket Loader",
     makeModel: "Titan Bucket Loader",
-    purpose: "This procedure covers the safe operation of the Titan bucket loader attachment at Ranfurlie Golf Club. The bucket loader is a tractor-mounted implement used for moving soil, sand, mulch and other bulk materials. Safe operation depends on correct hitching, load management and awareness of tip-over risk. Service records are maintained through Task Tracker.",
+    purpose: "This procedure covers the safe operation of the Titan bucket loader attachment at Ranfurlie Golf Club. The bucket loader is a tractor-mounted implement used for moving soil, sand, mulch and other bulk materials. Safe operation depends on correct hitching, load management and awareness of tip-over risk. Servicing and repairs are logged as work orders in taskTracker.",
     hazards: [
       { label: "Tip-Over", desc: "Raised bucket raises the tractor's centre of gravity. Overloading and operating on slopes with a full bucket is the primary tip-over risk." },
       { label: "Crush / Struck-By", desc: "Being caught between the bucket and frame. Material falling from the bucket. Bucket dropping due to hydraulic failure." },
@@ -648,7 +648,7 @@ module.exports = [
         "Establish exclusion zone — no people within the swing radius.",
       ]},
       { heading: "Documentation", items: [
-        "Scan the Task Tracker QR code.",
+        "Complete the TurfDog pre-start for this machine before use, including the staff acknowledgement at the end. Any fault found: tag the machine out and report it in Slack #machinery.",
       ]},
     ],
     operation: [
@@ -671,13 +671,13 @@ module.exports = [
       "Lower the bucket to the ground.",
       "Shut down the tractor. Remove key.",
       "Inspect the bucket for damage.",
-      "Record usage in Task Tracker.",
+      "Report any faults or damage in Slack #machinery.",
     ],
     maintenance: [
       "Daily: Inspect pins, cutting edge, hydraulic connections.",
       "Grease pivot points per schedule.",
       "Replace worn cutting edges before they reach the structural bucket body.",
-      "All maintenance logged in Task Tracker.",
+      "All servicing and repairs logged as work orders in taskTracker.",
     ],
   },
 ];
