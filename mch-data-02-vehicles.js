@@ -1,0 +1,683 @@
+// MCH-13 through MCH-20: Vehicles, Tractors & Loaders
+
+module.exports = [
+  // ─── MCH-13: JD HPX815E Gator ───
+  {
+    code: "MCH-13",
+    title: "Safe Operation of JD HPX815E Gator",
+    makeModel: "John Deere HPX815E Gator",
+    purpose: "This procedure covers the safe operation of the John Deere HPX815E Gator utility vehicle at Ranfurlie Golf Club. The Gator is the primary transport and light-duty utility vehicle on the course, used for moving staff, tools, materials and light loads. It is not a passenger vehicle and strict rules apply to its operation on the golf course. Service records are maintained through Task Tracker.",
+    hazards: [
+      { label: "Rollover / Tip", desc: "The Gator has a relatively high centre of gravity when loaded. Sharp turns, slopes, uneven terrain and overloaded cargo beds increase rollover risk significantly." },
+      { label: "Collision", desc: "Limited braking capability compared to road vehicles. Wet grass, gravel paths and slopes extend stopping distances. Risk of collision with golfers, other vehicles and fixed objects." },
+      { label: "Ejection", desc: "No doors or cab structure on most models. Operators and passengers can be thrown from the vehicle during sudden manoeuvres or rollovers." },
+      { label: "Crush / Run-Over", desc: "Reversing without checking behind. Loose loads shifting during transport. Vehicle rolling on slopes if park brake is not engaged." },
+      { label: "Load Hazards", desc: "Unsecured loads can shift during transport, causing loss of control. Overloaded cargo beds change the vehicle's handling characteristics." },
+      { label: "Noise", desc: "Diesel engine noise requires hearing protection during extended operation." },
+      { label: "Fuel & Fire", desc: "Diesel fuel refuelling hazards. Hot exhaust components near dry grass." },
+      { label: "Golfer Interaction", desc: "Sharing paths with golfers and golf carts. Speed differential creates collision risk." },
+    ],
+    ppeMandatory: [
+      "Steel-capped boots.",
+      "Seatbelt — must be worn at all times.",
+      "High-visibility clothing.",
+    ],
+    ppeRecommended: [
+      "Hearing protection for extended operation.",
+      "Sunscreen and hat.",
+      "Safety glasses when carrying dusty or loose loads.",
+    ],
+    preOps: [
+      { heading: "Vehicle Inspection", items: [
+        "Check fuel, engine oil and coolant levels.",
+        "Inspect tyres for pressure, wear and damage.",
+        "Test brakes (service and park), steering and throttle.",
+        "Check lights, horn and reverse buzzer.",
+        "Inspect the cargo bed: tailgate secure, bed pins in place, no loose items.",
+        "Check the seatbelt for wear and function.",
+        "Look under the vehicle for fluid leaks.",
+      ]},
+      { heading: "Safety Systems", items: [
+        "Test the park brake — the vehicle must hold on a slope.",
+        "Verify the speed limiter is set (if equipped) — maximum 20 km/h on course.",
+        "Check mirrors (if fitted).",
+      ]},
+      { heading: "Load Planning", items: [
+        "Plan your load — do not exceed the rated cargo capacity.",
+        "Secure all loads with straps, bungees or the cargo net. Loose loads are not acceptable.",
+        "Place heavy items low and centred in the cargo bed.",
+        "If towing, check the trailer hitch, safety chain and trailer tyre condition.",
+      ]},
+      { heading: "Documentation", items: [
+        "Scan the Task Tracker QR code to log the pre-start inspection.",
+        "Check TurfDog for the day's vehicle assignment.",
+      ]},
+    ],
+    operation: [
+      { heading: "Start-Up", items: [
+        "Sit in the driver's seat and fasten the seatbelt.",
+        "Ensure the park brake is engaged.",
+        "Start the engine. Check gauges for warnings.",
+        "Release the park brake. Select gear and move off slowly.",
+      ]},
+      { heading: "Driving on Course", items: [
+        "Maximum speed 20 km/h on the course — reduce to 10 km/h near greens, tees and groups of golfers.",
+        "Stay on cart paths where possible. Drive on turf only when necessary for maintenance access.",
+        "Avoid driving on greens, tee boxes and bunkers at all times.",
+        "Yield to golfers at all times. Stop and wait for groups to pass or play their shots.",
+        "Use the horn when approaching blind corners or intersections.",
+        "Drive slowly on wet grass — braking distances are significantly increased.",
+        "On slopes, drive straight up or down — never across. Use low gear on steep grades.",
+        "Keep all body parts inside the vehicle. No feet on the dashboard or hanging outside.",
+        "Passengers in the passenger seat only — never in the cargo bed while moving.",
+      ]},
+      { heading: "Loading & Unloading", items: [
+        "Park on level ground with the park brake engaged before loading or unloading.",
+        "Use proper manual handling techniques when loading heavy items.",
+        "Secure all loads before moving — straps on, tailgate latched.",
+        "When tipping the cargo bed, ensure the area behind is clear.",
+      ]},
+    ],
+    emergency: [
+      { label: "Rollover", text: "Stay in the seat with the seatbelt fastened. Do not jump out. After the vehicle stops, turn off the engine. Check for injuries. Call for help." },
+      { label: "Collision", text: "Stop immediately. Check for injuries to all parties. Call 000 if anyone is hurt. Report to supervisor. Do not move the vehicle until the scene is assessed." },
+      { label: "Brake Failure", text: "Steer towards an uphill slope or soft ground. Use the park brake as a secondary brake. Turn off the engine. Do not use trees or structures to stop unless no other option." },
+      { label: "Fire", text: "Stop the vehicle, turn off the engine. Move to a safe distance. Use a fire extinguisher if safe. Call 000 for larger fires." },
+    ],
+    postOps: [
+      "Park on level ground. Engage the park brake. Turn off the engine. Remove the key.",
+      "Remove all tools and materials from the cargo bed.",
+      "Check for damage, leaks or tyre issues.",
+      "Refuel at the fuel bay with the engine off.",
+      "Record hours and defects in Task Tracker.",
+      "Park in the designated shed position.",
+    ],
+    maintenance: [
+      "Daily: Check fluid levels, tyre pressure, lights, brakes.",
+      "Weekly: Grease zerks, inspect drive belt, check air filter.",
+      "Per manufacturer schedule: Oil changes, filter replacements, full service. Logged in Task Tracker.",
+      "Any mechanical issues — report immediately. Do not operate a faulty Gator.",
+    ],
+  },
+
+  // ─── MCH-14: Yamaha UMX Heavy Duty ───
+  {
+    code: "MCH-14",
+    title: "Safe Operation of Yamaha UMX Heavy Duty",
+    makeModel: "Yamaha UMX Heavy Duty",
+    purpose: "This procedure covers the safe operation of the Yamaha UMX Heavy Duty utility vehicle at Ranfurlie Golf Club. The UMX is used as a workhorse utility vehicle for transporting staff, tools and materials around the course. Service records are maintained through Task Tracker.",
+    hazards: [
+      { label: "Rollover / Tip", desc: "High centre of gravity when loaded on uneven terrain and slopes." },
+      { label: "Collision", desc: "Sharing paths with golfers and other vehicles. Limited braking on wet grass and slopes." },
+      { label: "Ejection", desc: "Open-sided vehicle. Operators can be thrown during sharp turns or rollovers." },
+      { label: "Load Shift", desc: "Unsecured loads can slide and shift, affecting stability and control." },
+      { label: "Crush / Run-Over", desc: "Reversing without checking. Vehicle rolling on slopes." },
+      { label: "Fuel / Fire", desc: "Petrol fuel — highly flammable vapour during refuelling." },
+    ],
+    ppeMandatory: [
+      "Steel-capped boots.",
+      "Seatbelt — worn at all times.",
+      "High-visibility clothing.",
+    ],
+    ppeRecommended: [
+      "Sunscreen and hat.",
+      "Safety glasses when carrying dusty loads.",
+    ],
+    preOps: [
+      { heading: "Vehicle Inspection", items: [
+        "Check fuel and oil levels.",
+        "Inspect tyres for pressure and condition.",
+        "Test brakes, steering and park brake.",
+        "Check lights, horn and reverse buzzer.",
+        "Inspect the cargo area and ensure it is clear of loose items.",
+        "Check the seatbelt.",
+      ]},
+      { heading: "Documentation", items: [
+        "Scan the Task Tracker QR code.",
+        "Check TurfDog for vehicle assignment.",
+      ]},
+    ],
+    operation: [
+      { heading: "Start-Up", items: [
+        "Sit in the driver's seat. Fasten the seatbelt.",
+        "Engage the park brake. Start the engine. Check gauges.",
+        "Release the park brake. Move off slowly.",
+      ]},
+      { heading: "Driving", items: [
+        "Maximum 20 km/h on course. 10 km/h near greens, tees and golfers.",
+        "Stay on cart paths where possible.",
+        "Never drive on greens, tee boxes or bunkers.",
+        "Yield to golfers at all times.",
+        "Drive straight up and down slopes — never across.",
+        "No passengers in the cargo area while moving.",
+        "Secure all loads before moving.",
+      ]},
+    ],
+    postOps: [
+      "Park on level ground. Engage park brake. Turn off engine. Remove key.",
+      "Clear the cargo area.",
+      "Check for damage or leaks.",
+      "Refuel at the fuel bay with engine off.",
+      "Record hours and defects in Task Tracker.",
+    ],
+    maintenance: [
+      "Daily: Check fluids, tyres, lights, brakes.",
+      "Per manufacturer schedule: Full service. Logged in Task Tracker.",
+      "Report any mechanical issues immediately.",
+    ],
+  },
+
+  // ─── MCH-15: Toro GTX Lithium Workman ───
+  {
+    code: "MCH-15",
+    title: "Safe Operation of Toro GTX Lithium Workman",
+    makeModel: "Toro Workman GTX Lithium-Ion",
+    purpose: "This procedure covers the safe operation of the Toro Workman GTX Lithium electric utility vehicle at Ranfurlie Golf Club. The GTX is a battery-powered workhorse used for transporting staff, tools, materials and towing implements. Its lithium-ion battery system introduces specific electrical and charging safety requirements. Service records are maintained through Task Tracker.",
+    hazards: [
+      { label: "Rollover / Tip", desc: "Batteries add weight low in the chassis but the vehicle is still vulnerable to tip-over on slopes, especially when loaded or towing." },
+      { label: "Collision", desc: "Very quiet electric operation — golfers and bystanders may not hear the vehicle approaching." },
+      { label: "Electrical / Battery Hazards", desc: "High-voltage lithium-ion battery system. Shock risk during maintenance or if casing is damaged. Thermal runaway risk if battery is punctured, crushed or overheated." },
+      { label: "Battery Fire", desc: "Lithium battery fires produce toxic fumes and are extremely difficult to extinguish. Damaged batteries can reignite hours after initial fire." },
+      { label: "Ejection", desc: "Open-sided vehicle — same ejection risks as other utility vehicles." },
+      { label: "Load Shift", desc: "Unsecured loads affect stability, especially on slopes." },
+      { label: "Silent Operation", desc: "Bystanders and golfers may not hear the vehicle — increased collision risk in shared areas." },
+    ],
+    ppeMandatory: [
+      "Steel-capped boots.",
+      "Seatbelt — worn at all times.",
+      "High-visibility clothing — critical due to quiet operation.",
+    ],
+    ppeRecommended: [
+      "Insulated gloves for any battery compartment work.",
+      "Sunscreen and hat.",
+    ],
+    preOps: [
+      { heading: "Vehicle Inspection", items: [
+        "Check the battery charge level on the dashboard — ensure sufficient charge for the planned work.",
+        "Inspect the battery compartment for damage, leaks or unusual odours. Do NOT operate if the battery appears damaged.",
+        "Inspect tyres for pressure and condition.",
+        "Test brakes, steering and park brake.",
+        "Check lights, horn and reverse buzzer — especially important as the vehicle is very quiet.",
+        "Inspect the cargo bed and tow hitch.",
+      ]},
+      { heading: "Safety Systems", items: [
+        "Test the park brake.",
+        "Verify the horn works — use it frequently due to quiet operation.",
+        "Check the emergency stop (if equipped).",
+      ]},
+      { heading: "Documentation", items: [
+        "Scan the Task Tracker QR code.",
+        "Check TurfDog for vehicle assignment.",
+        "Record battery charge level at start.",
+      ]},
+    ],
+    operation: [
+      { heading: "Start-Up", items: [
+        "Sit in the driver's seat. Fasten the seatbelt.",
+        "Turn the key to 'on'. Check the dashboard for fault codes or low battery warnings.",
+        "Release the park brake. Move off slowly.",
+      ]},
+      { heading: "Driving", items: [
+        "Maximum 20 km/h on course. 10 km/h near greens, tees and golfers.",
+        "USE THE HORN frequently when approaching blind corners, intersections or groups of people.",
+        "Same driving rules as MCH-13 (Gator) and MCH-14 (UMX).",
+        "Monitor battery level — return for charging before it drops below 15%.",
+        "The vehicle has regenerative braking — be aware of the different braking feel compared to diesel vehicles.",
+      ]},
+      { heading: "Charging", items: [
+        "Park on the designated charging pad.",
+        "Connect the charger using the manufacturer-approved cable only.",
+        "Charge in a well-ventilated area away from flammable materials.",
+        "Do not charge a damaged or swollen battery. Report it immediately.",
+      ]},
+    ],
+    emergency: [
+      { label: "Battery Fire / Thermal Runaway", text: "Evacuate the area immediately. Do NOT attempt to extinguish a lithium battery fire with water or a standard extinguisher. Call 000. Keep people at least 15 metres away. Toxic fumes are produced." },
+      { label: "Electrical Fault", text: "Turn off the vehicle. Do not touch exposed wiring. Report to the mechanic." },
+      { label: "Collision / Rollover", text: "Same procedures as MCH-13 (Gator)." },
+    ],
+    postOps: [
+      "Park on level ground. Engage park brake. Turn off the vehicle.",
+      "Connect to charger in the designated area.",
+      "Clear the cargo bed.",
+      "Check for damage.",
+      "Record hours, battery level and defects in Task Tracker.",
+    ],
+    maintenance: [
+      "Daily: Check battery level, tyres, brakes, lights, horn.",
+      "Weekly: Inspect battery compartment, check charging port for debris.",
+      "Per manufacturer schedule: Battery health check, full service by Toro dealer. Logged in Task Tracker.",
+      "Only Toro-authorised technicians may work on the high-voltage battery system.",
+    ],
+  },
+
+  // ─── MCH-16: Mitsubishi Triton Ute ───
+  {
+    code: "MCH-16",
+    title: "Safe Operation of Mitsubishi Triton Ute",
+    makeModel: "Mitsubishi Triton",
+    purpose: "This procedure covers the safe operation of the Mitsubishi Triton utility vehicle (ute) at Ranfurlie Golf Club. The Triton is used for on-road and on-course transport of staff, tools, materials and towing trailers. As a registered road vehicle, it must comply with Victorian road rules when driven on public roads. Service records are maintained through Task Tracker.",
+    hazards: [
+      { label: "Road Traffic", desc: "The Triton is driven on public roads — collision risk with other vehicles, pedestrians and cyclists." },
+      { label: "Rollover", desc: "4WD utes have a higher centre of gravity than cars. Loaded trays and towing raise the centre of gravity further." },
+      { label: "Load Shift", desc: "Unsecured loads in the tray can shift during braking or cornering, causing loss of control or debris on the road." },
+      { label: "Towing", desc: "Towing trailers changes braking distance, turning radius and vehicle dynamics. Trailer sway and jackknifing are risks." },
+      { label: "Reversing", desc: "Limited rear visibility, especially when the tray is loaded or when towing." },
+      { label: "Fuel / Fire", desc: "Diesel fuel. Standard vehicle fire risks." },
+      { label: "Fatigue", desc: "Driving for extended periods, especially early morning starts and long days." },
+    ],
+    ppeMandatory: [
+      "Seatbelt — worn at all times on-road and on-course.",
+      "Current Victorian driver's licence appropriate for the vehicle class.",
+      "Steel-capped boots when exiting the vehicle on the course or at the shed.",
+    ],
+    ppeRecommended: [
+      "High-visibility clothing when on the course.",
+      "Sunscreen and hat.",
+    ],
+    preOps: [
+      { heading: "Vehicle Inspection", items: [
+        "Walk-around check: tyres (pressure and condition), lights, indicators, mirrors, windows, registration sticker.",
+        "Check fuel, oil, coolant and washer fluid levels.",
+        "Inspect the tray: tailgate secure, any loads secured with straps.",
+        "Test brakes, steering, indicators and horn.",
+        "Adjust mirrors and seat position.",
+        "If towing: check trailer hitch, safety chain, trailer lights, trailer tyre condition and load securing.",
+      ]},
+      { heading: "Documentation", items: [
+        "Ensure the vehicle is registered and insured.",
+        "Confirm you hold a valid driver's licence for this vehicle class.",
+        "Scan the Task Tracker QR code.",
+      ]},
+    ],
+    operation: [
+      { heading: "On-Road Driving", items: [
+        "Comply with all Victorian road rules: speed limits, traffic signals, road signs.",
+        "Use headlights at all times for visibility.",
+        "Maintain safe following distances — increase in wet weather.",
+        "Do not use a mobile phone while driving unless hands-free and not for texting.",
+        "Secure all loads before moving — it is a legal requirement and loose loads can cause fatal accidents.",
+        "If towing, allow extra braking distance and do not exceed the rated towing capacity.",
+      ]},
+      { heading: "On-Course Driving", items: [
+        "Maximum 20 km/h on course. 10 km/h near greens, tees and buildings.",
+        "Stay on cart paths and service roads where possible.",
+        "Never drive on greens, tee boxes or bunkers.",
+        "Yield to golfers at all times.",
+        "Use 4WD only when necessary and appropriate for the terrain.",
+      ]},
+      { heading: "Reversing", items: [
+        "Use a spotter when reversing with limited visibility.",
+        "Check all mirrors and do a head-check before reversing.",
+        "If towing, have someone guide you when reversing a trailer.",
+      ]},
+    ],
+    postOps: [
+      "Park in the designated area. Engage park brake. Turn off engine. Remove key.",
+      "Secure the tray and remove any loads.",
+      "Check for damage.",
+      "Refuel at the fuel bay.",
+      "Record any defects in Task Tracker.",
+    ],
+    maintenance: [
+      "Daily: Walk-around check, fluid levels, tyre pressure.",
+      "Per manufacturer schedule and registration requirements: Full service by authorised mechanic.",
+      "Maintain roadworthy condition at all times — including lights, tyres, brakes and registration.",
+      "Report any mechanical issues immediately — do not drive a vehicle with known safety faults.",
+    ],
+  },
+
+  // ─── MCH-17: JD 3520 / Kubota L5740 Tractor ───
+  {
+    code: "MCH-17",
+    title: "Safe Operation of JD 3520 / Kubota L5740 Tractor",
+    makeModel: "John Deere 3520 / Kubota L5740",
+    purpose: "This procedure covers the safe operation of the John Deere 3520 and Kubota L5740 tractors at Ranfurlie Golf Club. These tractors are used for a wide range of tasks including towing implements, verti-draining, topdressing, slashing, and general earthworks. They are heavy machines with PTO, hydraulic and implement hazards that require thorough training. Service records are maintained through Task Tracker.",
+    hazards: [
+      { label: "Rollover", desc: "Tractors are the leading cause of workplace death in Australian agriculture. Rollover risk on slopes, uneven terrain, near ditches and when towing — the machine weighs 2,500+ kg." },
+      { label: "PTO Entanglement", desc: "The power take-off shaft spins at 540 or 1000 RPM and will catch and wrap loose clothing, hair, lanyards or limbs in a fraction of a second. PTO entanglement is almost always fatal or results in amputation." },
+      { label: "Crush / Run-Over", desc: "Reversing over people, being caught between the tractor and implement, or being run over by a tractor that rolls away." },
+      { label: "Hydraulic Hazards", desc: "High-pressure hydraulic systems for the 3-point linkage and implements. Pinhole leaks can inject fluid through skin." },
+      { label: "Implement Hazards", desc: "Each implement introduces its own hazards: rotating tines, blades, spreading material, heavy attachments that can fall during hitching." },
+      { label: "Noise & Vibration", desc: "Engine and PTO noise above 85 dB(A). Whole-body vibration from operation on rough terrain." },
+      { label: "Fuel & Fire", desc: "Diesel fuel refuelling hazards. Hot exhaust near dry grass — fire risk in summer." },
+      { label: "Road Use", desc: "Tractors may need to cross or travel on public roads — slow vehicle, poor visibility to other road users." },
+    ],
+    ppeMandatory: [
+      "Steel-capped boots.",
+      "Seatbelt — must be worn at all times when ROPS is fitted.",
+      "Hearing protection.",
+      "High-visibility clothing.",
+      "Safety glasses during maintenance or when PTO implements are running.",
+    ],
+    ppeRecommended: [
+      "Gloves for hitching and maintenance.",
+      "Sunscreen and hat.",
+      "Dust mask in dry or dusty conditions.",
+    ],
+    preOps: [
+      { heading: "Tractor Inspection", items: [
+        "Inspect all hardware: bolts, nuts, fasteners — tighten or replace as needed.",
+        "Ensure all guards are correctly fitted: tractor master shield, driveline shields, PTO guards. NEVER operate without guards.",
+        "Check the seatbelt for wear. Ensure the ROPS and FOPS (if fitted) are intact and locked.",
+        "Ensure the PTO guard rotates freely and is undamaged.",
+        "Check tyre pressures — incorrect inflation causes instability.",
+        "Inspect tyres for cuts, cracks, bulges or wear. Check rims and lug nuts.",
+        "Check all hydraulic hoses, connectors and cylinders for leaks or wear.",
+        "Ensure linkage arms and stabilisers are free-moving and undamaged.",
+        "Check all safety decals are visible and legible.",
+        "Check fuel, engine oil, coolant and hydraulic fluid levels.",
+      ]},
+      { heading: "Safety Systems", items: [
+        "Test operator presence controls, safety interlocks and parking brake.",
+        "Ensure all lights, reflectors and warning devices are operational.",
+        "If operating near roads: lock brake pedals together, use hazard lights.",
+      ]},
+      { heading: "Work Area", items: [
+        "Walk the worksite — identify uneven surfaces, holes, embankments, unstable ground.",
+        "Communicate the work plan with team members.",
+        "Identify overhead powerlines (minimum clearance distances apply).",
+      ]},
+      { heading: "Documentation", items: [
+        "Scan the Task Tracker QR code.",
+        "Ensure operator is trained and authorised for this tractor AND the implement being used.",
+        "Conduct a task-specific risk assessment.",
+      ]},
+    ],
+    operation: [
+      { heading: "Start-Up", items: [
+        "Three points of contact when mounting. Never jump on or off.",
+        "Start from the operator's seat only, with transmission in neutral/park. Never bypass starter circuitry.",
+        "Ensure no one is near the tractor or implement before starting.",
+        "Fasten seatbelt.",
+      ]},
+      { heading: "Hitching Implements", items: [
+        "Park on level ground. Disengage PTO. Lower implements. Turn off engine. Remove key. Apply park brake.",
+        "Reverse slowly to align the 3-point linkage — use a spotter if visibility is restricted.",
+        "Attach lower lift arms, insert lynch pins. Attach and secure the top link.",
+        "Connect PTO shaft (if applicable) — inspect for wear, clean and grease. Ensure PTO guard covers the entire driveline.",
+        "Connect hydraulic hoses — clean couplings first. Test for leaks.",
+        "Slowly raise and lower the implement to test. Check all connections are secure.",
+      ]},
+      { heading: "General Operation", items: [
+        "Distribute loads evenly. Keep loads low and close to the tractor.",
+        "Drive straight up or down slopes — NEVER across.",
+        "Use low gear and engine braking when descending steep grades.",
+        "Avoid operating near ditches, holes or embankments that could collapse.",
+        "Keep bystanders well clear of implements and the PTO.",
+        "NEVER step over a spinning PTO shaft. NEVER reach near rotating components.",
+      ]},
+      { heading: "Towing", items: [
+        "Only use the drawbar hitch point for towing — NEVER hitch above the drawbar height (causes rearing).",
+        "Check towing chains, pins and trailer brakes before moving.",
+        "Allow extra braking distance when towing.",
+        "Drive at reduced speed with loads.",
+      ]},
+    ],
+    emergency: [
+      { label: "PTO Entanglement", text: "SHUT OFF THE PTO AND ENGINE IMMEDIATELY. Do NOT attempt to free the person while the PTO is spinning. Call 000. Do not move the tractor. This is a life-threatening emergency." },
+      { label: "Rollover", text: "Stay in the seat with seatbelt fastened. Do not jump. Turn off the engine after the machine stops. Check for injuries. Call 000." },
+      { label: "Hydraulic Injection", text: "If high-pressure fluid penetrates the skin, go to hospital immediately. Do not delay — tissue death occurs rapidly." },
+      { label: "Fire", text: "Shut down engine. Move to a safe distance. Call 000. Use extinguisher only if safe." },
+    ],
+    postOps: [
+      "Disengage PTO. Lower implements to the ground.",
+      "Park on level ground. Engage park brake. Turn off engine. Remove key.",
+      "Clean the tractor and implement.",
+      "Inspect for damage, leaks or wear.",
+      "Refuel at the fuel bay.",
+      "Record hours and defects in Task Tracker.",
+      "Park in the designated shed position.",
+    ],
+    maintenance: [
+      "Daily: Check fluid levels, tyre pressures, PTO guard condition, grease zerks.",
+      "Weekly: Inspect hydraulic hoses, belts, air filter, lights.",
+      "Per manufacturer schedule: Full service by the mechanic or authorised dealer. Logged in Task Tracker.",
+      "PTO guards must be checked before every use — NEVER operate without the guard in place.",
+    ],
+  },
+
+  // ─── MCH-18: Massey Ferguson FL2850 Front Loader ───
+  {
+    code: "MCH-18",
+    title: "Safe Operation of Massey Ferguson FL2850 Front Loader",
+    makeModel: "Massey Ferguson FL2850",
+    purpose: "This procedure covers the safe operation of the Massey Ferguson FL2850 front-end loader at Ranfurlie Golf Club. The front loader is used for moving sand, soil, mulch, aggregate and other bulk materials. It is a heavy machine that requires specific training for safe operation. Service records are maintained through Task Tracker.",
+    hazards: [
+      { label: "Rollover / Tip", desc: "High centre of gravity when the bucket is raised. Overloading, operating on slopes, and sudden turns dramatically increase tip-over risk." },
+      { label: "Crush / Struck-By", desc: "Being caught between the loader arms and frame. Being struck by the bucket or its contents. Loads falling from the raised bucket." },
+      { label: "Limited Visibility", desc: "The raised bucket and loader arms severely restrict forward and overhead visibility." },
+      { label: "Hydraulic Hazards", desc: "High-pressure hydraulic system for bucket operation. Pinhole leaks and fluid injection risk." },
+      { label: "Noise & Vibration", desc: "Engine noise and whole-body vibration from rough terrain operation." },
+      { label: "Falling Objects", desc: "Material can fall from the bucket, especially when raised or when tipping into trucks or stockpiles." },
+      { label: "Ground Stability", desc: "Soft, wet or unstable ground can give way under the loader's weight, especially near excavations or waterways." },
+    ],
+    ppeMandatory: [
+      "Steel-capped boots.",
+      "High-visibility clothing.",
+      "Hard hat when working near the loader (ground personnel).",
+      "Seatbelt — worn at all times.",
+      "Hearing protection.",
+      "Safety glasses.",
+    ],
+    ppeRecommended: [
+      "Dust mask when working with dry materials.",
+      "Gloves for maintenance.",
+    ],
+    preOps: [
+      { heading: "Machine Inspection", items: [
+        "Check fuel, engine oil, coolant and hydraulic fluid levels.",
+        "Inspect the bucket: cutting edge condition, pins secure, no cracks or damage.",
+        "Check hydraulic hoses and cylinders for leaks.",
+        "Inspect tyres for pressure and condition.",
+        "Verify ROPS is intact.",
+        "Test seatbelt.",
+      ]},
+      { heading: "Safety Systems", items: [
+        "Test brakes, steering and park brake.",
+        "Check lights, horn and reverse buzzer.",
+        "Test all hydraulic controls: bucket curl, lift, float.",
+      ]},
+      { heading: "Work Area", items: [
+        "Identify the work area and plan travel routes.",
+        "Check ground stability — avoid soft or undermined ground.",
+        "Establish an exclusion zone — no pedestrians within the operating area.",
+        "Identify overhead hazards: powerlines, structures, trees.",
+      ]},
+      { heading: "Documentation", items: [
+        "Scan the Task Tracker QR code.",
+        "Confirm operator training for this specific machine.",
+      ]},
+    ],
+    operation: [
+      { heading: "Start-Up", items: [
+        "Three points of contact when mounting.",
+        "Fasten seatbelt. Start engine. Check gauges.",
+        "Test all hydraulic controls before moving to the work area.",
+      ]},
+      { heading: "Loading & Carrying", items: [
+        "Keep the bucket LOW when travelling — raised buckets cause tip-over.",
+        "Load the bucket evenly. Do not overload beyond the rated capacity.",
+        "Travel at slow speed with loads — especially near buildings, paths and other machinery.",
+        "Use a spotter when tipping loads into trucks or stockpiles.",
+        "Never carry loads over people.",
+      ]},
+      { heading: "Golf Course Rules", items: [
+        "Avoid driving on turf surfaces unless absolutely necessary — use plywood or mats on sensitive areas.",
+        "Keep clear of golfers and playing areas.",
+        "Clean up any spilled material immediately.",
+      ]},
+    ],
+    postOps: [
+      "Lower the bucket to the ground.",
+      "Park on level ground. Engage park brake. Turn off engine. Remove key.",
+      "Clean the machine.",
+      "Inspect for damage, leaks or wear.",
+      "Record hours and defects in Task Tracker.",
+    ],
+    maintenance: [
+      "Daily: Check fluid levels, bucket pins, hydraulic hoses, tyre pressure.",
+      "Per manufacturer schedule: Full service. Logged in Task Tracker.",
+      "Only trained operators may adjust or replace bucket cutting edges or pins.",
+    ],
+  },
+
+  // ─── MCH-19: New Holland C227 Track Loader ───
+  {
+    code: "MCH-19",
+    title: "Safe Operation of New Holland C227 Track Loader",
+    makeModel: "New Holland C227",
+    purpose: "This procedure covers the safe operation of the New Holland C227 track loader (compact track loader / CTL) at Ranfurlie Golf Club. The track loader is used for earthworks, material handling, grading and other construction-type tasks on the course. Its rubber tracks distribute weight better than wheeled loaders but can still damage turf if operated carelessly. Service records are maintained through Task Tracker.",
+    hazards: [
+      { label: "Machine Rollover", desc: "Increased risk on undulating fairways, bunker edges and embankments." },
+      { label: "Turf Damage", desc: "Tracks and attachments can cause divots or rutting on fine-cut turf — heavy weight on sensitive surfaces." },
+      { label: "Interaction with Golfers", desc: "Proximity to players, pedestrians and golf carts during operations." },
+      { label: "Environmental Sensitivity", desc: "Protection of water bodies, native vegetation and sensitive turf areas from spills and damage." },
+      { label: "Flying Debris", desc: "Rocks, sand or materials can become projectiles during bucket work." },
+      { label: "Hydraulic System Hazards", desc: "High-pressure hydraulic leaks and fluid injection injuries." },
+      { label: "Pinch Points & Moving Parts", desc: "Entanglement near tracks, bucket and lift arms." },
+      { label: "Noise & Vibration", desc: "Enclosed cab reduces noise but prolonged operation causes vibration fatigue." },
+    ],
+    ppeMandatory: [
+      "Steel-capped boots — slip-resistant for wet areas.",
+      "High-visibility clothing — visibility to golfers and workers.",
+      "Safety glasses — flying debris.",
+      "Gloves for handling attachments.",
+      "Hearing protection in noise-sensitive areas or when operating with cab open.",
+      "Seatbelt — worn at all times.",
+    ],
+    ppeRecommended: [
+      "Sunscreen and hat when operating with cab open.",
+      "Hard hat for ground personnel near the machine.",
+    ],
+    preOps: [
+      { heading: "Equipment Inspection", items: [
+        "Check fuel, hydraulic fluid and engine oil levels.",
+        "Inspect tracks for wear or damage — especially if transitioning between paved and turf areas.",
+        "Ensure safety devices (seatbelt, alarms, control levers) are functional.",
+        "Verify the ROPS is intact.",
+        "Inspect attachments: bucket, forks or other implements — pins secure, cutting edges intact.",
+      ]},
+      { heading: "Course Area Inspection", items: [
+        "Walk the work area to identify hazards.",
+        "Mark sprinkler heads, irrigation systems and drainage points to prevent damage.",
+        "Assess ground stability — especially near bunkers, greens and slopes.",
+        "Clear the area of golf balls, debris and equipment.",
+        "Be aware of golfers — communicate closures of work zones if necessary.",
+      ]},
+      { heading: "Documentation", items: [
+        "Scan the Task Tracker QR code.",
+        "Confirm operator is trained for this specific machine.",
+        "Review the Safe Work Method Statement or this SWP.",
+      ]},
+    ],
+    operation: [
+      { heading: "Start-Up", items: [
+        "Park on stable, level ground to avoid turf damage from initial manoeuvring.",
+        "Inspect the work area for golfers or other personnel.",
+        "Fasten seatbelt. Start engine. Allow warm-up.",
+      ]},
+      { heading: "Safe Practices on the Golf Course", items: [
+        "Operate at low speeds to minimise turf damage and ensure safety.",
+        "Avoid tight turns on turf to prevent rutting or tearing.",
+        "Stay on designated paths or approved machinery routes — avoid greens and tee boxes unless authorised.",
+        "Use plywood or mats when operating in sensitive areas to distribute weight.",
+        "Communicate with nearby players or staff before entering work zones.",
+      ]},
+      { heading: "Attachments & Hydraulics", items: [
+        "Secure attachments before operation.",
+        "Use tools appropriate for the task — minimise unnecessary turf or surface damage.",
+        "Inspect hydraulic hoses and fittings regularly during operation.",
+        "Keep hands and body clear of pressurised lines.",
+      ]},
+      { heading: "Environmental", items: [
+        "Protect water features and native vegetation — maintain buffer zones.",
+        "Use spill kits immediately for any leaks, especially near waterways or wetlands.",
+      ]},
+    ],
+    postOps: [
+      "Park on a level area, preferably on a paved or designated maintenance zone.",
+      "Lower attachments to the ground.",
+      "Turn off the engine. Remove the key.",
+      "Clean tracks and attachments — remove sand, grass and debris.",
+      "Inspect for damage, leaks or wear. Report findings.",
+      "Record hours and defects in Task Tracker.",
+      "Store in a secure location. Lock hatches and compartments.",
+    ],
+    maintenance: [
+      "Daily: Clean tracks and attachments, check fluid levels, inspect hoses.",
+      "Per manufacturer schedule: Full service by the mechanic or authorised dealer. Logged in Task Tracker.",
+      "Track tension must be checked regularly — loose tracks can derail, over-tight tracks cause premature wear.",
+    ],
+  },
+
+  // ─── MCH-20: Titan Bucket Loader ───
+  {
+    code: "MCH-20",
+    title: "Safe Operation of Titan Bucket Loader",
+    makeModel: "Titan Bucket Loader",
+    purpose: "This procedure covers the safe operation of the Titan bucket loader attachment at Ranfurlie Golf Club. The bucket loader is a tractor-mounted implement used for moving soil, sand, mulch and other bulk materials. Safe operation depends on correct hitching, load management and awareness of tip-over risk. Service records are maintained through Task Tracker.",
+    hazards: [
+      { label: "Tip-Over", desc: "Raised bucket raises the tractor's centre of gravity. Overloading and operating on slopes with a full bucket is the primary tip-over risk." },
+      { label: "Crush / Struck-By", desc: "Being caught between the bucket and frame. Material falling from the bucket. Bucket dropping due to hydraulic failure." },
+      { label: "Hydraulic Failure", desc: "If the hydraulic system fails while the bucket is raised, the bucket will drop under its own weight." },
+      { label: "Limited Visibility", desc: "The bucket restricts forward visibility when raised." },
+      { label: "Hitching Hazards", desc: "Crush risk during attachment and detachment of the bucket implement." },
+    ],
+    ppeMandatory: [
+      "Steel-capped boots.",
+      "High-visibility clothing.",
+      "Seatbelt (on the tractor).",
+      "Hard hat (for ground personnel near the bucket).",
+      "Safety glasses.",
+    ],
+    ppeRecommended: [
+      "Dust mask when handling dry materials.",
+      "Hearing protection.",
+    ],
+    preOps: [
+      { heading: "Inspection", items: [
+        "Inspect the bucket: cutting edge, pins, pivot points, hydraulic connections.",
+        "Check hydraulic hoses and cylinders for leaks.",
+        "Confirm secure attachment to the tractor — all pins locked, safety clips in place.",
+        "Test bucket curl, lift and lower controls before loading.",
+      ]},
+      { heading: "Work Area", items: [
+        "Identify loading and dumping locations.",
+        "Ensure ground is stable and level at loading and dumping points.",
+        "Establish exclusion zone — no people within the swing radius.",
+      ]},
+      { heading: "Documentation", items: [
+        "Scan the Task Tracker QR code.",
+      ]},
+    ],
+    operation: [
+      { heading: "Loading & Carrying", items: [
+        "Load the bucket evenly — do not overload.",
+        "Keep the bucket LOW when travelling — maximum 300mm above ground level.",
+        "Travel at slow speed with a loaded bucket.",
+        "Never carry loads over people.",
+        "On slopes, face the loaded bucket uphill.",
+        "Use a spotter when tipping into trucks or bins.",
+      ]},
+      { heading: "Dumping", items: [
+        "Stop the tractor completely before raising the bucket to dump.",
+        "Ensure the dump area is clear of people.",
+        "Raise the bucket slowly and curl forward to dump.",
+        "Lower the bucket before moving away.",
+      ]},
+    ],
+    postOps: [
+      "Lower the bucket to the ground.",
+      "Shut down the tractor. Remove key.",
+      "Inspect the bucket for damage.",
+      "Record usage in Task Tracker.",
+    ],
+    maintenance: [
+      "Daily: Inspect pins, cutting edge, hydraulic connections.",
+      "Grease pivot points per schedule.",
+      "Replace worn cutting edges before they reach the structural bucket body.",
+      "All maintenance logged in Task Tracker.",
+    ],
+  },
+];
