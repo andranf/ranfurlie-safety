@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1F4D3A">
+  <meta name="robots" content="noindex">
+  <title>New starter guide · Ranfurlie Safety</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4D3A'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%23fff' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* New starter guide. Uses the Safety page look (style.css); only the pieces this page adds are here. */
+    main.wrap { max-width: 720px; }
+    a { color: var(--green-2); }
+    .top a.home { color: #fff; font-size: 14px; opacity: .9; text-decoration: underline; white-space: nowrap; }
+    .hero { background: var(--green); color: #fff; border-radius: var(--radius); padding: 22px 20px 20px; }
+    .hero h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.15; }
+    .hero p { margin: 0; opacity: .92; }
+    .prog { margin-top: 16px; }
+    .prog-bar { height: 10px; background: rgba(255,255,255,.22); border-radius: 6px; overflow: hidden; }
+    .prog-bar span { display: block; height: 100%; width: 0; background: #C9E265; border-radius: 6px; transition: width .6s ease; }
+    .prog-text { font-size: 14px; margin-top: 6px; opacity: .92; }
+    .pick { margin-top: 16px; background: rgba(255,255,255,.12); border-radius: 12px; padding: 12px 14px 14px; }
+    .pick label { margin: 0 0 6px; color: #fff; }
+    .pick select { border-color: transparent; }
+    .pick .small { font-size: 13px; opacity: .9; margin: 8px 0 0; }
+    .jump { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0 2px; scrollbar-width: none; }
+    .jump::-webkit-scrollbar { display: none; }
+    .jump a { flex: none; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
+    h2.sec { font-size: 20px; margin: 30px 0 4px; scroll-margin-top: 12px; }
+    .sec-sub { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
+    .step { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 8px; }
+    .num { width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .num.done { background: var(--low-bg); color: var(--low); }
+    .step h3 { margin: 4px 0 4px; font-size: 17px; }
+    .step p { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+    .step p:last-child { margin-bottom: 0; }
+    .step b { color: var(--ink); }
+    a.btn { display: inline-block; text-decoration: none; margin-top: 4px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .tags span { background: #EEF1EF; border-radius: 999px; padding: 5px 10px; font-size: 13px; font-weight: 600; }
+    .rule { background: var(--high-bg); border: 1px solid #E9B7B1; border-left: 5px solid var(--high); border-radius: 12px; padding: 14px 16px; margin-top: 12px; }
+    .rule strong { display: block; font-size: 17px; color: #7A2018; margin-bottom: 4px; }
+    .rule p { margin: 0; font-size: 15px; }
+    a.rd { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; text-decoration: none; color: var(--ink); }
+    a.rd:hover { border-color: #B5C4BC; }
+    .rd-code { color: var(--muted); font-size: 13px; font-weight: 600; display: block; }
+    .rd-title { font-weight: 600; line-height: 1.3; }
+    .chip.go { background: var(--green); color: #fff; }
+    details.q { background: #fff; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; }
+    details.q > summary { list-style: none; cursor: pointer; padding: 14px 44px 14px 14px; font-weight: 600; position: relative; }
+    details.q > summary::-webkit-details-marker { display: none; }
+    details.q > summary::after { content: "+"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 22px; font-weight: 400; color: var(--muted); }
+    details.q[open] > summary::after { content: "\2212"; }
+    .a { padding: 0 14px 14px; font-size: 15px; }
+    .a p { margin: 0 0 8px; }
+    .a ol, .a ul { margin: 0 0 8px; padding-left: 20px; }
+    .a li { margin-bottom: 5px; }
+    .a .never { background: var(--high-bg); border-radius: 8px; padding: 8px 10px; font-weight: 600; color: #7A2018; }
+    .a .more { font-size: 14px; font-weight: 600; }
+    .ch { background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+    .ch div { padding: 11px 14px; border-top: 1px solid var(--line); font-size: 15px; }
+    .ch div:first-child { border-top: 0; }
+    .ch b { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14.5px; }
+    .ch span { color: var(--muted); }
+    .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .tiles a { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; text-decoration: none; color: var(--ink); }
+    .tiles b { display: block; }
+    .tiles span { color: var(--muted); font-size: 13.5px; line-height: 1.3; display: block; margin-top: 2px; }
+    .who3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .who3 div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+    .who3 b { display: block; line-height: 1.25; }
+    .who3 span { color: var(--muted); font-size: 13.5px; }
+    @media (max-width: 460px) { .who3 { grid-template-columns: 1fr; } }
+    details.extra { margin-top: 26px; }
+    details.extra > summary { font-size: 17px; }
+    .tick { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 15px; font-weight: 500; margin: 0; }
+    .tick input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--green); }
+    .a h4 { margin: 14px 0 4px; font-size: 14px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+    .a h4:first-child { margin-top: 0; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <div class="brand-name">Ranfurlie Safety</div>
+          <div class="brand-sub">New starter guide</div>
+        </div>
+      </div>
+      <a class="home" href="index.html">All SWPs</a>
+    </div>
+  </header>
+
+  <div class="emergency">
+    <div class="wrap"><strong>Emergency: call 000</strong> <span>Ranfurlie Golf Club, 825 Cranbourne–Frankston Rd, Cranbourne</span></div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1 id="hello">Welcome to the crew</h1>
+      <p>Everything for your first week is on this page. Work down it today, and come back any time you need to check how something is done.</p>
+      <div class="prog" id="prog" hidden>
+        <div class="prog-bar"><span id="progBar"></span></div>
+        <div class="prog-text" id="progText"></div>
+      </div>
+      <div class="pick" id="pick" hidden>
+        <label for="nameSel">Pick your name</label>
+        <select id="nameSel"><option value="">Choose…</option></select>
+        <p class="small" id="pickNote">This page then ticks things off as you sign them. Name not on the list? Tell your supervisor.</p>
+      </div>
+    </section>
+
+    <nav class="jump" aria-label="On this page">
+      <a href="#today">Today</a>
+      <a href="#week">This week</a>
+      <a href="#how">How do I…</a>
+      <a href="#slack">Slack</a>
+      <a href="#pages">Pages</a>
+      <a href="#who">Who to ask</a>
+    </nav>
+
+    <!-- ------------------------------------------------------------ today -->
+    <h2 class="sec" id="today">Today</h2>
+    <p class="sec-sub">Three things on day one.</p>
+
+    <div class="step">
+      <div class="num" data-num="OHS-01">1</div>
+      <div>
+        <h3>Do your site induction</h3>
+        <p>OHS-01 Course Maintenance Site Induction. About 15 minutes to read, then 10 questions and a signature with your finger. All on your phone.</p>
+        <a class="btn primary" href="index.html?doc=OHS-01" data-btn="OHS-01">Start the induction</a>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h3>Walk-around with your supervisor</h3>
+        <p>You'll be shown these in person:</p>
+        <div class="tags">
+          <span>Emergency assembly point</span><span>First aid kits and AED</span><span>Fire extinguishers</span><span>Spill kits</span>
+          <span>Lightning shelters</span><span>Chemical store</span><span>Fuel area</span><span>Wash bay</span><span>Workshop</span>
+          <span>Lunchroom, lockers, toilets</span><span>Radio</span><span>Notice board and forms</span><span>Signing in and out</span><span>Course layout</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h3>Get set up on your phone</h3>
+        <p><b>Slack:</b> how the crew talks. The channels that matter are <a href="#slack">listed below</a>.</p>
+        <p><b>TurfDog:</b> your jobs for the day and your pre-start checks.</p>
+        <p><b>Tanda:</b> the Club's code of conduct and general policies.</p>
+      </div>
+    </div>
+
+    <div class="rule">
+      <strong>Nothing gets operated until you're signed off</strong>
+      <p>No machine, vehicle or power tool until you've been trained and signed off on it <b>and</b> have read and signed its SWP. Being shown once is not a sign-off. Unsure? Stop and ask. Nobody gets in trouble for asking.</p>
+    </div>
+
+    <!-- -------------------------------------------------------- this week -->
+    <h2 class="sec" id="week">This week</h2>
+    <p class="sec-sub">Ten short procedures, about 10 to 15 minutes each on your phone. Two a day gets you through by Friday.</p>
+
+    <div id="weekList">
+      <a class="rd" href="index.html?doc=OHS-13" data-code="OHS-13"><span><span class="rd-code">OHS-13</span><span class="rd-title">Hazard, Incident &amp; Near-Miss Reporting</span></span><span class="chip tosign">Open</span></a>
+      <a class="rd" href="index.html?doc=OHS-14" data-code="OHS-14"><span><span class="rd-code">OHS-14</span><span class="rd-title">Pre-start Checks &amp; Out-of-Service Tagging</span></span><span class="chip tosign">Open</span></a>
+      <a class="rd" href="index.html?doc=OHS-04" data-code="OHS-04"><span><span class="rd-code">OHS-04</span><span class="rd-title">Lightning &amp; Severe Weather</span></span><span class="chip tosign">Open</span></a>
+      <a class="rd" href="index.html?doc=OHS-16" data-code="OHS-16"><span><span class="rd-code">OHS-16</span><span class="rd-title">Working Around Golfers</span></span><span class="chip tosign">Open</span></a>
+      <a class="rd" href="index.html?doc=OHS-12" data-code="OHS-12"><span><span class="rd-code">OHS-12</span><span class="rd-title">PPE – Selection, Use &amp; Care</span></span><span class="chip tosign">Open</span></a>
+      <a class="rd" href="index.html?doc=OHS-05" data-code="OHS-05"><span><span class="rd-code">OHS-05</span><span class="rd-title">Heat Stress &amp; Hot Weather Work</span></span><span class="chip tosign">Open</span></a>
+      <a class="rd" href="index.html?doc=OHS-24" data-code="OHS-24"><span><span class="rd-code">OHS-24</span><span class="rd-title">Sun Protection &amp; UV</span></span><span class="chip tosign">Open</span></a>
+      <a class="rd" href="index.html?doc=OHS-19" data-code="OHS-19"><span><span class="rd-code">OHS-19</span><span class="rd-title">Working Alone &amp; Check-in</span></span><span class="chip tosign">Open</span></a>
+      <a class="rd" href="index.html?doc=OHS-31" data-code="OHS-31"><span><span class="rd-code">OHS-31</span><span class="rd-title">Fit for Work – Fatigue, Drugs &amp; Alcohol</span></span><span class="chip tosign">Open</span></a>
+      <a class="rd" href="index.html?doc=OHS-32" data-code="OHS-32"><span><span class="rd-code">OHS-32</span><span class="rd-title">Bullying, Harassment &amp; Discrimination</span></span><span class="chip tosign">Open</span></a>
+    </div>
+    <p class="sec-sub" style="margin-top:12px">After these: the SWP for each machine, before you're trained on it. <a href="index.html">Your full list is on the Safety page.</a></p>
+
+    <!-- --------------------------------------------------------- how do I -->
+    <h2 class="sec" id="how">How do I…</h2>
+    <p class="sec-sub">The short version. Each one links to the full procedure.</p>
+
+    <details class="q">
+      <summary>Find out what I'm doing today?</summary>
+      <div class="a">
+        <p>Your jobs are on <a href="https://turfdog.net/" target="_blank" rel="noopener">TurfDog</a>, the crew job board. Start times are on the roster and in TurfDog. Check before every shift: early starts are normal on a golf course.</p>
+        <p>Your supervisor will tell you if anything changes during the day.</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary>Do a pre-start check?</summary>
+      <div class="a">
+        <ul>
+          <li>Before your <b>first use of a machine each shift</b>, any machine you take over or swap to, and after anything unusual (a strike, a slide, a warning light, a strange noise).</li>
+          <li>Log it in <b>TurfDog</b>, on the checklist for the machine you're actually on. Tick only what you have checked.</li>
+          <li>Tagged in <b>#safe-work-procedures</b>? Do it straight away.</li>
+        </ul>
+        <p class="more"><a href="index.html?doc=OHS-14">Full procedure: OHS-14</a></p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary>Report a breakdown or a faulty machine?</summary>
+      <div class="a">
+        <ol>
+          <li><b>Stop and make it safe.</b> Flat ground, attachments down, park brake on, engine off.</li>
+          <li><b>Tag it OUT OF SERVICE</b> on the steering wheel or controls. Take the key and hand it to the mechanic or your supervisor.</li>
+          <li><b>Post in #machinery:</b> a photo, the machine's name (like "Workman GTX 2") and the fault in plain words. That makes it a job for the mechanic.</li>
+          <li><b>Tell your supervisor.</b> Found it on the pre-start? Mark it as an issue in TurfDog too.</li>
+        </ol>
+        <p class="never">Never touch a hydraulic leak. Never use a tagged machine or remove someone else's tag.</p>
+        <p class="more"><a href="index.html?doc=OHS-14">Full procedure: OHS-14</a></p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary>Report a hazard, near miss or injury?</summary>
+      <div class="a">
+        <p><b>Dangerous right now?</b> Make it safe if you can do so safely, warn others, and radio or phone your supervisor straight away.</p>
+        <p><b>Every report is two steps, in the same shift:</b></p>
+        <ol>
+          <li>Post it in <b>#ohs</b>: what, where (hole or area) and when. A photo helps.</li>
+          <li>Fill in the <b>hazard/incident form</b> from the staff notice board and give it to your supervisor.</li>
+        </ol>
+        <p><b>Injured?</b> First aid first. Tell your supervisor, even for something minor, and report it before the end of your shift.</p>
+        <p>Reporting is no-blame. A near miss reported is a free lesson.</p>
+        <p class="more"><a href="index.html?doc=OHS-13">Full procedure: OHS-13</a></p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary>Know what to do in an emergency?</summary>
+      <div class="a">
+        <ol>
+          <li>Make sure you are safe. Don't become a second casualty.</li>
+          <li><b>Call 000</b> for anything serious: ambulance, fire or police.</li>
+          <li><b>Radio your supervisor:</b> who you are, where you are (hole number and feature) and what has happened.</li>
+          <li>Follow instructions. If you're told to evacuate, go to the assembly point and wait to be accounted for.</li>
+        </ol>
+        <p>The address for 000 is Ranfurlie Golf Club, 825 Cranbourne–Frankston Rd, Cranbourne. The assembly point, first aid kits and AED are shown to you on your walk-around.</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary>Hear about lightning or severe weather?</summary>
+      <div class="a">
+        <p>Alerts arrive in Slack <b>#course-team</b>. When one comes through, <b>stop work and get to safety straight away.</b> There are extreme weather shelters on the course; you'll be shown where on your walk-around.</p>
+        <p class="more"><a href="index.html?doc=OHS-04">Full procedure: OHS-04</a></p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary>Report an irrigation leak, a drainage problem or bunker damage?</summary>
+      <div class="a">
+        <p>Post it in <b>#irrigation</b>, <b>#drainage</b> or <b>#bunkers</b> with a photo and the hole number. It goes on that area's job list.</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary>Let someone know I'm sick or running late?</summary>
+      <div class="a">
+        <p>Tell your supervisor <b>before your start time</b>.</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary>Raise something about how I'm being treated?</summary>
+      <div class="a">
+        <p>Bullying, harassment or a personal concern doesn't go in #ohs. Tell your supervisor privately, or the Course Superintendent.</p>
+        <p class="more"><a href="index.html?doc=OHS-32">Full procedure: OHS-32</a></p>
+      </div>
+    </details>
+
+    <!-- ------------------------------------------------------------ slack -->
+    <h2 class="sec" id="slack">Slack: the channels that matter</h2>
+    <p class="sec-sub">There are plenty more. These are the ones to watch from day one.</p>
+    <div class="ch">
+      <div><b>#course-team</b><span>Team updates. Lightning and severe-weather alerts land here.</span></div>
+      <div><b>#dailycoursesetup</b><span>Tomorrow's setup plan each evening, and the dawn brief.</span></div>
+      <div><b>#machinery</b><span>Machine faults and breakdowns: photo, machine, fault.</span></div>
+      <div><b>#ohs</b><span>Hazards, near misses and incidents. One short safety post a week.</span></div>
+      <div><b>#safe-work-procedures</b><span>Pre-start and SWP reminders. If you're tagged, do it straight away.</span></div>
+      <div><b>#irrigation · #drainage · #bunkers</b><span>Faults in each area: photo and hole number.</span></div>
+    </div>
+
+    <!-- ------------------------------------------------------------ pages -->
+    <h2 class="sec" id="pages">Pages worth saving</h2>
+    <p class="sec-sub">All of these open on your phone.</p>
+    <div class="tiles">
+      <a href="index.html"><b>Safety</b><span>Your SWPs and sign-offs</span></a>
+      <a href="https://andranf.github.io/ranfurlie-greens/ops/" target="_blank" rel="noopener"><b>Course Ops</b><span>Irrigation, drainage, bunkers, topdressing jobs</span></a>
+      <a href="https://andranf.github.io/ranfurlie-greens/machinery/" target="_blank" rel="noopener"><b>Machinery</b><span>The fleet, open faults, services due</span></a>
+      <a href="https://turfdog.net/ranfurliegolfclub/ranfurlie/hole" target="_blank" rel="noopener"><b>Pin sheet</b><span>Today's hole locations</span></a>
+      <a href="https://andranf.github.io/ranfurlie-greens/moisture/" target="_blank" rel="noopener"><b>Moisture map</b><span>Where the greens are wet and dry</span></a>
+      <a href="https://andranf.github.io/ranfurlie-greens/spray/" target="_blank" rel="noopener"><b>Spray guides</b><span>Step-by-step tank mixes</span></a>
+      <a href="https://andranf.github.io/ranfurlie-greens/rough/" target="_blank" rel="noopener"><b>Rough map</b><span>The rough mowing plan</span></a>
+      <a href="keys.html"><b>Shed keys</b><span>Sign a weekend key out and back</span></a>
+    </div>
+
+    <!-- -------------------------------------------------------------- who -->
+    <h2 class="sec" id="who">Who to ask</h2>
+    <p class="sec-sub">Your supervisor is your first stop for jobs, training and any safety question. Your buddy works alongside you in your first weeks: ask them anything.</p>
+    <div class="who3">
+      <div><b>Andrew Anderson</b><span>Course Superintendent</span></div>
+      <div><b>Ben Hartley</b><span>Course Operations</span></div>
+      <div><b>Neil Harper</b><span>Crew Lead</span></div>
+    </div>
+
+    <!-- --------------------------------------------------------- mechanic -->
+    <details class="q extra" id="mech">
+      <summary>If you're the mechanic</summary>
+      <div class="a">
+        <ul>
+          <li><b>#machinery is your inbox.</b> Every fault the crew post becomes a job, and the mechanic worklist goes up there each weekday morning, ranked. Reported faults sit ahead of routine servicing.</li>
+          <li><b>Closing a job:</b> tick ✅ on its card in #machinery and reply with the hour meter reading.</li>
+          <li><b>The <a href="https://andranf.github.io/ranfurlie-greens/machinery/" target="_blank" rel="noopener">Machinery page</a></b> has the fleet, open faults, services due, parts and stock. Did a job that wasn't on the list? Use <b>Log a job</b> on that page.</li>
+          <li><b>OUT OF SERVICE tags:</b> the mechanic removes the tag once the repair is done and tested, and closes the job in #machinery.</li>
+          <li><b>Parts delivered?</b> Log them with the <a href="https://andranf.github.io/ranfurlie-greens/stock.html#arrived" target="_blank" rel="noopener">Stock arrived</a> button so the workshop stock stays right.</li>
+        </ul>
+        <h4>Workshop SWPs to sign first</h4>
+        <div id="mechList">
+          <a class="rd" href="index.html?doc=OHS-15" data-code="OHS-15"><span><span class="rd-code">OHS-15</span><span class="rd-title">Isolation &amp; Lockout/Tagout</span></span><span class="chip tosign">Open</span></a>
+          <a class="rd" href="index.html?doc=WKS-14" data-code="WKS-14"><span><span class="rd-code">WKS-14</span><span class="rd-title">Molnar SM440-A 4-Post Hoist</span></span><span class="chip tosign">Open</span></a>
+          <a class="rd" href="index.html?doc=WKS-07" data-code="WKS-07"><span><span class="rd-code">WKS-07</span><span class="rd-title">Welder</span></span><span class="chip tosign">Open</span></a>
+          <a class="rd" href="index.html?doc=WKS-09" data-code="WKS-09"><span><span class="rd-code">WKS-09</span><span class="rd-title">Drop Saw</span></span><span class="chip tosign">Open</span></a>
+          <a class="rd" href="index.html?doc=WKS-15" data-code="WKS-15"><span><span class="rd-code">WKS-15</span><span class="rd-title">Lithium-Ion Batteries &amp; Equipment</span></span><span class="chip tosign">Open</span></a>
+          <a class="rd" href="index.html?doc=WKS-08" data-code="WKS-08"><span><span class="rd-code">WKS-08</span><span class="rd-title">Air Compressor</span></span><span class="chip tosign">Open</span></a>
+        </div>
+      </div>
+    </details>
+
+    <!-- ------------------------------------------------------- supervisor -->
+    <details class="q" id="lead">
+      <summary>For supervisors: inducting a new starter</summary>
+      <div class="a">
+        <p>Ticks save on this phone. <button type="button" class="link-btn" id="leadClear">Clear ticks</button></p>
+        <h4>Before they start</h4>
+        <label class="tick"><input type="checkbox" data-t="slack"> <span>Invited to Slack and added to the channels above</span></label>
+        <label class="tick"><input type="checkbox" data-t="safety"> <span>On the Safety staff list (so they can pick their name and sign)</span></label>
+        <label class="tick"><input type="checkbox" data-t="turfdog"> <span>Set up in TurfDog</span></label>
+        <label class="tick"><input type="checkbox" data-t="tanda"> <span>Set up in Tanda</span></label>
+        <label class="tick"><input type="checkbox" data-t="buddy"> <span>Buddy chosen for their first weeks</span></label>
+        <h4>Day one</h4>
+        <label class="tick"><input type="checkbox" data-t="ohs01"> <span>OHS-01 Site Induction read and signed</span></label>
+        <label class="tick"><input type="checkbox" data-t="ppe"> <span>PPE issued, radio issued and channel explained</span></label>
+        <label class="tick"><input type="checkbox" data-t="signin"> <span>Signing in and out explained</span></label>
+        <h4>Walk-around (OHS-01, section 9)</h4>
+        <label class="tick"><input type="checkbox" data-t="w1"> <span>Emergency assembly point, how an evacuation is called, who accounts for people</span></label>
+        <label class="tick"><input type="checkbox" data-t="w2"> <span>First aid kits and AED, who the first aiders are, directing an ambulance in</span></label>
+        <label class="tick"><input type="checkbox" data-t="w3"> <span>Fire extinguishers: where, and which type for what</span></label>
+        <label class="tick"><input type="checkbox" data-t="w4"> <span>Spill kits: where, and what's in them</span></label>
+        <label class="tick"><input type="checkbox" data-t="w5"> <span>Lightning alerts and the extreme weather shelters</span></label>
+        <label class="tick"><input type="checkbox" data-t="w6"> <span>Chemical store: authorised people only, PPE, where the SDS are</span></label>
+        <label class="tick"><input type="checkbox" data-t="w7"> <span>Fuel area: engine off, no ignition sources, what to do with a spill</span></label>
+        <label class="tick"><input type="checkbox" data-t="w8"> <span>Wash bay rules</span></label>
+        <label class="tick"><input type="checkbox" data-t="w9"> <span>Workshop: permission areas, where OUT OF SERVICE tags are kept</span></label>
+        <label class="tick"><input type="checkbox" data-t="w10"> <span>Toilets, lunchroom, lockers, drinking water</span></label>
+        <label class="tick"><input type="checkbox" data-t="w11"> <span>Notice board and the hazard/incident forms</span></label>
+        <label class="tick"><input type="checkbox" data-t="w12"> <span>Course layout: hole numbers, tracks, access points, water, steep banks, no-go areas</span></label>
+        <h4>Follow-up</h4>
+        <label class="tick"><input type="checkbox" data-t="c1"> <span>Check-in at the end of week one</span></label>
+        <label class="tick"><input type="checkbox" data-t="c2"> <span>Check-in after the first month</span></label>
+        <label class="tick"><input type="checkbox" data-t="c3"> <span>Machine sign-offs, one at a time: SWP signed, shown how, supervised practice, checked, signed off</span></label>
+      </div>
+    </details>
+
+    <p class="foot muted">Questions about anything on this page? Ask your supervisor before you start the job.</p>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var API = String((window.SAFETY_CONFIG || {}).API_URL || '').trim();
+    var FIRST = ['OHS-01', 'OHS-13', 'OHS-14', 'OHS-04', 'OHS-16', 'OHS-12', 'OHS-05', 'OHS-24', 'OHS-19', 'OHS-31', 'OHS-32'];
+    var $ = function (id) { return document.getElementById(id); };
+    var store = {
+      get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+      del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+    };
+
+    /* role: ?role=mechanic opens the mechanic section, and the phone remembers it */
+    var rm = /[?&]role=([a-z]+)/i.exec(location.search);
+    if (rm) store.set('rs_role', rm[1].toLowerCase());
+    if (store.get('rs_role') === 'mechanic') $('mech').open = true;
+    if (location.hash === '#lead') $('lead').open = true;
+    if (location.hash === '#mech') $('mech').open = true;
+
+    /* supervisor ticks, kept on this phone */
+    var ticks = {};
+    try { ticks = JSON.parse(store.get('rs_lead_ticks') || '{}') || {}; } catch (e) { ticks = {}; }
+    var boxes = document.querySelectorAll('#lead input[data-t]');
+    Array.prototype.forEach.call(boxes, function (b) {
+      b.checked = !!ticks[b.getAttribute('data-t')];
+      b.addEventListener('change', function () {
+        ticks[b.getAttribute('data-t')] = b.checked;
+        store.set('rs_lead_ticks', JSON.stringify(ticks));
+      });
+    });
+    $('leadClear').addEventListener('click', function () {
+      ticks = {}; store.del('rs_lead_ticks');
+      Array.prototype.forEach.call(boxes, function (b) { b.checked = false; });
+    });
+
+    if (!API || !window.fetch) return;   // the page works as plain reading without the register
+
+    function check(res) { if (!res || res.ok !== true) throw new Error((res && res.error) || 'failed'); return res; }
+    function post(body) {
+      return fetch(API, { method: 'POST', redirect: 'follow', body: JSON.stringify(body) }).then(function (r) { return r.json(); }).then(check);
+    }
+    function library() {
+      return fetch(API + '?action=library', { redirect: 'follow' }).then(function (r) { return r.json(); }).then(check);
+    }
+
+    function signedOff(item) {
+      return !!(item && item.signed && !item.outdated && (item.status === 'Current' || item.status === 'Due soon'));
+    }
+
+    function show(me) {
+      var first = String(me.name || '').split(' ')[0];
+      if (first) $('hello').textContent = 'Welcome, ' + first;
+      $('pick').hidden = true;
+      var items = me.items || {};
+      var rows = document.querySelectorAll('a.rd[data-code]');
+      Array.prototype.forEach.call(rows, function (a) {
+        var chip = a.querySelector('.chip');
+        if (signedOff(items[a.getAttribute('data-code')])) { chip.textContent = 'Signed ✓'; chip.className = 'chip Current'; }
+        else { chip.textContent = 'To sign'; chip.className = 'chip tosign'; }
+      });
+      var done = FIRST.filter(function (c) { return signedOff(items[c]); }).length;
+      var ind = signedOff(items['OHS-01']);
+      var num = document.querySelector('[data-num="OHS-01"]');
+      var btn = document.querySelector('[data-btn="OHS-01"]');
+      if (ind) { num.textContent = '✓'; num.className = 'num done'; btn.textContent = 'Signed ✓ Read it again'; btn.className = 'btn ghost'; }
+      $('prog').hidden = false;
+      $('progBar').style.width = Math.round(done / FIRST.length * 100) + '%';
+      $('progText').textContent = done === FIRST.length
+        ? 'All ' + FIRST.length + ' first-week procedures signed. Next: the SWP for each machine before you are trained on it.'
+        : done + ' of ' + FIRST.length + ' first-week procedures signed';
+    }
+
+    function picker() {
+      library().then(function (lib) {
+        var sel = $('nameSel');
+        (lib.staff || []).forEach(function (n) {
+          var o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o);
+        });
+        $('pick').hidden = false;
+        sel.addEventListener('change', function () {
+          if (!sel.value) return;
+          $('pickNote').textContent = 'One moment…';
+          post({ action: 'me', name: sel.value }).then(function (me) { store.set('rs_name', me.name); show(me); })
+            .catch(function () { $('pickNote').textContent = 'Could not load your list. Check your signal and try again.'; sel.value = ''; });
+        });
+      }).catch(function () { /* no signal: the page still reads fine */ });
+    }
+
+    /* a personal link from Slack (?u=...) or the name this phone remembers from the Safety page */
+    var um = /[?&]u=([0-9a-f]{6,20})/i.exec(location.search);
+    var last = store.get('rs_name');
+    var who = um ? { action: 'me', u: um[1].toLowerCase() } : (last ? { action: 'me', name: last } : null);
+    if (!who) { picker(); return; }
+    post(who).then(function (me) {
+      store.set('rs_name', me.name);
+      if (um) { try { history.replaceState({}, '', location.pathname + location.hash); } catch (e) {} }
+      show(me);
+    }).catch(function () { picker(); });
+  })();
+  </script>
+</body>
+</html>

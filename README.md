@@ -77,6 +77,17 @@ Left out on purpose: machines already covered by a live SWP (JD 2550 = SWP-05, J
 
 To change one: edit the data or `mch-fixes.js`, rebuild, and drop the new .docx into its Drive Library folder as a new version (it waits for review, then everyone re-signs).
 
+## New starter guide
+
+https://andranf.github.io/ranfurlie-safety/start.html (`docs/start.html`, one file, same look as the staff page). The page a new starter is sent by Slack DM on their first morning and comes back to afterwards.
+
+- **Today:** OHS-01 site induction, the walk-around list (OHS-01 section 9), Slack / TurfDog / Tanda, and the "nothing gets operated until you're signed off" rule.
+- **This week:** the ten first-week procedures from OHS-01 section 7 that are live (OHS-13, 14, 04, 16, 12, 05, 24, 19, 31, 32). OHS-02 and OHS-03 are named in OHS-01 but are still drafts: add them to the list in `start.html` (the `weekList` rows and the `FIRST` array) when they go live.
+- **How do I...:** short answers (jobs, pre-starts, reporting a breakdown in #machinery, hazards and near misses in #ohs plus the form, emergencies, lightning, irrigation / drainage / bunker faults, sick or late, personal concerns), each linking to the full procedure. Every line is taken from the live SWPs: change the SWP first, then this page.
+- **Live ticks:** the page reads the name this phone remembers from the staff page (`rs_name`) or lets them pick it, calls `action: me`, and shows Signed / To sign on each procedure with a progress bar. With no signal it still reads as a plain page.
+- **Mechanic:** `start.html?role=mechanic` opens the mechanic section (worklist, closing jobs, Log a job, Stock arrived, workshop SWPs). **Supervisors:** `start.html#lead` opens the induction checklist (ticks save on that phone).
+- A new starter has to be on the Staff tab (Active, Groups, Start date) before they can pick their name. The whole procedure, with the Slack DM, is `tasks/new-starter-onboarding.md` in Turf Data.
+
 ## Staff who leave
 
 Untick *Active* on their Staff row (and note the date in Notes). They drop off the staff page, the Matrix, the 7am reminders and the #ohs push; their signatures stay in the Register.
