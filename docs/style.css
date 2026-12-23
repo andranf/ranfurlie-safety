@@ -213,3 +213,17 @@ select:focus, input:focus { outline: 3px solid rgba(45,106,80,.25); border-color
   .check { font-size: 14.5px; margin: 8px auto 10px; }
   .sig-wrap { height: 130px; }
 }
+
+/* radio photos (radio procedure sign-off, radios.html) */
+.viewer.signing:has(.radio-step:not([hidden])) .v-body { flex: 0 0 0; }
+.viewer.signing:has(.radio-step:not([hidden])) .v-sign { max-height: none; flex: 1; }
+.radio-step { border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.radio-h { font-size: 15px; margin: 6px 0 8px; }
+.radio-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shot { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 112px; border: 1.5px dashed #9DB0A7; border-radius: 12px; background: #FBFCFB; padding: 8px; cursor: pointer; overflow: hidden; }
+.shot.has { border: 2px solid var(--ok); background: var(--low-bg); }
+.shot img { width: 100%; height: 96px; object-fit: contain; border-radius: 8px; margin-bottom: 6px; }
+.shot-t { font-weight: 700; font-size: 15px; color: var(--green-2); }
+.shot-h { font-size: 12.5px; color: var(--muted); }
+.shot input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.shot:focus-within { outline: 3px solid rgba(45,106,80,.35); }

@@ -59,7 +59,7 @@
     </section>
 
     <p class="foot muted" id="foot"></p>
-    <p class="foot" style="margin-top:8px"><a href="start.html" style="color:var(--green-2)">New starter guide</a></p>
+    <p class="foot" style="margin-top:8px"><a href="start.html" style="color:var(--green-2)">New starter guide</a> · <a href="radios.html" style="color:var(--green-2)">Radios: lost or damaged</a></p>
   </main>
 
   <div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vTitle">
@@ -113,6 +113,7 @@
         </div>
       </div>
       <div id="vForm" hidden>
+        <div id="vRadio" class="radio-step" hidden></div>
         <label class="check"><input type="checkbox" id="vDeclare"> <span id="vDeclText"></span></label>
         <div class="sig-wrap">
           <canvas id="sig" aria-label="Signature pad"></canvas>
@@ -131,6 +132,7 @@
   </div>
 
   <script src="config.js"></script>
+  <script src="inspect-common.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

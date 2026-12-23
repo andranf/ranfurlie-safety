@@ -153,7 +153,7 @@
   });
 
   function setMe(r) {
-    me = { name: r.name, items: r.items || {}, counts: r.counts || {} };
+    me = { name: r.name, items: r.items || {}, counts: r.counts || {}, radio: r.radio || null };
   }
 
   function refreshMe() {
@@ -260,6 +260,7 @@
     t.appendChild(c); t.appendChild(document.createTextNode(d.title));
     main.appendChild(t);
     if (d.summary) { var s = document.createElement('div'); s.className = 'doc-sum'; s.textContent = d.summary; main.appendChild(s); }
+    if (radiosFor(d).length) { var rt = document.createElement('div'); rt.className = 'doc-tag'; rt.textContent = 'Photos of your radio needed: ' + radiosFor(d).map(function (r) { return r.radio; }).join(', '); main.appendChild(rt); }
     if (quizOf(d)) { var tg = document.createElement('div'); tg.className = 'doc-tag'; tg.textContent = 'Training · ' + d.quiz.length + '-question knowledge check'; main.appendChild(tg); }
     var ch = chipFor(d);
     var chip = document.createElement('span'); chip.className = 'chip ' + ch.cls; chip.textContent = ch.text;
@@ -427,6 +428,7 @@
     $('vReady').hidden = true;
     $('vTimer').hidden = true;
     $('vForm').hidden = false;
+    buildRadio();
     $('viewer').classList.add('signing');
     sizeSig();
     updateSubmit();
@@ -558,7 +560,85 @@
     $('vReady').hidden = false;
   });
 
+  /* ------------------------------------------------- radio photos */
+  // Radio procedure only: anyone holding a radio adds two photos of it and ticks the terms before signing.
+
+  var radioStep = null;   // { code, list, photos: { R01: { front, back } } }
+  var session = safe('sessionStorage');
+
+  function radiosFor(d) {
+    return me && me.radio && d && d.code === me.radio.code ? me.radio.list || [] : [];
+  }
+  function radioKey(label, side) { return 'rs_radio_' + me.name + '_' + label + '_' + side; }
+
+  function buildRadio() {
+    var box = $('vRadio'), list = radiosFor(current);
+    box.hidden = !list.length;
+    if (!list.length) { radioStep = null; box.innerHTML = ''; return; }
+    if (radioStep && radioStep.code === current.code && box.children.length) return;   // came back from Keep reading
+    box.innerHTML = '';
+    radioStep = { code: current.code, list: list, photos: {} };
+    list.forEach(function (r) {
+      radioStep.photos[r.radio] = {};
+      var h = document.createElement('div'); h.className = 'radio-h';
+      var b = document.createElement('strong'); b.textContent = 'Your radio: ' + r.radio;
+      h.appendChild(b);
+      h.appendChild(document.createTextNode((r.serialEnd ? ' · serial ends ' + r.serialEnd : '') + (r.mic ? ' · speaker mic ' + r.mic : '')));
+      box.appendChild(h);
+      var row = document.createElement('div'); row.className = 'radio-shots';
+      row.appendChild(shot(r.radio, 'front', 'Front', 'Whole radio' + (r.mic ? ' and speaker mic' : '')));
+      row.appendChild(shot(r.radio, 'back', 'Back', 'Label ' + r.radio + ' showing'));
+      box.appendChild(row);
+    });
+    (me.radio.terms || []).forEach(function (t) {
+      var l = document.createElement('label'); l.className = 'check';
+      var c = document.createElement('input'); c.type = 'checkbox'; c.className = 'radio-tick'; c.addEventListener('change', updateSubmit);
+      var s = document.createElement('span'); s.textContent = t.text;
+      l.appendChild(c); l.appendChild(s); box.appendChild(l);
+    });
+  }
+
+  function shot(label, side, title, hint) {
+    var l = document.createElement('label'); l.className = 'shot';
+    var img = document.createElement('img'); img.alt = title + ' of radio ' + label; img.hidden = true;
+    var t = document.createElement('span'); t.className = 'shot-t'; t.textContent = '+ ' + title;
+    var h = document.createElement('span'); h.className = 'shot-h'; h.textContent = hint;
+    var f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.setAttribute('aria-label', title + ' photo of radio ' + label);
+    var use = function (data) {
+      radioStep.photos[label][side] = data;
+      img.src = data; img.hidden = false; l.classList.add('has');
+      t.textContent = title + ' ✓'; h.textContent = 'Tap to retake';
+    };
+    var kept = session.get(radioKey(label, side));   // some phones reload the page when the camera opens
+    if (kept) use(kept);
+    f.addEventListener('change', function () {
+      var file = f.files && f.files[0];
+      if (!file) return;
+      t.textContent = 'Loading…'; $('vErr').textContent = '';
+      window.INSP.shrinkPhoto(file).then(function (data) { use(data); session.set(radioKey(label, side), data); }).catch(function () {
+        t.textContent = radioStep.photos[label][side] ? title + ' ✓' : '+ ' + title;
+        $('vErr').textContent = 'That photo could not be read. Take it again.';
+      }).then(function () { f.value = ''; updateSubmit(); });
+    });
+    l.appendChild(img); l.appendChild(t); l.appendChild(h); l.appendChild(f);
+    return l;
+  }
+
+  function radioReady() {
+    if (!radioStep) return true;
+    var ticks = $('vRadio').querySelectorAll('.radio-tick');
+    for (var i = 0; i < ticks.length; i++) if (!ticks[i].checked) return false;
+    return radioStep.list.every(function (r) { var p = radioStep.photos[r.radio]; return p && p.front && p.back; });
+  }
+
+  function clearRadio() {
+    if (!radioStep) return;
+    radioStep.list.forEach(function (r) { session.del(radioKey(r.radio, 'front')); session.del(radioKey(r.radio, 'back')); });
+    radioStep = null; $('vRadio').innerHTML = '';
+  }
+
   function closeViewer() {
+    radioStep = null; $('vRadio').innerHTML = '';
     stopTimer();
     $('viewer').hidden = true;
     $('viewer').classList.remove('signing');
@@ -576,7 +656,7 @@
   $('vDeclare').addEventListener('change', updateSubmit);
 
   function updateSubmit() {
-    var ready = !$('vForm').hidden && $('vDeclare').checked && hasInk();
+    var ready = !$('vForm').hidden && $('vDeclare').checked && hasInk() && radioReady();
     $('vSubmit').disabled = !ready;
   }
 
@@ -592,7 +672,9 @@
       signature: exportSig(), ua: navigator.userAgent
     };
     if (quizOf(d) && quiz && quiz.code === d.code && quiz.done) { body.answers = quiz.answers; body.quizFirstTry = firstTimeRight(); }
+    if (radioStep) { body.radioPhotos = radioStep.photos; body.radioAgree = true; }
     post(body).then(function (r) {
+      clearRadio();
       $('vForm').hidden = true;
       $('vTimer').hidden = true;
       $('viewer').classList.remove('signing');

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1F4D3A">
+  <meta name="robots" content="noindex">
+  <title>Radios</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="keys.css">
+  <style>
+    .rad { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+    .rad .k { font-weight: 700; font-size: 17px; } .rad .w { font-weight: 600; overflow-wrap: anywhere; }
+    .rad .s { grid-column: 2 / -1; font-size: 13.5px; color: var(--muted); }
+    .chip.bad { background: var(--high); color: #fff; }
+    .what { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 6px 0 14px; border: 0; padding: 0; }
+    .what button { font: inherit; font-size: 15px; font-weight: 600; padding: 12px 4px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); cursor: pointer; }
+    .what button[aria-pressed="true"] { border-color: var(--green); background: #EEF6F1; }
+    .card label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 6px; }
+    .card label.shot { display: flex; margin: 12px 0 0; }
+    input[type=text] { width: 100%; font: inherit; padding: 12px; border: 1px solid #C8D1CC; border-radius: 10px; background: #fff; color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner"><div class="brand"><div>
+    <div class="brand-name">Radios</div><div class="brand-sub">Two-way radios · Course maintenance</div>
+  </div></div></div></header>
+  <main class="wrap keys" id="main">
+    <section id="notice" class="notice" hidden></section>
+    <p id="loading" class="muted center">Loading…</p>
+    <section id="list" hidden></section>
+    <button type="button" class="btn danger wide" id="open" hidden>Report a radio lost or damaged</button>
+    <section id="form" class="card step" hidden>
+      <h2>Report a radio</h2>
+      <p class="muted">Report it straight away. Andrew, Ben and Neil get a Slack alert. If you're on shift, tell your supervisor too.</p>
+      <label for="name">Your name</label><select id="name"><option value="">Choose…</option></select>
+      <label for="radio">Which radio?</label><select id="radio"><option value="">Choose…</option></select>
+      <label id="whatL">What's happened?</label>
+      <div class="what" role="group" aria-labelledby="whatL">
+        <button type="button" data-w="lost" aria-pressed="false">Lost</button><button type="button" data-w="damaged" aria-pressed="false">Damaged</button><button type="button" data-w="ok" aria-pressed="false">Found / fixed</button>
+      </div>
+      <label for="where" id="whereL">Details</label><input type="text" id="where" maxlength="300">
+      <label class="shot" id="shot" hidden><img id="pic" alt="Photo of the damage" hidden><span class="shot-t" id="picT">+ Photo of the damage</span><span class="shot-h">Optional</span><input type="file" id="file" accept="image/*" aria-label="Photo of the damage"></label>
+      <p id="err" class="err" role="alert"></p>
+      <button type="button" class="btn danger wide" id="send">Send report</button>
+      <button type="button" class="link-btn center-block" id="cancel">Cancel</button>
+    </section>
+    <section id="done" class="card narrow done-card" hidden aria-live="polite">
+      <div class="tick">✓</div><div class="big" id="doneT"></div><p id="doneP"></p>
+      <button type="button" class="btn ghost wide" id="back">Done</button>
+    </section>
+    <p class="foot"><a href="index.html" style="color:var(--green-2)">Sign the radio procedure</a></p>
+  </main>
+  <script src="config.js"></script><script src="inspect-common.js"></script><script src="radios.js"></script>
+</body>
+</html>
