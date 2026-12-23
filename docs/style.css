@@ -227,3 +227,10 @@ select:focus, input:focus { outline: 3px solid rgba(45,106,80,.25); border-color
 .shot-h { font-size: 12.5px; color: var(--muted); }
 .shot input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .shot:focus-within { outline: 3px solid rgba(45,106,80,.35); }
+
+/* who is signing (document viewer) */
+.v-who { font-size: 14.5px; }
+.v-who[hidden] { display: none; }
+.v-who-top { background: var(--low-bg); color: #1E5A40; padding: 7px 16px; border-bottom: 1px solid var(--line); flex: none; }
+.v-who-sign { margin: 10px 0 8px; font-size: 16px; }
+.v-who .link-btn { padding: 4px 2px; }

@@ -383,6 +383,7 @@
     $('vDeclare').checked = false;
     $('vDeclText').textContent = lib.declaration;
     var signable = !!me;
+    showWho(d);
     $('vNeedSignin').hidden = signable;
     $('vTimer').hidden = !signable;
     $('vReady').hidden = true;
@@ -397,6 +398,23 @@
     }
     startTimer(d.readSeconds);
   }
+
+  // Who is signing, at the top of the document and again above the signature (phones and shared PCs remember the last name).
+  function showWho(d) {
+    var i = me && me.items[d.code], done = !!(i && i.required && i.status === 'Current');
+    [].forEach.call(document.querySelectorAll('.v-who'), function (w) {
+      w.hidden = !me;
+      if (!me) return;
+      w.querySelector('.v-who-l').textContent = done ? 'Signed in as' : 'Signing as';
+      w.querySelector('.v-who-n').textContent = me.name;
+    });
+  }
+  // Not you? - forget the name, ask again, then come back to the same document.
+  document.addEventListener('click', function (e) {
+    if (!e.target.classList || !e.target.classList.contains('v-not-me')) return;
+    local.del('rs_name');
+    location.href = location.pathname + (current ? '?doc=' + encodeURIComponent(current.code) + (/[?&]then=keys(?=&|$)/.test(location.search) ? '&then=keys' : '') : '');
+  });
 
   function startTimer(need) {
     stopTimer();
