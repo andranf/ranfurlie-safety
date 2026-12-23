@@ -13,9 +13,12 @@ async function call(body, query) {
   if (!j.ok) throw new Error(j.error === 'Unknown action' ? 'This page is not switched on yet.' : j.error || 'That did not go through.');
   return j;
 }
+/* The form opens straight away on the last lists this phone saw (or the ones in lists.js), then the live ones from the sheet drop in. */
+function firstLists() { let c = null; try { c = JSON.parse(mem.get('rs_lists', 'null')); } catch (e) {} return Object.assign({ staff: [], items: [], supplies: [], low: [], terms: '' }, window.STORES_DEFAULT, c, { low: [] }); }
+async function liveLists() { const d = await call(null, '?action=stores'); mem.set('rs_lists', JSON.stringify({ staff: d.staff, items: d.items, supplies: d.supplies, terms: d.terms })); return d; }
 /* The office link (#office=KEY, in every email) is remembered on that phone. */
 function officeKey() { const m = location.hash.match(/office=([\w-]+)/); if (m) { mem.set('rs_office', m[1]); history.replaceState(null, '', location.pathname + location.search + '#office'); return m[1]; } return /^#office/.test(location.hash) ? mem.get('rs_office', '') : ''; }
-function nameSelect(el, staff, first) { const me = mem.get('rs_name', ''); el.innerHTML = '<option value="">' + first + '</option>' + staff.map(n => '<option' + (n === me ? ' selected' : '') + '>' + esc(n) + '</option>').join(''); el.addEventListener('change', () => { if (el.value) mem.set('rs_name', el.value); }); }
+function nameSelect(el, staff, first) { const me = el.value || mem.get('rs_name', ''); el.innerHTML = '<option value="">' + (staff.length ? first : 'Loading names\u2026') + '</option>' + staff.map(n => '<option' + (n === me ? ' selected' : '') + '>' + esc(n) + '</option>').join(''); el.onchange = () => { if (el.value) mem.set('rs_name', el.value); }; }
 const day = k => { const [y, m, d] = String(k).split('-').map(Number); return y ? new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' }) : ''; };
 function signPad(box) {
   const c = $('canvas', box), x = c.getContext('2d'); let on = false, len = 0, last = null;

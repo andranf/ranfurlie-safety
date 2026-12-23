@@ -50,7 +50,7 @@ Andrew, 23 Dec 2026: QR codes in the lunchroom and toilets that send him an emai
 - **Uniform:** https://andranf.github.io/ranfurlie-safety/uniform.html. Pick your name, the item, the style and the size. Saves to *Uniform Requests* and emails Andrew only. When it is handed out, the person opens the same page and signs for it on their phone; it goes on *Uniform Register* with the date and signature. Sizes and history are never shown to anyone else.
 - **Running low:** https://andranf.github.io/ranfurlie-safety/supplies.html, with `?at=lunchroom` or `?at=toilets` on the posters. Saves to *Supplies Requests* and emails Andrew. The same item reported again while it is still open does not email again unless it is now "All gone".
 - **Office view** (what to order, mark it ordered or bought, who has signed for what): the same two pages with the office key from Settings, `STORES_OFFICE_KEY`. The link is in every email. Never commit the key or the hook.
-- **Change the lists:** *Uniform Items* (item, styles, sizes) and *Supplies Items* tabs. Sign-off wording: Settings `UNIFORM_TERMS`.
+- **Change the lists:** *Uniform Items* (item, styles, sizes) and *Supplies Items* tabs. The pages open on the last lists the phone saw (`docs/stores/lists.js` on a new phone) and swap in the live ones a couple of seconds later. Sign-off wording: Settings `UNIFORM_TERMS`.
 - **Email:** Settings `STORES_EMAIL_HOOK` (a Zapier hook, one Zapier task per email, at most 25 a day). Anything not emailed is retried by the 10-minute job.
 - **Code:** `backend/Stores.gs`; tests `node tools/test-stores.js`. Manual run: `setupStores`. The posters are made by `automation/lunchroom_posters.py` in the Turf Data folder.
 

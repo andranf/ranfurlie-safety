@@ -32,8 +32,8 @@ async function office(key) {
 (async () => {
   const key = officeKey();
   if (key) { $('#load').hidden = true; return office(key); }
-  try { D = await call(null, '?action=stores'); } catch (e) { $('#load').textContent = e.message; return; }
-  $('#load').hidden = true; $('#main').hidden = false; nameSelect($('#name'), D.staff, 'Optional'); $('#other').oninput = bar; $('#send').onclick = send;
-  $('#again').onclick = async () => { $('#done').hidden = true; $('#main').hidden = false; try { D = await call(null, '?action=stores'); } catch (e) {} draw(); };
+  D = firstLists(); $('#load').hidden = true; $('#main').hidden = false; nameSelect($('#name'), D.staff, 'Optional'); $('#other').oninput = bar; $('#send').onclick = send;
+  $('#again').onclick = async () => { $('#done').hidden = true; $('#main').hidden = false; try { D = await liveLists(); } catch (e) {} draw(); };
   draw();
+  try { D = await liveLists(); nameSelect($('#name'), D.staff, 'Optional'); draw(); } catch (e) { if (!D.staff.length) $('#name').options[0].textContent = 'Optional'; }
 })();

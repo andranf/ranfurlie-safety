@@ -102,8 +102,7 @@ async function office(key) {
 (async () => {
   const key = officeKey();
   if (key) { $('#load').hidden = true; return office(key); }
-  try { D = await call(null, '?action=stores'); } catch (e) { $('#load').textContent = e.message; return; }
-  $('#load').hidden = true; $('#main').hidden = false;
+  D = firstLists(); $('#load').hidden = true; $('#main').hidden = false;
   nameSelect($('#name'), D.staff, 'Pick your name'); $('#name').addEventListener('change', loadMine);
   $('#terms').textContent = D.terms || 'I have received the items listed above, in the sizes shown.';
   pad = signPad($('#pad')); $('#wipe').onclick = () => pad.clear();
@@ -111,5 +110,7 @@ async function office(key) {
   $('#send').onclick = sendNeed; $('#sign1').onclick = sendSign; $('#again').onclick = () => { $('#done').hidden = true; $('#main').hidden = false; loadMine(); };
   if (/[?&]sign/.test(location.search)) tab = 'sign';
   addEventListener('resize', () => { if (!document.activeElement || document.activeElement.tagName !== 'INPUT') draw(); });
-  draw(); loadMine();
+  draw(); const had = me(); if (had) loadMine();
+  try { D = await liveLists(); nameSelect($('#name'), D.staff, 'Pick your name'); if (D.terms) $('#terms').textContent = D.terms; if (me() !== had) loadMine(); else draw(); }
+  catch (e) { if (!D.staff.length) { $('#load').textContent = e.message; $('#load').hidden = false; } }
 })();
