@@ -365,7 +365,7 @@
     var t = tally();
     var p = t.total ? t.answered / t.total : 0;
     $('ringVal').style.strokeDashoffset = String(CIRC * (1 - p));
-    $('ringVal').style.stroke = p >= 1 ? '#2E7D5B' : '';
+    $('ringVal').style.stroke = p >= 1 ? 'var(--ok-fill)' : '';
     $('ringPct').textContent = Math.round(p * 100) + '%';
     $('runSub').textContent = t.answered + ' of ' + t.total + ' answered' + (t.no ? ' \u00b7 ' + t.no + ' defect' + (t.no === 1 ? '' : 's') : '');
     renderChips(true);
@@ -1177,7 +1177,7 @@
     var score = el('div', { class: 'score', text: '0%' });
     var ns = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(ns, 'svg'); svg.setAttribute('class', 'big-tick'); svg.setAttribute('viewBox', '0 0 96 96');
-    svg.innerHTML = '<circle cx="48" cy="48" r="44" fill="none" stroke="' + (sent ? '#2E7D5B' : '#A86A0C') + '" stroke-width="6"/><path d="M30 50l12 12 25-27" fill="none" stroke="' + (sent ? '#2E7D5B' : '#A86A0C') + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+    svg.innerHTML = '<circle cx="48" cy="48" r="44" fill="none" stroke="' + (sent ? 'var(--ok-fill)' : 'var(--warn-fill)') + '" stroke-width="6"/><path d="M30 50l12 12 25-27" fill="none" stroke="' + (sent ? 'var(--ok-fill)' : 'var(--warn-fill)') + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
     box.appendChild(el('div', { class: 'card finish' }, [
       svg,
       el('h2', { text: sent ? 'Inspection submitted' : 'Saved on this phone' }),

@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1F4D3A">
+  <meta name="theme-color" content="#3c4a35">
+  <script src="look.js?v=24dec"></script>
   <meta name="robots" content="noindex">
   <title>Inspection Dashboard · Ranfurlie Safety</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4D3A'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%23fff' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="inspect.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230071eb'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%23fff' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=24dec">
+  <link rel="stylesheet" href="inspect.css?v=24dec">
+  <link rel="stylesheet" href="look.css?v=24dec">
 </head>
 <body>
   <header class="top">
@@ -62,7 +64,7 @@
         <div class="panel">
           <div class="panel-head"><div><h2>Repeat failures</h2><p class="ph-sub">Items that keep coming up as defects. Each square is one inspection, oldest to newest.</p></div></div>
           <div id="repeats"></div>
-          <div class="legend"><span><i style="background:#DDF1E6;border:1px solid #B9DEC9"></i>Passed</span><span><i style="background:#B8382B"></i>Defect</span><span><i style="background:#E7EAEE;border:1px solid #CCD3DB"></i>N/A</span></div>
+          <div class="legend"><span><i style="background:var(--low-bg);border:1px solid var(--ok-line)"></i>Passed</span><span><i style="background:var(--high-fill)"></i>Defect</span><span><i style="background:var(--fill);border:1px solid var(--line2)"></i>N/A</span></div>
         </div>
         <div class="panel">
           <div class="panel-head"><div><h2>Expiries &amp; service dates</h2><p class="ph-sub">From the latest inspection. Overdue and next 30 days first.</p></div></div>

@@ -152,7 +152,7 @@
     var n = D ? D.onSite.length : 0;
     render([
       el('div', { class: 'card hero anim-in' }, [
-        el('div', { class: 'hero-hat', 'aria-hidden': 'true', html: '<svg viewBox="0 0 96 96"><path d="M14 62a34 34 0 0 1 68 0" fill="#F2B705" stroke="#1F4D3A" stroke-width="4"/><path d="M40 30v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#1F4D3A" stroke-width="4"/><rect x="8" y="60" width="80" height="12" rx="6" fill="#F2B705" stroke="#1F4D3A" stroke-width="4"/></svg>' }),
+        el('div', { class: 'hero-hat', 'aria-hidden': 'true', html: '<svg viewBox="0 0 96 96"><path d="M14 62a34 34 0 0 1 68 0" fill="#F2B705" stroke="var(--acc)" stroke-width="4"/><path d="M40 30v-6a8 8 0 0 1 16 0v6" fill="none" stroke="var(--acc)" stroke-width="4"/><rect x="8" y="60" width="80" height="12" rx="6" fill="#F2B705" stroke="var(--acc)" stroke-width="4"/></svg>' }),
         el('h1', { text: 'Contractors & visitors' }),
         el('p', { class: 'muted', text: 'Sign in when you arrive and out when you leave – every visit. Doing work on site? Do the induction once a year first.' })
       ]),
@@ -365,7 +365,7 @@
       load().catch(function () {});
       var info = SITE_INFO[st.site];
       render([el('div', { class: 'card hero anim-in' }, [
-        el('div', { class: 'big-tick', html: '<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="#2E7D5B"/><path d="M15 27l7 7 15-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' }),
+        el('div', { class: 'big-tick', html: '<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="var(--ok-fill)"/><path d="M15 27l7 7 15-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' }),
         el('h1', { text: r.already ? 'Already signed in' : 'Signed in' }),
         el('p', { class: 'muted', text: (r.name || body.name) + ' · ' + (r.site || D.sites[st.site]) + ' · ' + hm(r.since) }),
         r.alerts && r.alerts.length ? el('div', { class: 'alertbox' }, r.alerts.map(function (a) { return el('div', { text: '⚠ ' + a }); })) : null,
@@ -656,7 +656,7 @@
         return load().then(function () { return r; }, function () { return r; });
       }).then(function (r) {
         render([el('div', { class: 'card hero anim-in' }, [
-          el('div', { class: 'big-tick', html: '<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="#2E7D5B"/><path d="M15 27l7 7 15-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' }),
+          el('div', { class: 'big-tick', html: '<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="var(--ok-fill)"/><path d="M15 27l7 7 15-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' }),
           el('h1', { text: 'Induction done' }),
           el('p', { class: 'muted', text: r.name + ' · valid to ' + fmtDate(r.validUntil) + ' · ref ' + r.receipt }),
           el('button', { type: 'button', class: 'btn primary wide', text: 'Sign in now', onclick: function () { history.replaceState(null, '', '?in' + (siteHint ? '&site=' + siteHint : '')); go('in'); } })

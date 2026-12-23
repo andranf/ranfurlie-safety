@@ -149,7 +149,7 @@
   function confetti() {
     if (reduced) return;
     var box = el('div', { class: 'confetti', 'aria-hidden': 'true' });
-    var cols = ['#1F4D3A', '#2D6A50', '#E3B04B', '#7FB69A', '#F4F1E8', '#B8382B'];
+    var cols = ['#0071eb', '#64aaff', '#ff9500', '#34c759', '#ffffff', '#ff3b30'];
     for (var i = 0; i < 36; i++) {
       var a = Math.random() * Math.PI * 2, r = 90 + Math.random() * 170;
       var p = el('i', { style: '--dx:' + Math.round(Math.cos(a) * r) + 'px;--dy:' + Math.round(Math.sin(a) * r - 40) + 'px;background:' + cols[i % cols.length] + ';animation-delay:' + Math.round(Math.random() * 120) + 'ms;transform:rotate(' + Math.round(Math.random() * 90) + 'deg)' });

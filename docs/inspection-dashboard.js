@@ -217,7 +217,7 @@
     var span = Math.max(t1 - t0, 1);
     var x = function (p) { return pts.length === 1 ? (L + W - R) / 2 : L + (new Date(p.submittedAt).getTime() - t0) / span * (W - L - R); };
     var y = function (v) { return T + (hi - v) / (hi - lo) * (H - T - B); };
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Inspection score over time"><defs><linearGradient id="areaGrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2D6A50" stop-opacity=".18"/><stop offset="1" stop-color="#2D6A50" stop-opacity="0"/></linearGradient></defs><g class="grid">';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Inspection score over time"><defs><linearGradient id="areaGrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0071eb" stop-opacity=".18"/><stop offset="1" stop-color="#0071eb" stop-opacity="0"/></linearGradient></defs><g class="grid">';
     for (var v = lo; v <= hi; v += (hi - lo) / 4) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>';
     s += '</g><g class="axis">';
     for (v = lo; v <= hi; v += (hi - lo) / 4) s += '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + Math.round(v) + '%</text>';

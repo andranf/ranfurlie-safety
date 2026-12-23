@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1F4D3A">
+  <meta name="theme-color" content="#3c4a35">
+  <script src="look.js?v=24dec"></script>
   <meta name="robots" content="noindex">
   <title>New starter guide · Ranfurlie Safety</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4D3A'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%23fff' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230071eb'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%23fff' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=24dec">
   <style>
     /* New starter guide. Uses the Safety page look (style.css); only the pieces this page adds are here. */
     main.wrap { max-width: 720px; }
-    a { color: var(--green-2); }
+    a { color: var(--acc-ink); }
     .top a.home { color: #fff; font-size: 14px; opacity: .9; text-decoration: underline; white-space: nowrap; }
-    .hero { background: var(--green); color: #fff; border-radius: var(--radius); padding: 22px 20px 20px; }
+    .hero { background: var(--acc); color: #fff; border-radius: var(--radius); padding: 22px 20px 20px; }
     .hero h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.15; }
     .hero p { margin: 0; opacity: .92; }
     .prog { margin-top: 16px; }
@@ -26,11 +27,11 @@
     .pick .small { font-size: 13px; opacity: .9; margin: 8px 0 0; }
     .jump { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0 2px; scrollbar-width: none; }
     .jump::-webkit-scrollbar { display: none; }
-    .jump a { flex: none; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
+    .jump a { flex: none; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
     h2.sec { font-size: 20px; margin: 30px 0 4px; scroll-margin-top: 12px; }
     .sec-sub { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
-    .step { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 8px; }
-    .num { width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .step { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 8px; }
+    .num { width: 34px; height: 34px; border-radius: 50%; background: var(--acc); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
     .num.done { background: var(--low-bg); color: var(--low); }
     .step h3 { margin: 4px 0 4px; font-size: 17px; }
     .step p { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
@@ -38,16 +39,16 @@
     .step b { color: var(--ink); }
     a.btn { display: inline-block; text-decoration: none; margin-top: 4px; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-    .tags span { background: #EEF1EF; border-radius: 999px; padding: 5px 10px; font-size: 13px; font-weight: 600; }
-    .rule { background: var(--high-bg); border: 1px solid #E9B7B1; border-left: 5px solid var(--high); border-radius: 12px; padding: 14px 16px; margin-top: 12px; }
-    .rule strong { display: block; font-size: 17px; color: #7A2018; margin-bottom: 4px; }
+    .tags span { background: var(--fill); border-radius: 999px; padding: 5px 10px; font-size: 13px; font-weight: 600; }
+    .rule { background: var(--high-bg); border: 1px solid var(--bad-line); border-left: 5px solid var(--high); border-radius: 12px; padding: 14px 16px; margin-top: 12px; }
+    .rule strong { display: block; font-size: 17px; color: var(--high); margin-bottom: 4px; }
     .rule p { margin: 0; font-size: 15px; }
-    a.rd { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; text-decoration: none; color: var(--ink); }
-    a.rd:hover { border-color: #B5C4BC; }
+    a.rd { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; text-decoration: none; color: var(--ink); }
+    a.rd:hover { border-color: var(--line2); }
     .rd-code { color: var(--muted); font-size: 13px; font-weight: 600; display: block; }
     .rd-title { font-weight: 600; line-height: 1.3; }
-    .chip.go { background: var(--green); color: #fff; }
-    details.q { background: #fff; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; }
+    .chip.go { background: var(--acc); color: #fff; }
+    details.q { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; }
     details.q > summary { list-style: none; cursor: pointer; padding: 14px 44px 14px 14px; font-weight: 600; position: relative; }
     details.q > summary::-webkit-details-marker { display: none; }
     details.q > summary::after { content: "+"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 22px; font-weight: 400; color: var(--muted); }
@@ -56,29 +57,30 @@
     .a p { margin: 0 0 8px; }
     .a ol, .a ul { margin: 0 0 8px; padding-left: 20px; }
     .a li { margin-bottom: 5px; }
-    .a .never { background: var(--high-bg); border-radius: 8px; padding: 8px 10px; font-weight: 600; color: #7A2018; }
+    .a .never { background: var(--high-bg); border-radius: 8px; padding: 8px 10px; font-weight: 600; color: var(--high); }
     .a .more { font-size: 14px; font-weight: 600; }
-    .ch { background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+    .ch { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
     .ch div { padding: 11px 14px; border-top: 1px solid var(--line); font-size: 15px; }
     .ch div:first-child { border-top: 0; }
     .ch b { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14.5px; }
     .ch span { color: var(--muted); }
     .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .tiles a { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; text-decoration: none; color: var(--ink); }
+    .tiles a { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; text-decoration: none; color: var(--ink); }
     .tiles b { display: block; }
     .tiles span { color: var(--muted); font-size: 13.5px; line-height: 1.3; display: block; margin-top: 2px; }
     .who3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .who3 div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+    .who3 div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
     .who3 b { display: block; line-height: 1.25; }
     .who3 span { color: var(--muted); font-size: 13.5px; }
     @media (max-width: 460px) { .who3 { grid-template-columns: 1fr; } }
     details.extra { margin-top: 26px; }
     details.extra > summary { font-size: 17px; }
     .tick { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 15px; font-weight: 500; margin: 0; }
-    .tick input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--green); }
+    .tick input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--acc); }
     .a h4 { margin: 14px 0 4px; font-size: 14px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
     .a h4:first-child { margin-top: 0; }
   </style>
+  <link rel="stylesheet" href="look.css?v=24dec">
 </head>
 <body>
   <header class="top">

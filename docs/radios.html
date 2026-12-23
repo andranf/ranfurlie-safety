@@ -3,23 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1F4D3A">
+  <meta name="theme-color" content="#3c4a35">
+  <script src="look.js?v=24dec"></script>
   <meta name="robots" content="noindex">
   <title>Radios</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="keys.css">
+  <link rel="stylesheet" href="style.css?v=24dec">
+  <link rel="stylesheet" href="keys.css?v=24dec">
   <style>
-    .rad { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+    .rad { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
     .rad .k { font-weight: 700; font-size: 17px; } .rad .w { font-weight: 600; overflow-wrap: anywhere; }
     .rad .s { grid-column: 2 / -1; font-size: 13.5px; color: var(--muted); }
-    .chip.bad { background: var(--high); color: #fff; }
+    .chip.bad { background: var(--high-fill); color: #fff; }
     .what { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 6px 0 14px; border: 0; padding: 0; }
-    .what button { font: inherit; font-size: 15px; font-weight: 600; padding: 12px 4px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); cursor: pointer; }
-    .what button[aria-pressed="true"] { border-color: var(--green); background: #EEF6F1; }
+    .what button { font: inherit; font-size: 15px; font-weight: 600; padding: 12px 4px; border: 2px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); cursor: pointer; }
+    .what button[aria-pressed="true"] { border-color: var(--acc); background: var(--acc-soft); }
     .card label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 6px; }
     .card label.shot { display: flex; margin: 12px 0 0; }
-    input[type=text] { width: 100%; font: inherit; padding: 12px; border: 1px solid #C8D1CC; border-radius: 10px; background: #fff; color: var(--ink); }
+    input[type=text] { width: 100%; font: inherit; padding: 12px; border: 1px solid var(--line2); border-radius: 10px; background: var(--card); color: var(--ink); }
   </style>
+  <link rel="stylesheet" href="look.css?v=24dec">
 </head>
 <body>
   <header class="top"><div class="wrap top-inner"><div class="brand"><div>
@@ -49,7 +51,7 @@
       <div class="tick">✓</div><div class="big" id="doneT"></div><p id="doneP"></p>
       <button type="button" class="btn ghost wide" id="back">Done</button>
     </section>
-    <p class="foot"><a href="index.html" style="color:var(--green-2)">Sign the radio procedure</a></p>
+    <p class="foot"><a href="index.html" style="color:var(--acc-ink)">Sign the radio procedure</a></p>
   </main>
   <script src="config.js"></script><script src="inspect-common.js"></script><script src="radios.js"></script>
 </body>

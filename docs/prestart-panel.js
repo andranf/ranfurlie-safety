@@ -13,7 +13,7 @@
     { k: 'ontime', label: 'Done, no reminder', color: 'var(--yes)' },
     { k: 'nudged', label: 'Done after a reminder', color: 'var(--warn)' },
     { k: 'missed', label: 'Missed', color: 'var(--no)' },
-    { k: 'todo', label: 'Still to do today', color: '#E3A39B' }
+    { k: 'todo', label: 'Still to do today', color: '#f2a19b' }
   ];
   // Counting starts 22 Oct 2026: from 14 to 21 Oct the hourly check was still being fixed (machine names not
   // matching, a frozen TurfDog log) and tagged some people who had done their pre-start.
