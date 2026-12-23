@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#56603f"><meta name="robots" content="noindex"><title>Uniform, Ranfurlie course crew</title><meta name="description" content="Ask for uniform or sign for what you have been given.">
+<link rel="stylesheet" href="stores/stores.css"></head><body><div class="bg" aria-hidden="true"></div>
+<header class="top"><div class="title glass"><p>Ranfurlie course crew</p><h1>Uniform</h1></div></header>
+<main>
+  <p class="load" id="load">Loading…</p>
+  <div id="main" hidden>
+    <label class="f" for="name">Who are you?</label><select id="name"></select>
+    <div class="seg" role="tablist"><button type="button" role="tab" data-t="need">I need gear</button><button type="button" role="tab" data-t="sign">Sign for gear<i id="n" hidden></i></button><button type="button" role="tab" data-t="have">What I have</button></div>
+    <section id="need"><h2>What do you need?</h2><div class="tiles" id="tiles"></div>
+      <label class="f" for="note" style="margin-top:18px">Anything Andrew should know?</label><input type="text" id="note" maxlength="300" placeholder="Optional"><p class="err" id="err" role="alert"></p></section>
+    <section id="sign" hidden><div id="asked"></div><h2 id="moreH"></h2><div class="tiles" id="extra"></div>
+      <h2>Sign for it</h2><label class="agree"><input type="checkbox" class="box" id="ack"><span id="terms"></span></label>
+      <div class="sig" id="pad"><canvas aria-label="Signature"></canvas><span>Sign here with your finger</span></div><button type="button" class="link" id="wipe">Clear signature</button>
+      <p class="err" id="err2" role="alert"></p><div class="acts"><button type="button" class="go" id="sign1" style="width:100%">Sign for it</button></div></section>
+    <section id="have" hidden><h2>Signed for</h2><div id="list"></div></section>
+  </div>
+  <div id="done" class="done" hidden aria-live="polite"><div id="tick"></div><h2 id="doneH"></h2><p id="doneP"></p><button type="button" class="go" id="again">Done</button></div>
+  <div id="off" hidden></div>
+</main>
+<div class="bar" id="bar" hidden><div class="glass"><p id="barT"></p><button type="button" class="go" id="send">Send</button></div></div>
+<script src="config.js"></script><script src="stores/stores.js"></script><script>document.getElementById('tick').innerHTML=TICK</script><script src="stores/uniform.js"></script></body></html>

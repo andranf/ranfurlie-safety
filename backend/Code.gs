@@ -123,7 +123,10 @@ const SEED_SETTINGS = [
   ['RADIO_SWP_CODE', 'OHS-36', 'Radio procedure: anyone holding a radio adds photos of it when they sign this document'],
   ['RADIO_DUE_DAYS', 14, 'Days to sign for a radio after it is issued'],
   ['RADIO_ALERT_CC', 'U06BCCG4HT9 U06NBNSR9LG U06FJ0J1RH8', 'Slack IDs tagged on lost and damaged radio posts (Andrew, Ben, Neil)'],
-  ['RADIO_PHOTO_FOLDER_ID', '', 'Private Drive folder for radio photos (made automatically)']
+  ['RADIO_PHOTO_FOLDER_ID', '', 'Private Drive folder for radio photos (made automatically)'],
+  ['STORES_EMAIL_HOOK', '', 'Zapier hook that emails Andrew each uniform or running-low request (blank = saved, not emailed)'],
+  ['STORES_OFFICE_KEY', '', 'Opens the office list on uniform.html and supplies.html (made automatically; clear it and run setupStores for a new one)'],
+  ['UNIFORM_TERMS', 'I have received the items listed above, in the sizes shown.', 'What people agree to when they sign for uniform']
 ];
 
 // TurfDog machines (equipment list, 13 Oct 2026) -> the SWP that covers them. Machine = the name exactly as TurfDog shows it.
@@ -650,6 +653,7 @@ function doGet(e) {
     if (p.action === 'doc') return json_(easyDoc_(p.code));
     if (p.action === 'inspStatus') return json_(inspStatus_());
     if (p.action === 'radios') return json_(radios_());
+    if (p.action === 'stores') return json_(stores_());
     if (p.action === 'contractors') return json_(contractorsData_(p));
     if (p.action === 'inspData') return json_(inspData_(p));
     if (p.action === 'inspRecord') return json_(inspRecord_(p));
@@ -680,6 +684,12 @@ function doPost(e) {
     if (b.action === 'keyIn') return json_(keyIn_(b));
     if (b.action === 'keyLost') return json_(keyLost_(b));
     if (b.action === 'radioReport') return json_(radioReport_(b));
+    if (b.action === 'uniMine') return json_(uniMine_(b));
+    if (b.action === 'uniReq') return json_(uniReq_(b));
+    if (b.action === 'uniSign') return json_(uniSign_(b));
+    if (b.action === 'supReq') return json_(supReq_(b));
+    if (b.action === 'storesOffice') return json_(storesOffice_(b));
+    if (b.action === 'storesUpdate') return json_(storesUpdate_(b));
     if (b.action === 'inspSubmit') return json_(inspSubmit_(b));
     if (b.action === 'chemDetermine') return json_(chemDetermine_(b));
     if (b.action === 'chemImport') return json_(chemImport_(b));
@@ -909,6 +919,7 @@ function tick() {
   try { keyCallouts_({ dryRun: false }); } catch (e) { console.error('key callouts failed: ' + e); }
   try { conCheck_({}); } catch (e) { console.error('contractor check failed: ' + e); }
   try { radioSync_(); } catch (e) { console.error('radio sync failed: ' + e); }
+  try { storesTick_(); } catch (e) { console.error('stores tick failed: ' + e); }
   const props = PropertiesService.getScriptProperties();
   let changed = false;
   try { changed = syncLibrary_(); } catch (e) { console.error('sync failed: ' + e); }
