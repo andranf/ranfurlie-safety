@@ -8,7 +8,7 @@
   var json = function (r) { return r.json(); };
   var day = function (k) { var p = String(k || '').split('-').map(Number); return p.length === 3 ? p[2] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][p[1] - 1] + ' ' + p[0] : ''; };
   var CHIP = { 'Signed': ['Current', 'Signed for'], 'To sign': ['soon', 'To sign'], 'Spare': ['tosign', 'Spare'], 'Lost': ['bad', 'Lost'], 'Damaged': ['Overdue', 'Damaged'], 'CHECK NAME': ['Overdue', 'Check name'], 'HOLDER LEFT': ['Overdue', 'Get it back'] };
-  var ASK = { lost: ['Where did you last have it?', 'e.g. 14th fairway about 9am'], damaged: ["What's wrong with it?", 'e.g. dropped on the path, screen cracked'], ok: ['Where was it, or what was fixed?', 'e.g. in the back of Workman 3'] };
+  var ASK = { lost: ['Where and when did you last have it?', 'e.g. 14th fairway about 9am'], damaged: ["What's wrong with it?", 'e.g. dropped on the path, screen cracked'], ok: ['Where was it, or what was fixed?', 'e.g. in the back of Workman 3'] };
 
   function el(tag, cls, text) { var e = document.createElement(tag); e.className = cls; if (text) e.textContent = text; return e; }
   function show(view) { ['list', 'form', 'done'].forEach(function (v) { $(v).hidden = v !== view; }); $('open').hidden = view !== 'list' || !data.radios.length; window.scrollTo(0, 0); }

@@ -62,6 +62,11 @@ t('signing straight after a handover, before the sync, is kept', () => {
   const b = fresh(); b.set('Radios', 'R03', 'Holder', 'Mitch Mahoney'); assert.strictEqual(sign(b, 'Mitch Mahoney', both('R03')).ok, true); b.run('radioSync_()');
   assert.deepStrictEqual([radio(b, 'R03').Status, radio(b, 'R03')['Signed by']], ['Signed', 'Mitch Mahoney']); assert.deepStrictEqual(log(b).slice(-2), ['R03 Issued Mitch Mahoney', 'R03 Signed Mitch Mahoney']);
 });
+t('who authorised a handover is kept in the register and the log', () => {
+  const b = fresh(); assert.strictEqual(radio(b, 'R01')['Authorised by'], 'Andrew Anderson');
+  b.set('Radios', 'R03', 'Holder', 'Mitch Mahoney'); b.set('Radios', 'R03', 'Authorised by', 'Ben Hartley'); b.run('radioSync_()');
+  assert.strictEqual(b.rows('Radio Log').slice(-1)[0]['Authorised by'], 'Ben Hartley'); b.set('Radios', 'R03', 'Holder', ''); b.run('radioSync_()'); assert.strictEqual(radio(b, 'R03')['Authorised by'], '');
+});
 t('clearing the holder makes the radio spare and keeps its history', () => { const b = fresh(); b.set('Radios', 'R02', 'Holder', ''); b.run('radioSync_()'); assert.strictEqual(radio(b, 'R02').Status, 'Spare'); assert.deepStrictEqual(log(b).slice(-1), ['R02 Returned Flynn Sinclair']); });
 t('a first name is corrected; an unclear or unknown name is flagged', () => {
   const b = fresh(); b.set('Radios', 'R03', 'Holder', 'mitch'); b.run('radioSync_()'); assert.strictEqual(radio(b, 'R03').Holder, 'Mitch Mahoney'); assert.strictEqual(radio(b, 'R03').Status, 'To sign');

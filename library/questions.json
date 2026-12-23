@@ -1960,6 +1960,17 @@
  [
   "OHS-36",
   1,
+  "You come across a cart rolled over on the 12th and someone is badly hurt. What do you do with your radio?",
+  "Stay on your channel and ask if anyone is free",
+  "Switch to Channel 1, say “Emergency, emergency, emergency”, then your name, where you are and what has happened",
+  "Drive back to the shed and tell someone there",
+  "Post it in Slack with a photo",
+  "B",
+  "Channel 1 is for emergencies. Call it three times, say who, where and what, then call 000 on a mobile for a serious injury."
+ ],
+ [
+  "OHS-36",
+  2,
   "You get back to the shed at the end of your shift and your radio isn't on your belt. What do you do?",
   "Look for it tomorrow when it's light",
   "Tell your supervisor and report it on the Radios page now",
@@ -1970,7 +1981,7 @@
  ],
  [
   "OHS-36",
-  2,
+  3,
   "Your radio has a speaker mic plugged in and you're about to pressure wash a mower. What's right?",
   "Nothing to worry about, the radio is fully waterproof",
   "Hold the radio out of the spray with one hand",
@@ -1981,7 +1992,7 @@
  ],
  [
   "OHS-36",
-  3,
+  4,
   "A mate's radio is flat and he asks to swap with you for the week. What do you do?",
   "Swap, as long as you both remember",
   "Swap labels so it matches",
@@ -1992,7 +2003,7 @@
  ],
  [
   "OHS-36",
-  4,
+  5,
   "You notice your radio's battery is swollen. What do you do?",
   "Don't use it or charge it, and tell your supervisor",
   "Charge it once more to see if it settles",

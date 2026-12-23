@@ -6,7 +6,7 @@
  *
  * Giving out a radio: type the person's name in Holder on the Radios tab (a first name is enough if only one crew
  * member has it). Taking one back: clear Holder. Within 10 minutes the rest of the row fills in, the change is logged,
- * and the holder's radio procedure (Settings RADIO_SWP_CODE) falls due in RADIO_DUE_DAYS days.
+ * (put who approved it in Authorised by), and the holder's radio procedure (Settings RADIO_SWP_CODE) falls due in RADIO_DUE_DAYS days.
  *
  * Signing: anyone holding a radio adds two photos of it (front, and back with the label showing) and accepts the terms
  * before the radio procedure can be signed: at handover, then every time it is re-signed. Anyone without a radio signs
@@ -20,8 +20,8 @@
  */
 const RADIO_TAB = { REG: 'Radios', LOG: 'Radio Log' };
 const RADIO_HEAD = {
-  'Radios': ['Radio', 'Model', 'Serial', 'Holder', 'Speaker mic', 'AirTag', 'Issued', 'Status', 'Signed by', 'Signed at', 'Next photos due', 'Front photo', 'Back photo', 'Notes', 'Last holder'],
-  'Radio Log': ['When', 'Radio', 'Serial', 'What', 'Staff', 'Details', 'Front photo', 'Back photo', 'Receipt', 'Agreed to', 'Device']
+  'Radios': ['Radio', 'Model', 'Serial', 'Holder', 'Speaker mic', 'AirTag', 'Issued', 'Status', 'Signed by', 'Signed at', 'Next photos due', 'Front photo', 'Back photo', 'Notes', 'Last holder', 'Authorised by'],
+  'Radio Log': ['When', 'Radio', 'Serial', 'What', 'Staff', 'Details', 'Front photo', 'Back photo', 'Receipt', 'Agreed to', 'Device', 'Authorised by']
 };
 const RADIO_SEED = [
   ['R01', 'Kenwood NX-1300D', 'C5B12337', 'Brodie Macdonald', 'M01 (KMC-45D)'],
@@ -52,12 +52,13 @@ function setupRadios() {
       sh.getRange(2, at('Serial'), 200, 1).setNumberFormat('@');
       ['Issued', 'Next photos due'].forEach(h => sh.getRange(2, at(h), 200, 1).setNumberFormat('d mmm yyyy'));
       sh.getRange(2, at('Signed at'), 200, 1).setNumberFormat(when);
-      [70, 150, 100, 160, 130, 110, 100, 120, 160, 150, 120, 90, 90, 280, 150].forEach((w, j) => sh.setColumnWidth(j + 1, w));
+      [70, 150, 100, 160, 130, 110, 100, 120, 160, 150, 120, 90, 90, 280, 150, 150].forEach((w, j) => sh.setColumnWidth(j + 1, w));
       sh.getRange(2, 1, RADIO_SEED.length, RADIO_SEED[0].length).setValues(RADIO_SEED);
+      RADIO_SEED.forEach((r, i) => { if (r[3]) sh.getRange(i + 2, at('Authorised by')).setValue('Andrew Anderson'); });
     } else {
       sh.getRange(2, 1, 5000, 1).setNumberFormat(when);
       sh.getRange(2, at('Serial'), 5000, 1).setNumberFormat('@');
-      [150, 70, 100, 90, 160, 340, 90, 90, 150, 300, 200].forEach((w, j) => sh.setColumnWidth(j + 1, w));
+      [150, 70, 100, 90, 160, 340, 90, 90, 150, 300, 200, 150].forEach((w, j) => sh.setColumnWidth(j + 1, w));
     }
   });
   ensureSettings_();
@@ -116,8 +117,9 @@ function radioSync_() {
     if (norm_(holder) !== norm_(last)) {
       const e = { 'When': now, 'Radio': label, 'Serial': String(r.Serial || '') };
       if (last) radioLog_(Object.assign({}, e, { 'What': 'Returned', 'Staff': last }));
-      if (holder) radioLog_(Object.assign({}, e, { 'What': 'Issued', 'Staff': holder, 'Details': String(r['Speaker mic'] || '').trim() ? 'With speaker mic ' + String(r['Speaker mic']).trim() : '' }));
+      if (holder) radioLog_(Object.assign({}, e, { 'What': 'Issued', 'Staff': holder, 'Details': String(r['Speaker mic'] || '').trim() ? 'With speaker mic ' + String(r['Speaker mic']).trim() : '', 'Authorised by': String(r['Authorised by'] || '').trim() }));
       const clear = { 'Issued': holder ? now : '', 'Signed by': '', 'Signed at': '', 'Next photos due': '', 'Front photo': '', 'Back photo': '', 'Last holder': holder };
+      if (!holder) clear['Authorised by'] = '';
       Object.assign(upd, clear); Object.assign(r, clear);
     }
     const state = radioState_(r, staff);
