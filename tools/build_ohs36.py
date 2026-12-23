@@ -167,8 +167,7 @@ gap()
 out.append(runs(copy.deepcopy(DOC_H), 'Document control'))
 b('**Document:** OHS-36 Two-Way Radios · **Version:** 1, December 2026 · **Owner:** Course Superintendent',
   '**Review:** every 12 months, or when the radios or chargers change',
-  '**Related documents:** OHS-13 · OHS-19 · OHS-32 · OHS-35 · WKS-15',
-  '**Based on:** Kenwood NX-1000 series user manual (B5A-3233-00); WorkSafe Victoria – Working alone information sheet.')
+  '**Related documents:** OHS-13 · OHS-19 · OHS-32 · OHS-35 · WKS-15 · **Based on:** Kenwood NX-1000 series user manual (B5A-3233-00)')
 
 for e in els:
     if e is not sect:
