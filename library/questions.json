@@ -1958,6 +1958,50 @@
   "Privacy and social media concerns go to your supervisor or management. #ohs is for safety hazards and incidents only."
  ],
  [
+  "OHS-36",
+  1,
+  "You get back to the shed at the end of your shift and your radio isn't on your belt. What do you do?",
+  "Look for it tomorrow when it's light",
+  "Tell your supervisor and report it on the Radios page now",
+  "Borrow someone else's until it turns up",
+  "Wait and see if anyone hands it in",
+  "B",
+  "Report a lost radio straight away, then keep looking. The sooner people know, the better the chance of finding it."
+ ],
+ [
+  "OHS-36",
+  2,
+  "Your radio has a speaker mic plugged in and you're about to pressure wash a mower. What's right?",
+  "Nothing to worry about, the radio is fully waterproof",
+  "Hold the radio out of the spray with one hand",
+  "Keep it well away from the spray, because it isn't fully water resistant with a mic plugged in",
+  "Unplug the mic and carry on with the socket open",
+  "C",
+  "It is only waterproof with no speaker mic fitted and the cap screwed on over the socket."
+ ],
+ [
+  "OHS-36",
+  3,
+  "A mate's radio is flat and he asks to swap with you for the week. What do you do?",
+  "Swap, as long as you both remember",
+  "Swap labels so it matches",
+  "Leave yours on the bench for him",
+  "Say no and get your supervisor to sort it, so the register stays right",
+  "D",
+  "Each radio is in one person's name. Your supervisor organises any change so the register is right."
+ ],
+ [
+  "OHS-36",
+  4,
+  "You notice your radio's battery is swollen. What do you do?",
+  "Don't use it or charge it, and tell your supervisor",
+  "Charge it once more to see if it settles",
+  "Tape it up so the case stays closed",
+  "Use it until it goes flat, then report it",
+  "A",
+  "A swollen lithium battery is a fire risk. Stop using it, don't charge it and tell your supervisor (WKS-15)."
+ ],
+ [
   "SWP-14",
   1,
   "Where should you lower the cutting units when mowing a tee?",

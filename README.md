@@ -32,6 +32,17 @@ Weekend spare key register: https://andranf.github.io/ranfurlie-safety/keys.html
 - **Lost or missing key:** reported from the return page; Slack alert goes straight away and the key shows as MISSING until it is returned.
 - **Keys tab:** one row per key (name must match the key tag). Status / With / Since / Due back fill in automatically. Settings: `KEY_SWP_CODE`, `KEY_SWP_REQUIRED`, `KEY_DUE_DAY`, `KEY_DUE_TIME`, `KEY_REPEAT_DAILY`, `KEY_ALERT_CC`, `KEY_SLACK_WEBHOOK_URL` (blank = same channel as the safety reminders).
 
+## Two-way radios
+
+One name against every radio. Register: *Radios* and *Radio Log* tabs of the sheet (private). Staff page: https://andranf.github.io/ranfurlie-safety/radios.html (who has which, report lost / damaged / found; no serials or photos shown).
+
+- **Add a radio:** new row on *Radios* with the label (R04...), model and serial number, matching the label on the radio.
+- **Give it out / take it back:** type the person's name in *Holder* (a first name is enough if only one crew member has it), or clear it. Within 10 minutes the row fills in and *Radio Log* records Issued / Returned. `CHECK NAME` = the name isn't on the Staff tab. `HOLDER LEFT` = that person is no longer active: get the radio back.
+- **Sign-off:** OHS-36 Two-Way Radios, everyone, every 12 months. Anyone holding a radio adds two photos (front; back with the label showing) and accepts the responsibility and AirTag terms before they can sign, within 14 days of being given it, then each year with the re-sign. A change of radio makes it due again. The 7am reminders chase it like any other document.
+- **Lost or damaged:** the Radios page posts to Slack tagging the holder and `RADIO_ALERT_CC`; the status stays until it's reported found / fixed, or someone clears *Status*. *Retired* takes a radio out of use.
+- **Photos** go to the private *Radio photos* folder next to the register.
+- **Code:** `backend/Radio.gs`; tests `node tools/test-radio.js` (mocked Google, `tools/gas-mock.js`). Settings: `RADIO_SWP_CODE`, `RADIO_DUE_DAYS`, `RADIO_ALERT_CC`, `RADIO_PHOTO_FOLDER_ID`. Manual run: `setupRadios`. The document is built with `python3 tools/build_ohs36.py`.
+
 ## TurfDog pre-starts and machine SWPs
 
 An hourly Claude scheduled task (6:05am to 2:05pm, every day) opens TurfDog in Chrome on the shed PC, loads `tools/turfdog-prestart.js` into the page and reads:
@@ -63,7 +74,7 @@ Files dropped outside the Library (e.g. the Ranfurlie Safety folder itself) are 
 
 ## Updating the backend
 
-Copy `backend/Code.gs` and `backend/Chem.gs` into the sheet's Apps Script editor, save, then **Deploy > Manage deployments > Edit > New version** so the web app URL stays the same.
+Copy `backend/Code.gs`, `backend/Chem.gs` and `backend/Radio.gs` into the sheet's Apps Script editor, save, then **Deploy > Manage deployments > Edit > New version** so the web app URL stays the same.
 
 ## Source documents
 
