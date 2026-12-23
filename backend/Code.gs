@@ -31,6 +31,8 @@
  *     knowledge check, signature) and sign-in / sign-out on every visit. Contractors and Contractor Visits tabs.
  *     Slack on high-risk sign-ins, and anyone still signed in after CON_CHECK_AFTER.
  * Manual runs for contractors: setupContractors, previewContractorCheck.
+ *   - Two-way radios (Radio.gs, docs/radios.html): who has which radio, photos with the yearly radio sign-off,
+ *     lost / damaged reports. Radios and Radio Log tabs. Manual run: setupRadios.
  */
 
 const TZ = 'Australia/Melbourne';
@@ -117,7 +119,11 @@ const SEED_SETTINGS = [
   ['NEW_DOC_REVIEW', 'TRUE', 'New documents (and new versions) dropped in the Drive Library wait as "To review" until the daily Claude check passes them; FALSE = they go live straight away'],
   ['FOCUS_SKIP', '', 'Staff left out of the #ohs push for now, e.g. on leave (comma list of names)'],
   ['FOCUS_CC_FROM', 3, 'From this day of chasing the same document, Neil and Ben are tagged too (FOCUS_CC)'],
-  ['FOCUS_CC', 'U06FJ0J1RH8 U06NBNSR9LG', 'Slack IDs tagged on the #ohs push from day FOCUS_CC_FROM (Neil, Ben)']
+  ['FOCUS_CC', 'U06FJ0J1RH8 U06NBNSR9LG', 'Slack IDs tagged on the #ohs push from day FOCUS_CC_FROM (Neil, Ben)'],
+  ['RADIO_SWP_CODE', 'OHS-36', 'Radio procedure: anyone holding a radio adds photos of it when they sign this document'],
+  ['RADIO_DUE_DAYS', 14, 'Days to sign for a radio after it is issued'],
+  ['RADIO_ALERT_CC', 'U06BCCG4HT9 U06NBNSR9LG U06FJ0J1RH8', 'Slack IDs tagged on lost and damaged radio posts (Andrew, Ben, Neil)'],
+  ['RADIO_PHOTO_FOLDER_ID', '', 'Private Drive folder for radio photos (made automatically)']
 ];
 
 // TurfDog machines (equipment list, 13 Oct 2026) -> the SWP that covers them. Machine = the name exactly as TurfDog shows it.
@@ -445,6 +451,12 @@ const README_LINES = [
   "Missing key: 'Lost or missing key?' on the return page posts a Slack alert straight away and marks the key Lost. If it turns up, return it as normal and Slack is told it is back.",
   "Fixing a record: type the time into 'Returned at' on the Key Log row (or set Status to Returned) and it closes. Manual runs: setupKeys, previewKeyCallout.",
   '',
+  'TWO-WAY RADIOS',
+  "Radios tab: one row per radio. The Radio column matches the label on it (R01, R02...). New radio: add a row with the label, model and serial number.",
+  "Giving one out: type the person's name in Holder. Taking it back: clear Holder. Within 10 minutes Status and Issued fill in and the change goes into Radio Log. The holder then has RADIO_DUE_DAYS days to sign the radio procedure (RADIO_SWP_CODE) with a photo of the front and back.",
+  'Every year: the radio procedure falls due again and asks for new photos. Next photos due shows when.',
+  'Lost or damaged: reported on the Radios page (radios.html), posted in Slack and shown in Status. When it is found or fixed, report it back there, or clear Status. Radio thrown out: set Status to Retired.',
+  '',
   'MONTHLY H&S INSPECTIONS',
   'Staff page: INSP_PAGE_URL (inspection.html). Pick the area and your name, then answer every line Yes / No / N/A. A No needs a description (photos optional, up to 3). An N/A needs a reason. Equipment cards (AEDs, first aid kits, extinguishers) can be marked All OK or N/A as a whole. Expiry and service dates that have passed become defects automatically. Answers are saved on the phone as you go.',
   'Submitting: the inspector ticks the declaration and signs. The Inspections tab records the start time, submit time, minutes taken, counts, score (Yes as a % of Yes + No), checklist version, device and signature. Every answer goes to Inspection Answers with the time it was answered.',
@@ -637,6 +649,7 @@ function doGet(e) {
     if (p.action === 'ping') return json_({ ok: true, time: new Date().toISOString() });
     if (p.action === 'doc') return json_(easyDoc_(p.code));
     if (p.action === 'inspStatus') return json_(inspStatus_());
+    if (p.action === 'radios') return json_(radios_());
     if (p.action === 'contractors') return json_(contractorsData_(p));
     if (p.action === 'inspData') return json_(inspData_(p));
     if (p.action === 'inspRecord') return json_(inspRecord_(p));
@@ -666,6 +679,7 @@ function doPost(e) {
     if (b.action === 'keyOut') return json_(keyOut_(b));
     if (b.action === 'keyIn') return json_(keyIn_(b));
     if (b.action === 'keyLost') return json_(keyLost_(b));
+    if (b.action === 'radioReport') return json_(radioReport_(b));
     if (b.action === 'inspSubmit') return json_(inspSubmit_(b));
     if (b.action === 'chemDetermine') return json_(chemDetermine_(b));
     if (b.action === 'chemImport') return json_(chemImport_(b));
@@ -720,7 +734,7 @@ function library_() {
 function me_(b) {
   const ctx = context_();
   const st = who_(ctx, b);
-  return Object.assign({ ok: true, name: String(st.Name).trim(), link: personalLink_(st, ctx.s) }, myItems_(ctx, st));
+  return Object.assign({ ok: true, name: String(st.Name).trim(), link: personalLink_(st, ctx.s), radio: radioMine_(ctx, st) }, myItems_(ctx, st));
 }
 
 function myItems_(ctx, st) {
@@ -759,6 +773,8 @@ function sign_(b) {
     const name = String(st.Name).trim();
     const code = String(doc.Code).trim();
     const check = knowledgeCheck_(code, b);
+    const radios = radioForSign_(ctx, st, doc, b);   // radio procedure only: photos of the radio(s) they hold
+    if (radios) radioSavePhotos_(ctx.s, radios, name);
 
     const now = new Date();
     const fileName = Utilities.formatDate(now, TZ, 'yyyy-MM-dd HHmm') + ' ' + name + ' ' + code + ' v' + ver + '.png';
@@ -774,6 +790,7 @@ function sign_(b) {
       'Declaration': DECLARATION, 'Device': String(b.ua || '').slice(0, 160), 'Knowledge check': check
     };
     reg.appendRow(head.map(h => (h in row ? row[h] : '')));
+    if (radios) radioSigned_(radios, { name, now, until, receipt, device: row.Device });
     PropertiesService.getScriptProperties().setProperty('dirty', '1');
     return { ok: true, receipt, code, signedAt: Utilities.formatDate(now, TZ, 'd MMM yyyy, h:mm a'), validUntil: until, check };
   } finally {
@@ -850,10 +867,14 @@ function context_() {
     const k = norm_(r.Staff) + '|' + String(r.Code).trim();
     if (!latest[k] || when.getTime() > latest[k].t) latest[k] = { t: when.getTime(), signed: dayKey_(when), version: num_(r.Version, 1) };
   });
-  return { s, staff, docs, reg, latest, today: dayKey_(new Date()) };
+  return { s, staff, docs, reg, latest, radios: radioRows_(), today: dayKey_(new Date()) };
 }
 
 function itemStatus_(ctx, st, doc) {
+  return radioStatus_(ctx, st, doc, docStatus_(ctx, st, doc));
+}
+
+function docStatus_(ctx, st, doc) {
   const s = ctx.s;
   const lead = num_(s.REMIND_DAYS_BEFORE, 14);
   const ver = num_(doc.Version, 1);
@@ -887,6 +908,7 @@ function tick() {
   const started = Date.now();
   try { keyCallouts_({ dryRun: false }); } catch (e) { console.error('key callouts failed: ' + e); }
   try { conCheck_({}); } catch (e) { console.error('contractor check failed: ' + e); }
+  try { radioSync_(); } catch (e) { console.error('radio sync failed: ' + e); }
   const props = PropertiesService.getScriptProperties();
   let changed = false;
   try { changed = syncLibrary_(); } catch (e) { console.error('sync failed: ' + e); }
