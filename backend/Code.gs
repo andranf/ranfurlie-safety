@@ -3261,6 +3261,9 @@ function prestartStats_(p) {
  * ===================================================================== */
 
 const CON_TAB = { PEOPLE: 'Contractors', VISITS: 'Contractor Visits' };
+// 'PL certificate' text when the contractor couldn't give insurance details at induction. Office clears it by filling in PL insurer / PL expiry.
+const CON_PL_HELD = 'Club already has it (contractor said) - check on file';
+const CON_PL_LATER = 'To follow - chase it';
 const CON_HEAD = {
   'Contractors': ['Inducted at', 'Receipt', 'Name', 'Company', 'Phone', 'Email', 'Trade / work', 'Risk level', 'Sites',
     'Emergency contact', 'Emergency phone', 'PL insurer', 'PL expiry', 'PL certificate', 'WorkCover', 'Licences / tickets', 'Licence photos',
@@ -3415,6 +3418,8 @@ function conPeople_(cfg) {
     const r = by[k];
     const valid = toKey_(r['Valid until']);
     const pl = toKey_(r['PL expiry']);
+    const cert = String(r['PL certificate'] || '');
+    const plNote = pl ? '' : (cert.indexOf('To follow') === 0 ? 'later' : (cert.indexOf('Club already has') === 0 ? 'held' : ''));
     const stat = String(r.Status || '').trim();
     let status = 'Current';
     if (stat === 'Blocked' || stat === 'Left') status = stat;
@@ -3422,7 +3427,7 @@ function conPeople_(cfg) {
     return {
       name: String(r.Name).trim(), company: String(r.Company || '').trim(), trade: String(r['Trade / work'] || '').trim(),
       risk: String(r['Risk level'] || '').trim() || 'Medium', inducted: toKey_(r['Inducted at']), validUntil: valid, status,
-      plExpiry: pl, plOk: !!pl && pl >= today, row: r._row, phone: String(r.Phone || '').trim(), sites: String(r.Sites || '').trim()
+      plExpiry: pl, plOk: !!pl && pl >= today, plNote, row: r._row, phone: String(r.Phone || '').trim(), sites: String(r.Sites || '').trim()
     };
   }).sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -3440,7 +3445,7 @@ function contractorsData_(p) {
   if (hit) return JSON.parse(hit);
   const cfg = conCfg_();
   const people = conPeople_(cfg).filter(x => x.status !== 'Left').map(x => ({
-    name: x.name, company: x.company, trade: x.trade, risk: x.risk, inducted: x.inducted, validUntil: x.validUntil, status: x.status, plExpiry: x.plExpiry
+    name: x.name, company: x.company, trade: x.trade, risk: x.risk, inducted: x.inducted, validUntil: x.validUntil, status: x.status, plExpiry: x.plExpiry, plNote: x.plNote
   }));
   const v = conVisitsOpen_();
   const onSite = v.open.map(r => ({
@@ -3482,14 +3487,18 @@ function conInduct_(b) {
     if (!sites.length) throw new Error('Pick at least one site you work at.');
     const ecName = conClean_(b.ecName, 60), ecPhone = conPhone_(b.ecPhone, 'your emergency contact');
     if (ecName.length < 2) throw new Error('Enter an emergency contact name.');
+    // Public liability: 'now' (details entered), 'held' (contractor says the Club already has it) or 'later' (to follow)
+    const plStatus = ['held', 'later'].indexOf(String(b.plStatus)) >= 0 ? String(b.plStatus) : 'now';
     const insurer = conClean_(b.plInsurer, 80);
     const plExp = toKey_(b.plExpiry);
     const today = dayKey_(new Date());
-    if (!insurer || !plExp) throw new Error('Enter your public liability insurer and expiry date.');
-    if (plExp < today) throw new Error('Your public liability insurance has expired. Talk to your host before starting work.');
     const plPhotos = Array.isArray(b.plPhotos) ? b.plPhotos : [];
-    if (!plPhotos.length && b.plEmailed !== true) throw new Error('Add a photo of your certificate of currency, or tick that you have emailed it.');
-    const wc = ['Yes', 'No employees', 'No'].indexOf(String(b.workCover)) >= 0 ? String(b.workCover) : '';
+    if (plStatus === 'now') {
+      if (!insurer || !plExp) throw new Error('Enter your public liability insurer and expiry date.');
+      if (!plPhotos.length && b.plEmailed !== true) throw new Error('Add a photo of your certificate of currency, or tick that you have emailed it.');
+    }
+    if (plExp && plExp < today) throw new Error('Your public liability insurance has expired. Talk to your host before starting work.');
+    const wc = ['Yes', 'No employees', 'No', 'Not sure'].indexOf(String(b.workCover)) >= 0 ? String(b.workCover) : '';
     if (!wc) throw new Error('Answer the WorkCover question.');
     const lic = conClean_(b.licences, 300);
     const licPhotos = Array.isArray(b.licPhotos) ? b.licPhotos : [];
@@ -3516,7 +3525,8 @@ function conInduct_(b) {
     const row = {
       'Inducted at': now, 'Receipt': receipt, 'Name': name, 'Company': company, 'Phone': phone, 'Email': email, 'Trade / work': trade,
       'Risk level': risk, 'Sites': sites.map(x => CON_SITES[x]).join('\n'), 'Emergency contact': ecName, 'Emergency phone': ecPhone,
-      'PL insurer': insurer, 'PL expiry': plExp, 'PL certificate': plUrls.length ? conLinks_(plUrls) : (b.plEmailed === true ? 'Emailed' : ''),
+      'PL insurer': insurer, 'PL expiry': plExp,
+      'PL certificate': plUrls.length ? conLinks_(plUrls) : (plStatus === 'held' ? CON_PL_HELD : plStatus === 'later' ? CON_PL_LATER : (b.plEmailed === true ? 'Emailed' : '')),
       'WorkCover': wc, 'Licences / tickets': lic + (high.length ? '\nHigh-risk work: ' + high.join('; ') : ''), 'Licence photos': conLinks_(licUrls),
       'SWMS': swms || 'Not required (no high-risk work)', 'Induction version': CON_INDUCTION_VERSION,
       'Knowledge check': 'Passed ' + CON_QUIZ_ANSWERS.length + '/' + CON_QUIZ_ANSWERS.length + ' - ' + first + ' right first time',
@@ -3528,8 +3538,11 @@ function conInduct_(b) {
     try {
       if (cfg.hook) {
         const lines = [':construction_worker: *Contractor inducted:* ' + name + ' (' + company + ') · ' + trade + ' · *' + risk + ' risk*',
-          'PL insurance to ' + short_(plExp) + ' · WorkCover: ' + wc + (high.length ? ' · High-risk: ' + high.join(', ') : '') + ' · valid to ' + short_(valid)];
-        if (!plUrls.length) lines.push(':warning: Certificate of currency to come by email - check it has arrived.');
+          (plExp ? 'PL insurance to ' + short_(plExp) : 'PL insurance: details not given') + ' · WorkCover: ' + wc + (high.length ? ' · High-risk: ' + high.join(', ') : '') + ' · valid to ' + short_(valid)];
+        if (plStatus === 'held') lines.push(':warning: Public liability: says the Club already has their certificate. Check it is on file and add the insurer and expiry to the Contractors tab.');
+        else if (plStatus === 'later') lines.push(':warning: Public liability: certificate to follow. Chase it, then add the insurer and expiry to the Contractors tab.');
+        else if (!plUrls.length) lines.push(':warning: Certificate of currency to come by email - check it has arrived.');
+        if (wc === 'Not sure') lines.push(':warning: WorkCover: not sure. Check with them if they employ workers.');
         UrlFetchApp.fetch(cfg.hook, { method: 'post', contentType: 'application/json', payload: JSON.stringify({ text: lines.join('\n'), link_names: true }), muteHttpExceptions: true });
       }
     } catch (e) { console.warn('contractor slack: ' + e); }
@@ -3569,8 +3582,12 @@ function conIn_(b) {
       company = company || p.company;
       phone = phone || p.phone;
       induction = 'Current to ' + short_(p.validUntil);
-      pl = p.plExpiry ? (p.plOk ? 'Current to ' + short_(p.plExpiry) : 'EXPIRED ' + short_(p.plExpiry)) : 'Not on file';
-      if (!p.plOk) alerts.push('Public liability insurance ' + (p.plExpiry ? 'expired ' + short_(p.plExpiry) : 'not on file'));
+      pl = p.plExpiry ? (p.plOk ? 'Current to ' + short_(p.plExpiry) : 'EXPIRED ' + short_(p.plExpiry))
+        : (p.plNote === 'held' ? 'Club has it (to check)' : p.plNote === 'later' ? 'To follow' : 'Not on file');
+      if (!p.plOk) alerts.push(p.plExpiry ? 'Public liability insurance expired ' + short_(p.plExpiry)
+        : p.plNote === 'held' ? 'Public liability: says the Club already has their certificate - check it is on file'
+        : p.plNote === 'later' ? 'Public liability certificate still to come - please give it to your host'
+        : 'Public liability insurance not on file');
       if (work.length < 3) throw new Error('Tell us what work you are doing today.');
       high = (Array.isArray(b.highRisk) ? b.highRisk : []).map(x => conClean_(x, 60)).filter(x => CON_HIGH_RISK.indexOf(x) >= 0);
       if (high.length) {

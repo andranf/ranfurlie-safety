@@ -501,18 +501,39 @@
     }
     function step1() {
       var high = S.high.length > 0;
-      var wc = el('div', { class: 'checks' }, [['Yes', 'Yes – I have / my employer has WorkCover'], ['No employees', 'I don’t employ anyone (sole trader)'], ['No', 'No']].map(function (o) {
+      if (!S.d.plStatus) S.d.plStatus = 'now';
+      var wc = el('div', { class: 'checks' }, [['Yes', 'Yes – I have / my employer has WorkCover'], ['No employees', 'I don’t employ anyone (sole trader)'], ['No', 'No'], ['Not sure', 'Not sure']].map(function (o) {
         return el('label', { class: 'check' }, [el('input', { type: 'radio', name: 'wc', value: o[0], checked: S.d.wc === o[0], onchange: function () { S.d.wc = o[0]; } }), el('span', { text: o[1] })]);
       }));
       var emailed = el('label', { class: 'check' }, [el('input', { type: 'checkbox', checked: !!S.d.plEmailed, onchange: function (e) { S.d.plEmailed = e.target.checked; } }), el('span', { text: 'I’ve emailed it to the Club instead' })]);
+      var plOpts = el('div', { class: 'checks' }, [
+        ['now', 'Yes, I’ll enter them now'],
+        ['held', 'The Club already has my certificate'],
+        ['later', 'I don’t have them with me, I’ll send them later']
+      ].map(function (o) {
+        return el('label', { class: 'check' }, [el('input', { type: 'radio', name: 'plS', value: o[0], checked: S.d.plStatus === o[0], onchange: function () { S.d.plStatus = o[0]; draw(); } }), el('span', { text: o[1] })]);
+      }));
       var kids = [
         el('p', { class: 'muted', text: 'Public liability insurance is needed for any work on site. A photo of the certificate of currency is fine.' }),
         reqNote(),
-        field('Public liability insurer', inp('plInsurer', { placeholder: 'e.g. QBE, Allianz, CGU' }), null, true),
-        field('Policy expiry date', inp('plExpiry', { type: 'date' }), null, true),
-        field('Certificate of currency', el('div', {}, [photoPicker(S.pl, 'Certificate of currency'), emailed]), 'A photo, or tick that you’ve emailed it', true),
-        field('WorkCover', wc, 'If you employ workers you need WorkCover insurance in Victoria.', true)
+        field('Do you have your public liability details?', plOpts, null, true)
       ];
+      if (S.d.plStatus === 'now') {
+        kids.push(
+          field('Public liability insurer', inp('plInsurer', { placeholder: 'e.g. QBE, Allianz, CGU' }), null, true),
+          field('Policy expiry date', inp('plExpiry', { type: 'date' }), null, true),
+          field('Certificate of currency', el('div', {}, [photoPicker(S.pl, 'Certificate of currency'), emailed]), 'A photo, or tick that you’ve emailed it', true)
+        );
+      } else {
+        kids.push(
+          el('div', { class: 'pl-later' }, [el('p', { text: S.d.plStatus === 'held'
+            ? 'No problem, carry on with the induction. The office will check your certificate is on file.'
+            : 'You can still do the induction. Give or email a copy of your certificate of currency to your host as soon as you can. The Club needs it on file.' })]),
+          field('Insurer', inp('plInsurer', { placeholder: 'Optional, if you know it' })),
+          field('Policy expiry date', inp('plExpiry', { type: 'date' }), 'Optional')
+        );
+      }
+      kids.push(field('WorkCover', wc, 'If you employ workers you need WorkCover insurance in Victoria.', true));
       if (high) {
         kids.push(field('Licences and tickets', el('textarea', { rows: 3, placeholder: 'e.g. A-grade electrical licence REC 12345; HRWL forklift; ACUP; chainsaw', oninput: function (e) { S.d.lic = e.target.value; } }, [S.d.lic || '']), 'Needed for the high-risk work you ticked', true));
         kids.push(field('Photo of licences / tickets', photoPicker(S.lic, 'Licence')));
@@ -526,10 +547,12 @@
     }
     function check1() {
       var d = S.d;
-      if (String(d.plInsurer || '').trim().length < 2) return 'Enter your public liability insurer.';
-      if (!d.plExpiry) return 'Enter the policy expiry date.';
-      if (d.plExpiry < I.todayKey()) return 'That policy has expired. Talk to your host before starting work.';
-      if (!S.pl.length && !d.plEmailed) return 'Add a photo of the certificate of currency, or tick that you’ve emailed it.';
+      if (d.plStatus === 'now') {
+        if (String(d.plInsurer || '').trim().length < 2) return 'Enter your public liability insurer, or pick one of the other options above.';
+        if (!d.plExpiry) return 'Enter the policy expiry date.';
+        if (!S.pl.length && !d.plEmailed) return 'Add a photo of the certificate of currency, or tick that you’ve emailed it.';
+      }
+      if (d.plExpiry && d.plExpiry < I.todayKey()) return 'That policy has expired. Talk to your host before starting work.';
       if (!d.wc) return 'Answer the WorkCover question.';
       if (S.high.length && String(d.lic || '').trim().length < 3) return 'List the licences or tickets you hold for the high-risk work.';
       if (S.high.length && !d.swms) return 'Tell us how you’ll provide your SWMS.';
@@ -624,7 +647,8 @@
       var wrong = Object.keys(S.firstWrong).length;
       var body = { action: 'conInduct', version: CON_INDUCTION.version, name: S.d.name.trim(), company: S.d.company.trim(), phone: S.d.phone.trim(), email: String(S.d.email || '').trim(),
         trade: S.d.trade.trim(), sites: S.sites, highRisk: S.high, ecName: S.d.ecName.trim(), ecPhone: S.d.ecPhone.trim(),
-        plInsurer: S.d.plInsurer.trim(), plExpiry: S.d.plExpiry, plPhotos: S.pl, plEmailed: !!S.d.plEmailed, workCover: S.d.wc,
+        plStatus: S.d.plStatus || 'now', plInsurer: String(S.d.plInsurer || '').trim(), plExpiry: S.d.plExpiry || '',
+        plPhotos: S.d.plStatus === 'now' ? S.pl : [], plEmailed: S.d.plStatus === 'now' && !!S.d.plEmailed, workCover: S.d.wc,
         licences: String(S.d.lic || '').trim(), licPhotos: S.lic, swms: S.d.swms || '', answers: KEY.slice(), quizFirstTry: CON_INDUCTION.quiz.length - wrong,
         declare: true, signature: pad.png(), ua: navigator.userAgent };
       I.post(body).then(function (r) {
@@ -683,7 +707,7 @@
         tile(D.onSite.length, 'On site now', D.onSite.length ? 'yes' : '', 0),
         tile(cur.length, 'Inducted (current)', '', 1),
         tile(soon.length + plSoon.length, 'Expiring in 30 days', soon.length + plSoon.length ? 'na' : '', 2),
-        tile(plBad.length, 'Insurance missing/expired', plBad.length ? 'no' : '', 3),
+        tile(plBad.length, 'Insurance to check', plBad.length ? 'no' : '', 3),
         tile(rec30.length, 'Visits, last 30 days', '', 4)
       ]),
       el('div', { class: 'panel anim-in' }, [el('div', { class: 'panel-head' }, [el('h2', { text: 'On site now' })]),
@@ -693,7 +717,8 @@
         tbl(['Date', 'Name', 'Company', 'Site', 'Host'], noOut.map(function (v) { return [I.dayMon(v.at) + ' ' + hm(v.at), v.name, v.company, siteShort(v.site), v.host]; }), '')]) : null,
       el('div', { class: 'panel anim-in' }, [el('div', { class: 'panel-head' }, [el('h2', { text: 'Inducted contractors' })]),
         tbl(['Name', 'Company', 'Work', 'Risk', 'Induction valid to', 'Public liability to'], people.map(function (p) {
-          return [p.name, p.company, p.trade, flag(p.risk, p.risk === 'High' ? 'bad' : 'soon'), p.status === 'Current' ? due(p.validUntil) : flag(p.status, 'bad'), due(p.plExpiry)];
+          var plCell = !p.plExpiry && p.plNote === 'held' ? flag('Club has it? Check', 'soon') : !p.plExpiry && p.plNote === 'later' ? flag('To follow', 'soon') : due(p.plExpiry);
+          return [p.name, p.company, p.trade, flag(p.risk, p.risk === 'High' ? 'bad' : 'soon'), p.status === 'Current' ? due(p.validUntil) : flag(p.status, 'bad'), plCell];
         }), 'No contractors inducted yet. Send them the link or the QR poster.')]),
       el('div', { class: 'panel anim-in' }, [el('div', { class: 'panel-head' }, [el('h2', { text: 'Visits (last 90 days)' }), el('span', { class: 'muted', text: high30.length ? high30.length + ' high-risk in the last 30 days' : '' })]),
         tbl(['In', 'Out', 'Name', 'Company', 'Type', 'Site', 'Work', 'Host', 'High-risk'], (D.recent || []).map(function (v) {
