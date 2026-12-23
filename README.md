@@ -43,6 +43,17 @@ One name against every radio. Register: *Radios* and *Radio Log* tabs of the she
 - **Photos** go to the private *Radio photos* folder next to the register.
 - **Code:** `backend/Radio.gs`; tests `node tools/test-radio.js` (mocked Google, `tools/gas-mock.js`). Settings: `RADIO_SWP_CODE`, `RADIO_DUE_DAYS`, `RADIO_ALERT_CC`, `RADIO_PHOTO_FOLDER_ID`. Manual run: `setupRadios`. The document is built with `python3 tools/build_ohs36.py`.
 
+## Uniform and running low (Stores)
+
+Andrew, 23 Dec 2026: QR codes in the lunchroom and toilets that send him an email without using the phone's own mail app, and a uniform register in place of the paper one.
+
+- **Uniform:** https://andranf.github.io/ranfurlie-safety/uniform.html. Pick your name, the item, the style and the size. Saves to *Uniform Requests* and emails Andrew only. When it is handed out, the person opens the same page and signs for it on their phone; it goes on *Uniform Register* with the date and signature. Sizes and history are never shown to anyone else.
+- **Running low:** https://andranf.github.io/ranfurlie-safety/supplies.html, with `?at=lunchroom` or `?at=toilets` on the posters. Saves to *Supplies Requests* and emails Andrew. The same item reported again while it is still open does not email again unless it is now "All gone".
+- **Office view** (what to order, mark it ordered or bought, who has signed for what): the same two pages with the office key from Settings, `STORES_OFFICE_KEY`. The link is in every email. Never commit the key or the hook.
+- **Change the lists:** *Uniform Items* (item, styles, sizes) and *Supplies Items* tabs. Sign-off wording: Settings `UNIFORM_TERMS`.
+- **Email:** Settings `STORES_EMAIL_HOOK` (a Zapier hook, one Zapier task per email, at most 25 a day). Anything not emailed is retried by the 10-minute job.
+- **Code:** `backend/Stores.gs`; tests `node tools/test-stores.js`. Manual run: `setupStores`. The posters are made by `automation/lunchroom_posters.py` in the Turf Data folder.
+
 ## TurfDog pre-starts and machine SWPs
 
 An hourly Claude scheduled task (6:05am to 2:05pm, every day) opens TurfDog in Chrome on the shed PC, loads `tools/turfdog-prestart.js` into the page and reads:
@@ -74,7 +85,7 @@ Files dropped outside the Library (e.g. the Ranfurlie Safety folder itself) are 
 
 ## Updating the backend
 
-Copy `backend/Code.gs`, `backend/Chem.gs` and `backend/Radio.gs` into the sheet's Apps Script editor, save, then **Deploy > Manage deployments > Edit > New version** so the web app URL stays the same.
+Copy `backend/Chem.gs`, `backend/Radio.gs` and `backend/Stores.gs` into the sheet's Apps Script editor. **`Code.gs`: do not paste over it.** The live copy also carries the greens clip log (and there is a `Clip.gs`) which is not in this repo: add only the lines that changed. Save, then **Deploy > Manage deployments > Edit > New version** so the web app URL stays the same.
 
 ## Source documents
 
